@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f2f2ee">
-<meta name="description" content="A two-hour branding workshop for three curious people. Talk, sketch, test an idea, and make a brand of your own.">
-<title>Make a brand. See what happens. — FNF Branding</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b83d28'/%3E%3Cpath d='M14 15h36v9H24v8h21v9H24v12H14z' fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=session2">
-<script src="curriculum.js?v=session1" defer></script>
-<script src="app.js?v=session1" defer></script>
+<meta name="theme-color" content="#25382c">
+<meta name="description" content="Learn design by making small things. Explore web design through ten hands-on HTML, CSS, and JavaScript experiments with live previews.">
+<title>FNF — A little room to experiment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2325382c'/%3E%3Ctext x='7' y='43' font-family='Arial' font-weight='bold' font-size='35' fill='%23d8e69b'%3Efnf%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=chapters1">
+<script src="curriculum.js?v=chapters1" defer></script>
+<script src="app.js?v=chapters1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="wordmark" href="#home" aria-label="FNF Branding home"><b>fnf<span aria-hidden="true">✳</span></b><span>Branding<br><small>Try it together.</small></span></a>
-<nav aria-label="Main navigation"><a href="#home" data-nav="home">The session</a><a href="#kit" data-nav="kit">Print pack</a><a href="#takeaways" data-nav="takeaways">Our takeaways</a></nav>
-<a class="header-start" href="#session/remember">Jump in</a>
+<a href="#home" class="wordmark" aria-label="FNF Branding home">fnf<span class="wordmark-dot">.</span><span class="wordmark-label">Branding<br>& other curiosities</span></a>
+<nav aria-label="Main navigation"><a href="#chapter/web-design" data-nav="chapter">Chapters <span class="nav-count">1</span></a><a href="#playground" data-nav="playground">Free play</a><a href="#about" data-nav="about">About this place</a></nav>
+<a href="#lesson/hello" class="header-start">Start experimenting</a>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer class="site-footer"><span>Three people. A few good questions.</span><nav aria-label="Footer"><a href="#sources">Ideas behind the session</a><a href="#kit">Paper & preparation</a></nav><span>fnfbranding.com</span></footer>
+<footer class="site-footer"><a href="#home" class="footer-logo">fnf.</a><p>Make a change. Notice what happens.</p><a href="#about">Sources & credits</a><span>fnfbranding.com</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p class="noscript">The interactive session needs JavaScript. You can still use the <a href="print-pack.html">complete printable workshop pack</a>.</p></noscript>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Go back to the starter?</h2><p>This resets the three files for this experiment. You can undo the reset until you leave the page.</p><div class="actions"><button data-action="confirm-reset" class="button primary">Reset experiment</button><button data-action="cancel-reset" class="button">Keep my changes</button></div></dialog>
+<noscript><p class="noscript">These experiments need JavaScript for editing and live previews. You can still explore <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website">MDN’s first website guide</a>.</p></noscript>
 </body>
 </html>

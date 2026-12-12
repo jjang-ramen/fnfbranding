@@ -4,4 +4,4 @@ const scripts=['curriculum.js','app.js'].map(p=>readFileSync(p,'utf8').replace(/
 let html=readFileSync('index.html','utf8').replace(/<link rel="stylesheet"[^>]+>/,'<style>'+css+'</style>').replace(/<script src=[^>]+><\/script>\s*/g,'');
 html=html.replace('</body>','<script>'+scripts+'</script></body>');
 writeFileSync('session-offline.html',html);
-console.log('Built self-contained session-offline.html with system fonts.');
+console.log('Built self-contained chapter website: session-offline.html.');

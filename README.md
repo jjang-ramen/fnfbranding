@@ -1,44 +1,25 @@
-# FNF Branding
-[fnfbranding.com](https://fnfbranding.com) now runs a two-hour, three-person introduction to branding.
+# FNF Branding — learning by making
 
-One shared screen, paper and pens. Eight activities and a break connect remembered encounters, service experience, unintended readings, customer situations, voice, identity, peer feedback, and revision. Each person makes a rough concept for a late-night toast shop.
+The website is now a chapter-based, self-guided design playground. The first and only chapter is Web design: ten original experiments in HTML, CSS, typography, spacing, layout, responsive design, JavaScript, and motion, ending with a small website of your own.
 
-## Run the session
-- Open the session overview and optionally enter three first names.
-- Prepare three worksheets and pens, plus scratch paper. The five-page print pack contains three worksheets, customer cards, and a facilitator run sheet.
-- No printer is required. Blank paper and the on-screen customer situations work too.
-- Use the optional activity timers when ready. They pause when navigating away; they can be extended or reset and do not auto-advance.
-- In feedback, rotate maker, visitor, and observer. Each person gets five minutes; reserve the last five minutes for revision.
-- Photograph the sheets and export optional digital takeaways before leaving.
+## Use
 
-The offline session and print pack can be downloaded from Paper & preparation. Save both HTML files in one folder and open session-offline.html in a browser.
+Open the chapter and pick any experiment. Edit the HTML, CSS, or JavaScript and watch the live preview. Each experiment offers a task, an explanation, a hint, a reflection prompt, and one optional suggested code edit. Nothing is locked or graded. Free play provides an open-ended editor.
+
+Drafts, notes, and progress use the browser-local fnf-chapters-v1 key. They do not sync. Old workshop storage is untouched. Reset requires confirmation and can be undone before navigation. Download HTML creates a standalone file containing all three code files; it can be opened in a browser or shared. The site itself needs no dependencies or account.
 
 ## Development
-No build dependencies or packages.
-- index.html: shell and navigation.
-- curriculum.js: session content.
-- app.js: interactions and local state.
-- styles.css: responsive and reduced-motion styling.
-- build-print.mjs: generates the five-page print-pack.html.
-- build-offline.mjs: generates session-offline.html with embedded assets and system fonts.
-- verify.mjs: functional checks.
-- preview.mjs: development server at http://127.0.0.1:4174.
 
-Run:
-    node --check app.js
-    node --check curriculum.js
-    node build-print.mjs
-    node build-offline.mjs
-    node verify.mjs
+- node --check app.js
+- node --check curriculum.js
+- node build-offline.mjs
+- node verify.mjs
+- node preview.mjs (http://127.0.0.1:4174)
 
-Regenerate the print pack after workshop-data changes, and the offline copy after any HTML, CSS, or JavaScript changes.
+The preview is sandboxed with scripts enabled, without same-origin access. A preview CSP blocks network requests, external scripts, forms, fonts, and embeds. This is a small-page learning editor, not a full project runtime. JavaScript errors appear beneath the preview. CSS and HTML are interpreted by the browser and do not receive exhaustive linting. Downloaded HTML runs as an ordinary local webpage, without the preview-only restrictions.
 
-## Data
-Optional names, takeaways, timer state, and shared sketch choices use fnf-session-v1 localStorage on this browser only. Storage failures leave the session usable in memory and export remains available. Previous storage keys are untouched. No account, server, shared-phone synchronization, analytics, or simulated customer scoring is involved.
+GitHub Pages publishes the main branch root at fnfbranding.com. Preserve CNAME and .nojekyll. Regenerate session-offline.html after source changes; it is a self-contained offline version of the new chapter website. The old print pack and its builder are retired.
 
-All businesses, customer situations, and design specimens are fictional. Peer reactions are learning material, not market validation. The shared type/color sketch measures only its main text/background contrast pair.
+## Credits
 
-## Hosting and credits
-GitHub Pages publishes main from the repository root. Preserve CNAME and .nojekyll.
-
-The Sources route links to Just Creative, Brand Master Academy's public curriculum, Bored Panda, Design Council, and IDEO.org Design Kit, and explains how their principles informed the independent activities.
+Demoland by GD with GD inspired the editable-example and live-feedback teaching approach. Our interface, lesson text, and examples are independent. MDN provides technical reference links. Both are acknowledged on the About page.

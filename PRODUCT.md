@@ -1,58 +1,25 @@
 # FNF Branding
 
-<!-- impeccable:product-schema 1 -->
+## Product
 
-## Platform
-web
+A chapter-based place to learn design through small, editable experiments. The current scope is exactly one chapter, Web design. It replaces the former facilitated branding workshop. A visitor may work alone at their own pace, or take turns with friends. The FNF name and fnfbranding.com domain remain.
 
-## Users and purpose
-A one-time, two-hour introduction to branding for three beginners together, sharing a screen and working with paper and pens. Confirmed by the owner on December 12, 2026, for the following day's session. The owner explicitly authorized replacing the previous website's content from top to bottom.
+## Current chapter
 
-The session ends with three rough brand concepts, peer interpretations, and one reasoned revision per person. It introduces branding; it does not produce a complete professional brand strategy or validate a business.
+Ten original experiments: HTML content, semantic structure, color and contrast, typography, box model, CSS Grid, responsive design, JavaScript events, transitions and reduced motion, and a final one-page website. Total suggested time: 100 minutes. Every experiment is unlocked.
 
-## Session
-Eight activities plus a five-minute break total 120 minutes:
-1. Tell us without naming it — 8 minutes.
-2. Same name. Different feeling — 10 minutes.
-3. Wait. What did you see? — 12 minutes.
-4. One shop. Three different people — 18 minutes.
-5. Your brand opens its mouth — 12 minutes.
-6. Break — 5 minutes.
-7. Make your first version — 25 minutes.
-8. Let someone misunderstand it — 20 minutes.
-9. Keep this. Change that — 10 minutes.
+Each lesson has an explanation, a clear change to try, a hint, working code, immediate feedback, an optional suggested edit, a reflection question, and a relevant MDN reference. HTML/CSS/JS file tabs share a live sandboxed preview with manual Run, optional auto update, phone width, focus view, reset with undo, local drafts, and standalone HTML export.
 
-Each person develops a fictional late-night toast shop for a different customer situation. The supplied situations and encounter stories are practice material, not research. Ambiguous design specimens are original fictional drawings, not a gallery of factual claims about real businesses.
+## Design
 
-## Content and interaction principles
-- Give each activity clear actions, a time suggestion, a discussion prompt, a short takeaway, and optional facilitator guidance.
-- Write privately before discussing; give all three people a turn.
-- Keep every activity unlocked. Timers are optional, pausable, adjustable, and never auto-advance.
-- Paper is a complete way to participate; digital notes and the shared type/color sketch are optional.
-- Make intentions and interpretations visible without taste scores, personality scores, or simulated audience research.
-- A handwritten name or wordmark is enough. Drawing ability should not determine participation.
-- Preserve the FNF Branding name and fnfbranding.com domain. No expansion of the initials has been established.
-- Preserve browser data under previous storage keys without displaying the retired course.
+Use an open light interface for beginners sharing a laptop in a room, with a forest-green code editor, readable white preview, restrained vermilion accents, and a lime demonstration surface. Carry the FNF identity through a compact wordmark. A chapter index supplies structure; working examples do the teaching. Avoid dashboards, placeholder chapters, scores, or gamified gates.
 
 ## Implementation
-Plain HTML, CSS, and JavaScript. GitHub Pages publishes the repository root from main. CNAME and .nojekyll remain in the remote repository.
-- curriculum.js: complete workshop data and source acknowledgments.
-- app.js: routes, optional timers, encounters, specimen reveals, shared design sketch, rotation, notes, exports.
-- styles.css: responsive visual system, reduced motion, basic print styling.
-- print-pack.html: self-contained five-page print pack.
-- session-offline.html: generated self-contained offline copy.
-- build-print.mjs and build-offline.mjs: regenerate those outputs after source edits.
 
-Session data uses fnf-session-v1 localStorage. Optional participant names, timer state, takeaways, and the shared sketch are browser-local and do not sync. Blocked storage leaves the session and export usable. Existing fnf-branding-v2 and brand-playground-v1 data are not read, changed, or deleted.
+Buildless HTML, CSS, JavaScript. GitHub Pages publishes the repository root from main. CNAME and .nojekyll remain. curriculum.js holds the chapter data; app.js owns routes, drafts, editor and preview; styles.css is responsive; build-offline.mjs emits a self-contained session-offline.html; verify.mjs checks content and functional contracts. Browser QA verifies native editing, iframe execution, resizing, reset, storage recovery, and export.
 
-## Verification
-node --check app.js
-node --check curriculum.js
-node build-print.mjs
-node build-offline.mjs
-node verify.mjs
+Browser-local fnf-chapters-v1 stores drafts, notes, progress and last experiment. Other storage keys remain untouched. Storage errors leave in-memory work usable and downloads available. Code is never evaluated in the application origin: iframe sandbox allows scripts but omits same-origin access. Preview CSP disables network access. Standalone export intentionally has no preview restrictions.
 
-The VM harness checks routes, schedule, timer behavior/recovery, reveal independence, contrast, notes and export, safe rendering, storage failures, and print-pack structure. Browser checks are additionally required for visible layouts and native interactions. No certified accessibility conformance is claimed.
+## Sources
 
-## Reference material
-Public material from Just Creative and Brand Master Academy informed the connection between audience, positioning, personality, and expression. Bored Panda inspired the perception exercise; the specimens are independently drawn. Design Council and IDEO.org Design Kit informed exploration, feedback, and revision. Exact links and adaptations appear on the Sources route.
+Demoland (https://demoland.gdwithgd.com) is the teaching-model reference, with credit on About. No copied lesson text, UI assets, or code. MDN Web Docs informs technical explanations and is linked per lesson. Fictional businesses and gatherings connect design choices with intentions and audience interpretation.
