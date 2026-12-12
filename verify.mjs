@@ -13,7 +13,7 @@ const h=harness();
 assert.equal(h.run('lessons.length'),10);
 assert.equal(h.run('new Set(lessons.map(l=>l.id)).size'),10);
 assert.equal(h.run('lessons.reduce((n,l)=>n+l.minutes,0)'),100);
-assert.match(h.get('#main').innerHTML,/Web design/);
+assert.match(h.get('#main').innerHTML,/Ten experiments/);
 for(let i=0;i<10;i++){
  h.run(`active=lessons[${i}];tab=active.file`);
  const l=h.run('active');
@@ -24,6 +24,8 @@ for(let i=0;i<10;i++){
  const assembled=h.run('assembled(sourceFor(active),true)');assert.match(assembled,/default-src 'none'/);assert.match(assembled,/connect-src 'none'/);assert.match(assembled,/fnf-preview-error/);
 }
 const doc=h.run(`assembled({html:'<h1>Hello</h1>',css:'h1{color:red}',js:'console.log("</script><script>test</script>")'})`);
+assert.equal(h.run(`highlightCode('<img src=x onerror=alert(1)>').replace(/<span class="[^\"]+">|<\\/span>/g,'')`),h.run(`esc('<img src=x onerror=alert(1)>')+'\\n'`),'syntax coloring escapes edited code');
+assert.match(h.run(`highlightCode('const value = 12;')`),/syntax-keyword/);
 assert.equal((doc.match(/<\/script>/g)||[]).length,1,'JS closing tags cannot terminate its script');
 assert.ok(!doc.includes('Content-Security-Policy'),'downloads run as standalone HTML');
 h.run(`state.notes.hello='</textarea><img src=x onerror=bad()>';active=lessons[0];`);

@@ -12,7 +12,7 @@ Each lesson has an explanation, a clear change to try, a hint, working code, imm
 
 ## Design
 
-Use an open light interface for beginners sharing a laptop in a room, with a forest-green code editor, readable white preview, restrained vermilion accents, and a lime demonstration surface. Carry the FNF identity through a compact wordmark. A chapter index supplies structure; working examples do the teaching. Avoid dashboards, placeholder chapters, scores, or gamified gates.
+Use a compact coding-desk interface for beginners sharing a laptop. A graphite and forest-green shell, lime chapter cover, coral instructional accents, mint code controls, and blue preview controls distinguish the learning surfaces. Bold sans-serif display type and monospace controls replace the former editorial landing-page treatment. Desktop lessons fill the viewport with independently scrolling instructions, highlighted editable code, and live preview. The chapter selector opens in an accessible dialog. Tablet and phone layouts flow vertically. Preserve FNF's name, lessons, drafts and domain; keep the reference credit. Avoid placeholder chapters, scores or gamified gates.
 
 ## Implementation
 

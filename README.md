@@ -2,6 +2,8 @@
 
 The website is now a chapter-based, self-guided design playground. The first and only chapter is Web design: ten original experiments in HTML, CSS, typography, spacing, layout, responsive design, JavaScript, and motion, ending with a small website of your own.
 
+The interface uses a dark, full-height coding desk on desktop, with instructions, syntax-colored code, and preview visible together. A chapter dialog provides navigation; smaller screens use a stacked layout. The chapter library and palette are original to FNF, inspired by Demoland's practical learning environment.
+
 ## Use
 
 Open the chapter and pick any experiment. Edit the HTML, CSS, or JavaScript and watch the live preview. Each experiment offers a task, an explanation, a hint, a reflection prompt, and one optional suggested code edit. Nothing is locked or graded. Free play provides an open-ended editor.
