@@ -23,6 +23,17 @@ assert.equal(h.run('new Set(books.flatMap(b=>b.read)).size'),12);
 assert.ok(h.run('labs.every(l=>books.some(b=>b.id===l.book)&&lessons.some(x=>x.id===l.reading))'));
 const routes=['','#home','#learn','#play','#briefs','#notebook','#about','#studio','#missing',...h.run('books.map(b=>"#book/"+b.id)'),...h.run('labs.map(l=>"#lab/"+l.id)'),...h.run('lessons.map(l=>"#lesson/"+l.id)')];
 for(const path of routes){h.route(path);assert.match(h.get('#main').innerHTML,/<h1(?:\s|>)/,path+' heading');assert.ok(!h.get('#main').innerHTML.includes('undefined'),path+' has no missing content');}
+h.route('#home');
+assert.match(h.get('#main').innerHTML,/First experiment · 4 minutes · two café visits/);
+assert.match(h.get('#main').innerHTML,/Start here if you’re new/);
+assert.match(h.run('heroReceipt()'),/Your usual\?/,'teaser shows an encounter to interpret');
+h.click({action:'hero-flip'});
+assert.equal(h.get('#hero-morning').textContent,'Morning 2 of 2');
+assert.match(h.get('#hero-encounters').innerHTML,/Nobody looks up/);
+assert.match(h.get('#hero-announcement').textContent,/Morning 2 of 2.*Nobody looks up/);
+assert.match(h.get('#hero-reflection').textContent,/What changed for you/);
+h.click({action:'hero-flip'});assert.equal(h.get('#hero-morning').textContent,'Morning 1 of 2');
+assert.ok(h.run('labView("gut").indexOf(\'id="experiment"\')<labView("gut").indexOf(\'class="reflection"\')'),'experiment comes before reflection in reading order');
 h.route('#lab/gut');
 for(const mood of ['welcoming','calm','thoughtful','distant'])h.click({mood});
 assert.equal(h.run('state.gut.words[0].length'),3,'impressions limited to three');
