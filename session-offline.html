@@ -134,8 +134,8 @@ article { background: #d8e69b; padding: 20px; }
 h2 { margin-top: 0; }`,js:'',change:{label:'Try one column',file:'css',from:'repeat(2, 1fr)',to:'repeat(1, 1fr)'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids'},
 {id:'responsive',title:'Let the page change size',short:'Responsive design',minutes:10,file:'css',
 intro:'A good website adapts when the space changes. A phone is not a small screenshot of a desktop page.',
-explain:'A media query applies CSS only when a condition is true. Here the layout becomes two columns when the preview is at least 600px wide. Below that, it stays in one column.',
-task:'Use the Wide and Phone preview buttons. Change 600px to 420px and compare where the layout changes.',
+explain:'A media query applies CSS only when a condition is true. Here the layout becomes two columns when the preview is at least 420px wide. Below that, it stays in one column.',
+task:'Use the Wide and Phone preview buttons. Change 420px to 600px and compare where the layout changes. Use Focus preview if you need more room.',
 hint:'The query measures the preview’s width, not your whole browser. On a narrow screen, Wide fills the available space. Use Focus preview for more room.',notice:'Does the heading fit? Can someone use the page without horizontal scrolling?',
 html:`<main class="poster">
   <section><p>Friday’s small gathering</p><h1>Good ideas.<br>Bad drawings.<br>Great company.</h1></section>
@@ -143,9 +143,9 @@ html:`<main class="poster">
 </main>`,css:baseCSS+`\n.poster { display: grid; gap: 24px; }
 h1 { font-size: clamp(32px, 6vw, 64px); }
 aside { background: #d8e69b; padding: 24px; }
-@media (min-width: 600px) {
+@media (min-width: 420px) {
   .poster { grid-template-columns: 2fr 1fr; }
-}`,js:'',change:{label:'Move the breakpoint',file:'css',from:'min-width: 600px',to:'min-width: 420px'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design'},
+}`,js:'',change:{label:'Move the breakpoint',file:'css',from:'min-width: 420px',to:'min-width: 600px'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design'},
 {id:'interaction',title:'Make the page respond',short:'A little JavaScript',minutes:12,file:'js',
 intro:'HTML makes a button. CSS gives it a form. JavaScript lets it do something when a person uses it.',
 explain:'querySelector finds an element. addEventListener listens for a click. The function inside runs when that click happens, updating the paragraph’s textContent.',
