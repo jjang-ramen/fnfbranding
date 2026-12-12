@@ -248,7 +248,7 @@ label{display:block}
 .notebook-link{margin-left:auto;font-size:.8125rem;gap:7px}.notebook-link span{min-width:25px;height:25px}
 .home-layout{grid-template-columns:1fr;gap:0}.home-intro{position:static;padding:30px 0 35px;display:grid;grid-template-columns:1.15fr 1fr;gap:0 24px}
 .intro-line,.home-intro h1,.intro-copy,.home-intro .actions,.start-note,.intro-footnote{grid-column:1/-1}
-.home-intro h1{font-size:clamp(3.8rem,11vw,5.5rem);margin:20px 0 22px}.home-intro h1 br:nth-child(2){display:none}
+.home-intro h1{font-size:clamp(3.8rem,11vw,5.5rem);margin:20px 0 22px}
 .intro-copy{max-width:440px}.home-intro .actions{gap:20px}.intro-composition{margin-top:26px;grid-column:1/-1;max-width:100%}.intro-composition svg{max-height:160px;object-fit:cover}
 .intro-footnote{margin-top:14px}
 .home-library{border-left:0;padding-left:0}.library-heading{min-height:68px;border-top:1px solid var(--ink)}
