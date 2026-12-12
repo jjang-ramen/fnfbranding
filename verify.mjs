@@ -1,75 +1,58 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-
-function harness(seed={},blocked=false){
-  const nodes=new Map(),listeners={},storage=new Map(Object.entries(seed)),downloads=[];
-  function node(){return {innerHTML:'',textContent:'',value:'',dataset:{},classList:{add(){},remove(){}},style:{setProperty(){}},focus(){},scrollIntoView(){},setAttribute(){},removeAttribute(){},append(){},click(){downloads.push({name:this.download,url:this.href});}};}
-  const get=s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s);};
-  const context=vm.createContext({console,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem:k=>{if(blocked)throw Error('Storage denied');return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error('Storage denied');storage.set(k,v);}},location:{hash:''},window:{scrollTo(){},addEventListener:(event,fn)=>listeners[event]=fn,matchMedia:()=>({matches:true})},document:{title:'',querySelector:get,querySelectorAll:()=>[],addEventListener:(event,fn)=>listeners[event]=fn,createElement:node,body:node()},Blob,URL});
+function harness(seed={},blocked=false,initialNow=1800000000000){
+  let now=initialNow;const nodes=new Map(),listeners={},store=new Map(Object.entries(seed)),downloads=[];
+  function node(){return{innerHTML:'',textContent:'',value:'',dataset:{},classList:{add(){},remove(){}},focus(){},scrollIntoView(){},setAttribute(){},removeAttribute(){},click(){downloads.push({name:this.download,url:this.href});}};}
+  const get=selector=>{if(!nodes.has(selector))nodes.set(selector,node());return nodes.get(selector);};
+  class ClockDate extends Date{static now(){return now;}}
+  const context=vm.createContext({console,Date:ClockDate,Blob,URL,setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,localStorage:{getItem:k=>{if(blocked)throw Error('Blocked');return store.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error('Blocked');store.set(k,v);}},location:{hash:''},window:{scrollTo(){},addEventListener:(e,fn)=>listeners[e]=fn},document:{title:'',querySelector:get,querySelectorAll:()=>[],createElement:node,addEventListener:(e,fn)=>listeners[e]=fn}});
   vm.runInContext(readFileSync('curriculum.js','utf8'),context);
   vm.runInContext(readFileSync('app.js','utf8'),context);
   const run=code=>vm.runInContext(code,context);
-  function click(data){const b={dataset:data,focus(){},setAttribute(){}};listeners.click({target:{closest:s=>s==='button'?b:null}});}
-  function input(dataset,value){listeners.input({target:{dataset,value}});}
-  function change(dataset,value,checked){listeners.change({target:{dataset,value,checked}});}
-  const route=hash=>{context.location.hash=hash;run('render()');};
-  return {run,get,click,input,change,route,storage,context,downloads};
+  const route=hash=>{context.location.hash=hash;listeners.hashchange();};
+  const click=dataset=>{const b={dataset};listeners.click({target:{closest:selector=>selector==='button[data-action]'?b:null}});};
+  const input=(dataset,value)=>listeners.input({target:{dataset,value}});
+  return{run,route,click,input,get,context,store,downloads,advance:ms=>now+=ms,now:()=>now};
 }
 const h=harness();
-assert.match(h.context.document.title,/A little theory/,'empty hash is the home page');
-assert.equal(h.run('labs.length'),8);assert.equal(h.run('lessons.length'),12);
-assert.equal(h.run('new Set(books.flatMap(b=>b.read)).size'),12);
-assert.ok(h.run('labs.every(l=>books.some(b=>b.id===l.book)&&lessons.some(x=>x.id===l.reading))'));
-const routes=['','#home','#learn','#play','#briefs','#notebook','#about','#studio','#missing',...h.run('books.map(b=>"#book/"+b.id)'),...h.run('labs.map(l=>"#lab/"+l.id)'),...h.run('lessons.map(l=>"#lesson/"+l.id)')];
-for(const path of routes){h.route(path);assert.match(h.get('#main').innerHTML,/<h1(?:\s|>)/,path+' heading');assert.ok(!h.get('#main').innerHTML.includes('undefined'),path+' has no missing content');}
-h.route('#home');
-assert.match(h.get('#main').innerHTML,/First experiment · 4 minutes · two café visits/);
-assert.match(h.get('#main').innerHTML,/Start here if you’re new/);
-assert.match(h.run('heroReceipt()'),/Your usual\?/,'teaser shows an encounter to interpret');
-h.click({action:'hero-flip'});
-assert.equal(h.get('#hero-morning').textContent,'Morning 2 of 2');
-assert.match(h.get('#hero-encounters').innerHTML,/Nobody looks up/);
-assert.match(h.get('#hero-announcement').textContent,/Morning 2 of 2.*Nobody looks up/);
-assert.match(h.get('#hero-reflection').textContent,/What changed for you/);
-h.click({action:'hero-flip'});assert.equal(h.get('#hero-morning').textContent,'Morning 1 of 2');
-assert.ok(h.run('labView("gut").indexOf(\'id="experiment"\')<labView("gut").indexOf(\'class="reflection"\')'),'experiment comes before reflection in reading order');
-h.route('#lab/gut');
-for(const mood of ['welcoming','calm','thoughtful','distant'])h.click({mood});
-assert.equal(h.run('state.gut.words[0].length'),3,'impressions limited to three');
-h.click({choice:'visit',value:'1'});h.click({mood:'rushed'});
-assert.equal(h.run('state.gut.words[1][0]'),'rushed');
-assert.match(h.run('gutExperiment()'),/welcoming, calm, thoughtful/);
-h.click({action:'save-experiment',id:'gut'});h.click({action:'save-experiment',id:'gut'});
-assert.equal(h.run('state.doneLabs.length'),1,'completion is idempotent');
-h.route('#lab/promise');h.change({touch:'receipt'},'',true);h.change({touch:'service'},'',true);h.click({action:'check-promise'});
-assert.match(h.get('#promise-feedback').innerHTML,/spotted the clearest/);
-h.change({touch:'welcome'},'',true);assert.equal(h.run('state.promise.checked'),false,'changing answer clears stale check');
-h.route('#lab/audience');h.click({choice:'person',value:'collector'});assert.match(h.run('audienceExperiment()'),/leaves this person/);
-h.change({field:'offer'},'collector');assert.match(h.run('audienceExperiment()'),/clear connection/);
-h.route('#lab/type');h.click({action:'pin'});h.click({choice:'font',value:'serif'});assert.equal(h.run('state.reference.font'),'sans');assert.equal(h.run('state.design.font'),'serif');
-h.input({note:'type'},'Reason <script>alert(1)</script> & evidence');h.click({action:'save-experiment',id:'type'});
-assert.ok(h.run('notebook()').includes('&lt;script&gt;'));assert.ok(!h.run('notebook()').includes('<script>'));
-h.click({action:'reset-design'});assert.equal(h.run('state.experiments.type.design.font'),'serif','saved version survives reset');
-h.click({action:'restore-design',id:'type'});assert.equal(h.run('state.design.font'),'serif');
-assert.equal(h.run('contrastRatio("#000000","#ffffff")'),21);assert.equal(h.run('contrastRatio("#ffffff","#ffffff")'),1);
-h.route('#lab/color');h.input({design:'fg'},'#ffffff');h.input({design:'bg'},'#ffffff');assert.match(h.get('#contrast-note').innerHTML,/Below AA/);
-h.click({palette:'1'});assert.ok(h.run('contrastRatio(state.design.fg,state.design.bg)>=4.5'));
-h.route('#lab/voice');h.click({choice:'context',value:'apology'});h.input({field:'rewrite'},'My honest apology <img src=x>');h.click({action:'save-experiment',id:'voice'});
-assert.equal(h.get('#message-body').textContent,'My honest apology <img src=x>');assert.ok(h.run('voiceExperiment()').includes('&lt;img'));
-h.click({choice:'context',value:'welcome'});h.click({choice:'context',value:'apology'});assert.match(h.run('voiceMessage().body'),/My honest apology/,'rewrites persist per context and tone');
-h.route('#briefs');const first=h.run('state.brief.name');h.click({action:'new-brief'});assert.notEqual(h.run('state.brief.name'),first);
-h.click({action:'use-brief'});assert.equal(h.run('state.design.name'),h.run('state.brief.name'));assert.equal(h.context.location.hash,'#lab/system');
-assert.ok(!h.run('designCanvas("system")').includes('Check the soil'),'brief context reaches all touchpoints');
-h.input({design:'name'},'New name');assert.ok(!h.run('designCanvas("system")').includes('Check the soil'),'renaming preserves the brief context');h.input({design:'tagline'},'A clearer promise');assert.match(h.run('designCanvas("system")'),/A clearer promise/);
-h.click({action:'export-design'});h.click({action:'export-notebook'});h.click({action:'export-brief'});assert.equal(h.downloads.length,3);
-h.input({design:'name'},'"><script>alert(1)</script>');assert.ok(!h.run('posterSVG(state.design)').includes('<script>'));assert.ok(h.run('posterSVG(state.design)').includes('&lt;script&gt;'));
-h.route('#lesson/brand-not-logo');h.input({readingNote:'brand-not-logo'},'My old reading note');h.click({quiz:'brand-not-logo',value:'0'});assert.match(h.get('#quiz-feedback').textContent,/Try another/);h.click({quiz:'brand-not-logo',value:'1'});assert.match(h.get('#quiz-feedback').textContent,/experience/);
-h.click({action:'complete-reading',id:'brand-not-logo'});h.click({action:'complete-reading',id:'brand-not-logo'});assert.equal(h.run('state.complete.length'),1);
-const reload=harness(Object.fromEntries(h.storage));assert.equal(reload.run('state.experiments.type.design.font'),'serif');assert.match(reload.run('notebookText()'),/My honest apology/);
-const legacy=harness({'brand-playground-v1':JSON.stringify({notes:{audience:'Earlier note'},complete:['audience'],studio:{name:'old brand',font:'mono',palette:1},savedStudio:{name:'saved old brand',tagline:'Still here',font:'serif'}})});
-assert.match(legacy.run('notebook()'),/Earlier note/);assert.match(legacy.run('notebook()'),/saved old brand/);assert.equal(legacy.run('state.complete[0]'),'audience');assert.equal(legacy.run('state.design.name'),'old brand');
-const broken=harness({'fnf-branding-v2':'{bad json'});broken.route('#lab/system');assert.match(broken.get('#main').innerHTML,/Cousins/);
-const malicious=harness({'fnf-branding-v2':JSON.stringify({design:{font:'<style>',bg:'red;display:none',name:'<img>'},doneLabs:['fake','gut','gut'],gut:{words:null},notes:null})});malicious.route('#lab/system');assert.equal(malicious.run('state.design.font'),'sans');assert.equal(malicious.run('state.doneLabs.length'),1);assert.ok(!malicious.get('#main').innerHTML.includes('<img>'));
-const blocked=harness({},true);blocked.route('#lab/gut');blocked.input({note:'gut'},'Session note');blocked.click({action:'save-experiment',id:'gut'});assert.match(blocked.run('notebookText()'),/Session note/);assert.equal(blocked.run('storageAvailable'),false);
-console.log('Passed: 35 route renders; 8 experiments; impression limits; promise reasoning; audience matching; pinned comparisons; saved versions; WCAG contrast math; context-specific rewrites; brief-to-three-touchpoint flow; three downloads; safe HTML/SVG; reading quizzes; legacy migration; reload persistence; malformed data and blocked storage.');
+assert.equal(h.run('workshop.stages.length'),9);
+assert.equal(h.run('workshop.stages.reduce((n,s)=>n+s.minutes,0)'),120);
+assert.equal(h.run('workshop.stages.filter(s=>s.id!=="break").length'),8);
+assert.equal(h.run('new Set(workshop.stages.map(s=>s.id)).size'),9);
+assert.equal(h.run('workshop.customers.length'),3);
+assert.match(h.get('#main').innerHTML,/Make a brand/);
+assert.ok(!h.get('#main').innerHTML.includes('The books'));
+const stages=h.run('workshop.stages.map(s=>s.id)');
+for(const id of stages){h.route('#session/'+id);const html=h.get('#main').innerHTML;assert.match(html,/<h1>/,id);assert.ok(!html.includes('undefined'),id);assert.match(html,/clock-display/,id);}
+for(const route of ['#home','#kit','#takeaways','#sources','#missing','#session/missing']){h.route(route);assert.match(h.get('#main').innerHTML,/<h1>/,route);}
+h.route('#session/remember');h.click({action:'timer',id:'remember'});assert.equal(h.run('state.active'),'remember');
+h.advance(60000);assert.equal(h.run('remaining(clockFor("remember"))'),420);
+h.route('#session/encounters');assert.equal(h.run('state.active'),null);assert.equal(h.run('clockFor("remember").remaining'),420);
+h.route('#session/remember');h.click({action:'timer',id:'remember'});h.advance(30000);h.run('persist()');
+const restored=harness(Object.fromEntries(h.store),false,h.now()+30000);assert.equal(restored.run('remaining(clockFor("remember"))'),360,'running deadline survives reload');
+h.click({action:'minute',id:'remember'});assert.equal(h.run('remaining(clockFor("remember"))'),450);
+h.click({action:'reset-timer',id:'remember'});assert.equal(h.run('clockFor("remember").remaining'),480);assert.equal(h.run('state.active'),null);
+h.click({action:'timer',id:'remember'});h.advance(481000);h.run('paintClock()');assert.equal(h.run('remaining(clockFor("remember"))'),0);assert.equal(h.run('state.active'),null);assert.match(h.get('#toast').textContent,/Time is up/);
+h.click({action:'minute',id:'remember'});assert.equal(h.run('remaining(clockFor("remember"))'),60);
+h.click({action:'finish',id:'remember'});h.click({action:'finish',id:'remember'});assert.equal(h.run('state.done.length'),1);assert.equal(h.context.location.hash,'#session/encounters');
+h.route('#session/encounters');h.click({action:'visit',value:'1'});assert.match(h.get('#activity-demo').innerHTML,/extra charge/);h.click({action:'visit',value:'0'});assert.match(h.get('#activity-demo').innerHTML,/ordinary language/);
+h.route('#session/misread');assert.ok(!h.run('specimenDemo()').includes('The fictional maker meant'));h.click({action:'reveal',key:'specimen-0'});assert.match(h.get('#activity-demo').innerHTML,/two buttons/);
+h.click({action:'specimen',value:'1'});assert.ok(!h.get('#activity-demo').innerHTML.includes('local walking club'));h.click({action:'reveal',key:'specimen-1'});assert.match(h.get('#activity-demo').innerHTML,/local walking club/);
+h.click({action:'specimen',value:'2'});h.click({action:'size'});assert.match(h.get('#activity-demo').innerHTML,/200px detail view/);
+h.route('#session/voice');assert.ok(!h.run('activityDemo("voice")').includes('We got your order wrong'));h.click({action:'reveal',key:'voice-example'});assert.match(h.get('#activity-demo').innerHTML,/We got your order wrong/);
+h.route('#session/make');h.input({design:'name'},'<script>bad()</script>');h.input({design:'line'},'" onfocus="bad()');assert.ok(!h.run('sandboxPreview()').includes('<script>'));assert.match(h.run('sandboxPreview()'),/&lt;script&gt;/);
+h.click({action:'font',value:'serif'});h.click({action:'palette',value:'2'});h.input({design:'size'},'80');assert.equal(h.run('state.sandbox.font'),'serif');assert.equal(h.run('state.sandbox.palette'),2);assert.equal(h.run('state.sandbox.size'),80);
+assert.equal(h.run('contrast("#000000","#ffffff")'),21);assert.ok(h.run('sandboxPalettes.every(p=>contrast(p.fg,p.bg)>=4.5)'));
+h.input({name:'0'},'<img src=x>');h.route('#session/test');assert.match(h.get('#main').innerHTML,/&lt;img src=x&gt;/);h.click({action:'stress'});assert.match(h.get('#activity-demo').innerHTML,/queue is growing/);
+h.route('#takeaways');h.input({person:'0',sheet:'intention'},'Warm <script>alert(1)</script>');h.input({person:'0',sheet:'heard'},'A clear quick stop');h.input({person:'0',sheet:'changed'},'Larger waiting time, because it was missed.');h.run('render()');assert.ok(!h.get('#main').innerHTML.includes('<script>'));assert.match(h.get('#main').innerHTML,/&lt;script&gt;/);
+h.click({action:'export'});assert.equal(h.downloads[0].name,'fnf-session-takeaways.md');assert.match(h.run('notesText()'),/Larger waiting time/);
+const reload=harness(Object.fromEntries(h.store));assert.equal(reload.run('state.sheets[0].heard'),'A clear quick stop');assert.equal(reload.run('state.sandbox.font'),'serif');
+const broken=harness({'fnf-session-v1':'{bad'});broken.route('#session/make');assert.match(broken.get('#main').innerHTML,/Make your first version/);
+const malicious=harness({'fnf-session-v1':JSON.stringify({names:null,sheets:[{heard:'</textarea><script>x</script>'}],done:['missing','remember','remember'],sandbox:{font:'</style>',palette:90,size:99999},clocks:{remember:{remaining:-999,deadline:99999999999999999}},active:'missing'})});malicious.route('#takeaways');assert.ok(!malicious.get('#main').innerHTML.includes('<script>'));assert.equal(malicious.run('state.done.length'),1);assert.equal(malicious.run('state.sandbox.font'),'sans');assert.equal(malicious.run('state.sandbox.size'),80);assert.equal(malicious.run('state.active'),null);
+const blocked=harness({},true);blocked.route('#takeaways');blocked.input({person:'1',sheet:'heard'},'Still in this session');assert.match(blocked.run('notesText()'),/Still in this session/);assert.equal(blocked.run('storageAvailable'),false);
+const pack=readFileSync('print-pack.html','utf8');assert.equal((pack.match(/class="print-page/g)||[]).length,5);assert.equal((pack.match(/class="print-page worksheet/g)||[]).length,3);assert.ok(pack.includes('120 minutes'));assert.ok(!pack.includes('<script src='));
+const css=readFileSync('styles.css','utf8');assert.equal([...css].filter(c=>c==='{').length,[...css].filter(c=>c==='}').length);assert.match(css,/prefers-reduced-motion/);
+console.log('Passed: 120-minute schedule; 15 routes; 3 customer situations; timer pause, resume, expiry, add-time, reset and reload recovery; idempotent completion; encounter switching; independent specimen and voice reveals; size toggle; type/color sketch; palette contrast; feedback rotation and complications; three-person notes; export; reload persistence; safe rendering; corrupt/blocked storage; five-page offline print pack; balanced styles and reduced motion.');
+
+const offline=readFileSync('session-offline.html','utf8');assert.ok(!offline.includes('@import'));assert.ok(!/<script src=/.test(offline));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));

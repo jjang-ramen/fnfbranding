@@ -3,86 +3,56 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-
 web
 
-## Users
+## Users and purpose
+A one-time, two-hour introduction to branding for three beginners together, sharing a screen and working with paper and pens. Confirmed by the owner on December 12, 2026, for the following day's session. The owner explicitly authorized replacing the previous website's content from top to bottom.
 
-The primary audience is people new to both branding and design. This audience was explicitly confirmed by the project owner during initialization on December 12, 2026.
+The session ends with three rough brand concepts, peer interpretations, and one reasoned revision per person. It introduces branding; it does not produce a complete professional brand strategy or validate a business.
 
-The confirmed learner job is to start with an audience and a promise, create a small brand identity, then explain and test the choices made. Prior professional design experience is not assumed.
+## Session
+Eight activities plus a five-minute break total 120 minutes:
+1. Tell us without naming it — 8 minutes.
+2. Same name. Different feeling — 10 minutes.
+3. Wait. What did you see? — 12 minutes.
+4. One shop. Three different people — 18 minutes.
+5. Your brand opens its mouth — 12 minutes.
+6. Break — 5 minutes.
+7. Make your first version — 25 minutes.
+8. Let someone misunderstand it — 20 minutes.
+9. Keep this. Change that — 10 minutes.
 
-## Product Purpose
+Each person develops a fictional late-night toast shop for a different customer situation. The supplied situations and encounter stories are practice material, not research. Ambiguous design specimens are original fictional drawings, not a gallery of factual claims about real businesses.
 
-FNF Branding helps beginners learn the fundamentals of branding, approach a branding project as a designer, and practise basic design decisions through approachable, interactive exercises.
+## Content and interaction principles
+- Give each activity clear actions, a time suggestion, a discussion prompt, a short takeaway, and optional facilitator guidance.
+- Write privately before discussing; give all three people a turn.
+- Keep every activity unlocked. Timers are optional, pausable, adjustable, and never auto-advance.
+- Paper is a complete way to participate; digital notes and the shared type/color sketch are optional.
+- Make intentions and interpretations visible without taste scores, personality scores, or simulated audience research.
+- A handwritten name or wordmark is enough. Drawing ability should not determine participation.
+- Preserve the FNF Branding name and fnfbranding.com domain. No expansion of the initials has been established.
+- Preserve browser data under previous storage keys without displaying the retired course.
 
-The learning goal is a small identity supported by clear reasoning: who it serves, what it promises, how its experience and expression support that promise, and what another person actually understands from it. This is a product goal, not a claim of measured learning outcomes.
+## Implementation
+Plain HTML, CSS, and JavaScript. GitHub Pages publishes the repository root from main. CNAME and .nojekyll remain in the remote repository.
+- curriculum.js: complete workshop data and source acknowledgments.
+- app.js: routes, optional timers, encounters, specimen reveals, shared design sketch, rotation, notes, exports.
+- styles.css: responsive visual system, reduced motion, basic print styling.
+- print-pack.html: self-contained five-page print pack.
+- session-offline.html: generated self-contained offline copy.
+- build-print.mjs and build-offline.mjs: regenerate those outputs after source edits.
 
-## Positioning
+Session data uses fnf-session-v1 localStorage. Optional participant names, timer state, takeaways, and the shared sketch are browser-local and do not sync. Blocked storage leaves the session and export usable. Existing fnf-branding-v2 and brand-playground-v1 data are not read, changed, or deleted.
 
-The teaching mechanism connects audience perceptions and delivered experiences with strategy, typography, color, hierarchy, voice, and identity systems. Learners change something, compare the effect, record their reasoning, and test their interpretation with another person.
+## Verification
+node --check app.js
+node --check curriculum.js
+node build-print.mjs
+node build-offline.mjs
+node verify.mjs
 
-Short prompts sit beside live experiments. Optional explanations and longer readings provide context. Shared fictional clients connect the thinking and making exercises.
+The VM harness checks routes, schedule, timer behavior/recovery, reveal independence, contrast, notes and export, safe rendering, storage failures, and print-pack structure. Browser checks are additionally required for visible layouts and native interactions. No certified accessibility conformance is claimed.
 
-## Operating Context
-
-- Public website: https://fnfbranding.com.
-- Public source repository: https://github.com/jjang-ramen/fnfbranding.
-- Learners use a desktop or phone browser for self-directed practice.
-- A recommended beginner route starts with a four-minute comparison of two café encounters. Books and experiments also remain independently accessible.
-- Learners can keep notes and experiment versions in a browser-local notebook, export their work, and use fictional practice briefs to apply what they learn.
-
-## Capabilities and Constraints
-
-The existing implementation uses plain HTML, CSS, and JavaScript with hash-based navigation. GitHub Pages publishes the repository root from `main`, with `CNAME` and `.nojekyll` supporting the current custom-domain setup.
-
-Current capabilities:
-
-- Six books, eight interactive experiments, and twelve contextual readings.
-- Experiments in perception, promise consistency, audience needs, type, color, hierarchy, tone of voice, and identity systems.
-- Pinned visual comparisons and calculated text/background contrast.
-- An identity system shown across a poster, information card, and mobile-page sketch.
-- Six fictional clients combined with practice constraints.
-- Poster SVG, brief text, and Markdown notebook exports.
-
-The current website is freely accessible without an account. Notes, rewrites, and saved versions use browser-local storage and do not sync across devices. Preserve existing learner data, exports, and migration from the earlier Brand Playground storage format when changing the implementation.
-
-Practice clients and scenarios are fictional. Scenario feedback must stay distinguishable from real audience research. Do not invent customer responses, learning statistics, testimonials, or measured personality scores. Design specimens are learning sketches; the mobile specimen is not a booking service.
-
-Development entry: `node preview.mjs`. Existing functional verification: `node --check app.js`, `node --check curriculum.js`, and `node verify.mjs`. Browser inspection remains necessary for rendered layout and interaction checks.
-
-## Brand Commitments
-
-- Use the name **FNF Branding** and the domain **fnfbranding.com**. No expansion of the initials has been established.
-- Keep the tone natural, informal, encouraging, and understandable to beginners.
-- Preserve the user's commitment to learning through play and approachable experimentation, inspired by Gabriel Drozdov's GD with GD and DEMOLAND.
-- The accepted book-based exploration and café comparison are part of the current learning experience. Refinement should preserve its approachable character; a replacement direction requires an explicit redesign request.
-- Credit the inspirations while keeping FNF's examples, writing, and implementation independent.
-- Connect branding to the impressions people form through the complete experience. The conceptual starting point is Marty Neumeier's conversation with Chris Do / The Futur, supplied by the owner.
-
-## Evidence on Hand
-
-- `app.js`: current learning structure, fictional scenarios, practice briefs, interactions, and notebook behavior.
-- `curriculum.js`: the twelve contextual readings.
-- `docs/presenter-script.md`: the natural spoken introduction to branding and a designer's approach.
-- `README.md`: implementation, learning approach, and development documentation.
-- Owner-supplied references: https://gdwithgd.com, https://demoland.gdwithgd.com, and https://www.youtube.com/watch?v=sO4te2QNsHY&t=90s.
-- The recent homepage review and follow-up browser checks are stored under `.impeccable/critique/`. They are internal quality evidence, not learner research.
-
-## Product Principles
-
-1. Start with people, their situation, and a credible promise; connect design decisions to that purpose.
-2. Teach through small, reversible experiments with visible consequences.
-3. Invite learners to observe, interpret, explain, and ask real people what they understood.
-4. Offer a clear beginner starting point while keeping exploration open.
-5. Keep the experience low-pressure, with plain language and guidance available when needed.
-
-## Accessibility & Inclusion
-
-Preserve keyboard operation, visible focus on every surface, meaningful control labels, logical reading order, and native interactive elements where appropriate. Support responsive use on phones and desktops, readable text contrast, reduced-motion preferences, and forgiving touch targets.
-
-Recent checks cover keyboard entry, receipt switching, navigation targets, and layouts at desktop and 320px/390px phone widths. Screen-reader announcement reliability, zoom coverage, and broader assistive-technology validation remain to be checked; do not claim certified accessibility conformance.
-
-## Open Decisions
-
-Secondary audiences, including classroom teaching use, have not been established. No measured learner outcomes or formal assessment model have been confirmed.
+## Reference material
+Public material from Just Creative and Brand Master Academy informed the connection between audience, positioning, personality, and expression. Bored Panda inspired the perception exercise; the specimens are independently drawn. Design Council and IDEO.org Design Kit informed exploration, feedback, and revision. Exact links and adaptations appear on the Sources route.
