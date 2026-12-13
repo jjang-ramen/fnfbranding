@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#25382c">
-<meta name="description" content="Learn design by making small things. Explore web design through ten hands-on HTML, CSS, and JavaScript experiments with live previews.">
+<meta name="description" content="Three beginner books, 69 small exercises. Learn HTML, CSS, and JavaScript from the very beginning with explained code, live previews, and printed output.">
 <title>FNF — A little room to experiment</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2325382c'/%3E%3Ctext x='7' y='43' font-family='Arial' font-weight='bold' font-size='35' fill='%23d8e69b'%3Efnf%3C/text%3E%3C/svg%3E">
 <style>:root{--bg:#20251f;--ink:#edf1df;--muted:#b5c0ac;--line:#505b49;--lime:#dfe99c;--salmon:#ffad91;--mint:#bfe5cb;--blue:#bbdaee;--code:#1b2b28;--mono:Consolas,'SFMono-Regular','Liberation Mono',monospace;--sans:Arial,Helvetica,sans-serif;color-scheme:dark}
@@ -19,6 +19,11 @@
 @media(max-width:380px){.wordmark-label{font-size:10px;margin-left:11px;padding-left:11px}.header-start{font-size:10px;padding:8px}.book-cover{padding:18px 15px}.book h3{font-size:47px}.book-asterisk{font-size:38px;right:-22px}.book-top{font-size:10px;gap:10px}.sample-code{flex-wrap:wrap}.preview-toolbar>span{display:none}.preview-toolbar{gap:5px}.preview-toolbar button{font-size:10px}.file-tabs button{padding:10px;font-size:11px}.bench-actions{gap:7px}.button.small{font-size:10px}.auto-label{font-size:10px}.portal-heading h1{font-size:47px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.code-highlight{display:none}.code-surface textarea{color:CanvasText}.code-surface textarea::selection{color:HighlightText;background:Highlight}}
+.books-library{padding-bottom:32px}.books-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.books-shelf .book{min-height:340px}.books-shelf .book h3{font-size:clamp(42px,4.6vw,64px);max-width:none;margin-top:30px;min-height:125px}.book-css.book{background:var(--mint)}.book-javascript.book{background:var(--salmon)}.book-css.book:hover{background:#d4efdc}.book-javascript.book:hover{background:#ffc5ad}.books-shelf .book-bottom{display:flex;align-items:center}.books-shelf .book-cover>p{min-height:48px}.books-shelf .book-top{font-size:12px}.book-page .chapter-intro h1{font-size:clamp(60px,8vw,96px);line-height:1.05;overflow-wrap:anywhere}.book-page.book-javascript .chapter-intro h1{font-size:clamp(40px,6.5vw,80px)}.chapter-note .book-prerequisite{padding-top:23px;font-size:16px;line-height:1.65}.prerequisite-link{display:inline-block;margin:18px 23px 0;font:13px var(--mono);color:var(--mint)}.chapter-tabs{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:30px}.chapter-tabs a{font:13px/1.5 var(--mono);padding:8px 10px;text-decoration:none;border:1px solid var(--line)}.chapter-tabs a:hover{border-color:var(--lime)}.chapter-tabs a[aria-current]{background:var(--lime);color:#20251f;border-color:var(--lime)}.book-chapter{margin:35px 0 45px}.book-chapter-heading{margin-bottom:20px}.book-chapter-heading>p:first-child{font:13px var(--mono);color:var(--salmon);margin-bottom:14px}.book-chapter-heading h2{font-size:32px;line-height:1.15;font-weight:500;margin-bottom:14px}.book-chapter-heading>p:last-child{font-size:16px;color:var(--muted)}.experiment-list h3{font-size:23px;line-height:1.15;font-weight:500;letter-spacing:-.02em}.book-chapter .experiment-list>a:first-child{border-top:1px solid var(--line)}.lesson-explanation h2{font:14px var(--mono);letter-spacing:0;color:var(--lime);margin-bottom:12px}.lesson-explanation p{font-size:15px;line-height:1.7}.code-guide{border-top:1px solid #566448;margin-top:22px;padding-top:14px}.code-guide summary,.prediction summary,.expected-result summary{font:13px/1.6 var(--mono);color:var(--mint);cursor:pointer;padding:6px 0}.code-guide dl{margin:10px 0 0}.code-guide dl>div{padding:12px 0;border-bottom:1px solid #414e38}.code-guide dt{margin-bottom:7px;overflow-wrap:anywhere}.code-guide dt code{font:13px/1.65 var(--mono);color:var(--salmon);white-space:pre-wrap}.code-guide dd{font-size:14px;line-height:1.7;margin:0;color:#e0e9d7}.prediction,.expected-result{margin-top:18px}.prediction p,.expected-result p{font-size:14px;line-height:1.7;margin-top:10px}.workspace-note{font:12px/1.8 var(--mono);color:var(--muted);border-top:1px solid var(--line);margin-top:25px;padding-top:18px}.mdn-link{font:12px var(--mono);color:var(--mint);display:block;margin-top:22px}.book-switches{display:flex;gap:12px;flex-wrap:wrap;padding:5px 0 20px;border-bottom:1px solid var(--line)}.book-switches a{font:13px var(--mono);padding:7px 9px;text-decoration:none;border:1px solid var(--line)}.book-switches a[aria-current]{color:#20251f;background:var(--lime)}.menu-chapter{margin-top:24px}.menu-chapter h3{font:14px/1.5 var(--mono);color:var(--mint);letter-spacing:0;margin-bottom:13px}.console-panel{background:#172521;color:#e9f0de;border-top:1px solid #557c67;flex:0 0 150px;min-height:90px;max-height:40%;overflow:auto;scrollbar-color:#6c9079 #172521}.console-heading{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #3c604b;font:12px var(--mono);color:var(--mint)}.console-heading button{font:12px var(--mono);border:0;background:none;color:var(--mint);padding:4px 6px;text-decoration:underline}#console-lines{padding:16px 18px}.output-line{font:15px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;padding:0}.output-placeholder{font:13px/1.7 var(--mono);color:#b6c9b7}.console-only{background:#172521}.console-only .console-panel{flex:1;min-height:0;max-height:none;border:0}.console-only .output-line{font-size:18px;line-height:1.8;margin-bottom:13px}.console-only #console-lines{padding:24px}.console-only .preview-toolbar .clear-output{margin-left:auto;text-decoration:underline;font-size:12px}.legacy-list{margin:30px 0}.legacy-list>div{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:20px 0}.legacy-list p{font:14px var(--mono)}
+@media(max-width:1050px){.books-shelf{gap:16px}.books-shelf .book{grid-template-columns:30px 1fr;min-height:310px}.books-shelf .book-spine{padding:18px 8px;font-size:11px}.books-shelf .book-cover{padding:18px}.books-shelf .book-top{display:block;font-size:11px;line-height:1.8}.books-shelf .book h3{font-size:43px;min-height:100px}.books-shelf .book-cover>p{font-size:15px;min-height:72px}.books-shelf .book-bottom{display:block;font-size:11px}.books-shelf .book-bottom b{margin-top:13px}.lesson-explanation,.code-guide,.prediction,.expected-result,.workspace-note,.mdn-link{grid-column:1/-1}.lesson-intro .lead{grid-row:auto}.lesson-explanation{grid-row:auto}.code-guide dl{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.console-only .console-panel{min-height:440px}.has-console:not(.console-only) .preview-stage,.has-console:not(.console-only) .preview-stage iframe{min-height:330px}.has-console:not(.console-only) .console-panel{min-height:130px;max-height:220px}}
+@media(max-width:800px){.books-shelf{grid-template-columns:minmax(0,1fr);gap:25px}.books-shelf .book{min-height:260px;grid-template-columns:35px 1fr}.books-shelf .book-cover{padding:20px 25px}.books-shelf .book-top{display:flex;font-size:12px}.books-shelf .book h3{font-size:64px;min-height:0;margin:25px 0 22px}.books-shelf .book-javascript h3{font-size:52px}.books-shelf .book-cover>p{min-height:0}.books-shelf .book-bottom{display:flex;align-items:end}.books-shelf .book-bottom b{margin-top:0}.books-library .section-heading{display:block}.books-library .section-heading>span{display:block;margin-top:10px;line-height:1.7}.portal-heading h1{font-size:clamp(43px,8vw,65px)}}
+@media(max-width:720px){.books-shelf .book-cover{padding:20px}.books-shelf .book-top{font-size:11px}.books-shelf .book h3{font-size:58px}.books-shelf .book-javascript h3{font-size:50px}.books-shelf .book-bottom{font-size:11px}.chapter-tabs{gap:8px;padding:14px 0}.chapter-tabs a{font-size:12px;padding:8px}.book-chapter-heading h2{font-size:27px}.book-chapter-heading>p:last-child{font-size:15px}.book-chapter-heading>p:first-child{font-size:12px}.experiment-list h3{font-size:21px}.book-page .chapter-intro h1{font-size:70px}.book-page.book-javascript .chapter-intro h1{font-size:45px}.chapter-note .book-prerequisite{font-size:15px}.code-guide dl{display:block}.code-guide dt code{font-size:13px}.code-guide dd{font-size:14px}.code-guide summary,.prediction summary,.expected-result summary{font-size:12px}.lesson-explanation p{font-size:15px}.workspace-note{font-size:12px}.console-only .console-panel{min-height:360px;max-height:none}.console-only .output-line{font-size:17px}.has-console:not(.console-only) .preview-stage,.has-console:not(.console-only) .preview-stage iframe{min-height:350px;height:350px}.has-console:not(.console-only) .console-panel{min-height:150px;max-height:230px}.legacy-list>div{display:block}.legacy-list .button{margin-top:14px}.menu-chapter h3{font-size:13px}.book-switches a{font-size:12px}.portal-heading h1{font-size:clamp(43px,9vw,62px)}}
+@media(max-width:1050px){.info-scroll{display:block}}
 @media print{body,.lesson-mode{height:auto;overflow:visible;background:white;color:black;display:block}.site-header,.site-footer,.desk-bar,.pane-heading,.bench-toolbar,.preview-toolbar,.file-tabs,.bench-status,.suggestion-button,.skip,#toast,dialog{display:none!important}.studio,.studio-grid,.workbench,.panes{display:block;height:auto;min-height:0}.info-scroll{overflow:visible;display:block;color:black}.lesson-intro{background:white;border:0}.lesson-intro .lead,.after-experiment p{color:black}.code-highlight{display:none}.code-surface textarea{color:black;background:white;min-height:500px;resize:both}.code-pane{background:white}.preview-pane{break-before:page}.preview-stage{min-height:500px}.home,.chapter-page,.about-page{padding:0}.chapter-note,.book{background:white;color:black}.book h3,.chapter-intro h1 span,.opening,.portal-heading h1 span{color:black}}
 </style>
 </head>
@@ -26,310 +31,666 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a href="#home" class="wordmark" aria-label="FNF Branding home">fnf<span class="wordmark-dot">.</span><span class="wordmark-label">A design<br>playground</span></a>
-<nav aria-label="Main navigation"><a href="#chapter/web-design" data-nav="chapter">Chapters <span class="nav-count">1</span></a><a href="#playground" data-nav="playground">Free play</a><a href="#about" data-nav="about">About this place</a></nav>
-<a href="#lesson/hello" class="header-start">Open the desk</a>
+<nav aria-label="Main navigation"><a href="#books" data-nav="books">Books <span class="nav-count">3</span></a><a href="#playground" data-nav="playground">Free play</a><a href="#about" data-nav="about">About this place</a></nav>
+<a href="#lesson/html-words" class="header-start">Start with HTML</a>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer class="site-footer"><a href="#home" class="footer-logo">fnf.</a><p>Make a change. Notice what happens.</p><a href="#about">Sources & credits</a><span>fnfbranding.com</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Go back to the starter?</h2><p>This resets the three files for this experiment. You can undo the reset until you leave the page.</p><div class="actions"><button data-action="confirm-reset" class="button primary">Reset experiment</button><button data-action="cancel-reset" class="button">Keep my changes</button></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Go back to the starter?</h2><p>This resets the code files for this exercise. You can undo the reset until you leave the page.</p><div class="actions"><button data-action="confirm-reset" class="button primary">Reset exercise</button><button data-action="cancel-reset" class="button">Keep my changes</button></div></dialog>
 <noscript><p class="noscript">These experiments need JavaScript for editing and live previews. You can still explore <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website">MDN’s first website guide</a>.</p></noscript>
 <script>'use strict';
-const baseCSS = `* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 32px;
-  background: #f1f3ec;
-  color: #25382c;
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
-}
-h1 { font-size: 48px; line-height: 1.05; }
-button, a { font: inherit; }
-button { cursor: pointer; }`;
-const clubHTML = `<main>
-  <p>Friday, after work</p>
-  <h1>The tiny<br>website club.</h1>
-  <p>A place to make something just because.</p>
-</main>`;
-const lessons = [
-{id:'hello',title:'Put something on the page',short:'Your first HTML',minutes:6,file:'html',
-intro:'A webpage can begin with a few words. HTML gives those words a role: a heading, a paragraph, or a link.',
-explain:'The <h1> element is the main heading. A <p> holds a paragraph. Opening and closing tags wrap the content; the browser draws what is between them.',
-task:'Replace “The tiny website club” with the name of something you would love to start. Then rewrite the sentence underneath.',
-hint:'Edit the words between <h1> and </h1>. Keep the tags. The <br> element creates a line break and does not need a closing tag.',
-notice:'What would a visitor understand about this place from the words alone?',html:clubHTML,css:baseCSS,js:'// No JavaScript needed yet.\n',
-change:{label:'Try a different headline',file:'html',from:'The tiny<br>website club.',to:'A very small<br>big idea.'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax'},
-{id:'structure',title:'Give the content a shape',short:'Elements & structure',minutes:8,file:'html',
-intro:'Good structure helps people scan a page. It also gives browsers and assistive technology useful information about the content.',
-explain:'Use <main> for the main content, <h1> for its main heading, and <ul> with <li> elements for a list. A link uses an href attribute to name its destination.',
-task:'Add one more <li> to the list. Change the link text so it tells someone where the link goes.',
-hint:'Copy a complete <li>...</li> line and change its words. The link points to #details: the element with id="details" on this page.',
-notice:'Does the page make sense when you read only the heading, list, and link?',
-html:`<main>
-  <h1>Bring one thing.</h1>
-  <p>A small gathering for people who make things.</p>
-  <ul>
-    <li>An idea you cannot stop thinking about</li>
-    <li>A pen that still works</li>
-  </ul>
-  <a href="#details">Read the gathering details</a>
-  <section id="details">
-    <h2>Friday. 7 pm. Our kitchen.</h2>
-    <p>No perfect ideas required.</p>
-  </section>
-</main>`,css:baseCSS+'\nsection { margin-top: 64px; }\na { color: inherit; }',js:'',change:{label:'Add a list item',file:'html',from:'  </ul>',to:'    <li>Something you made by accident</li>\n  </ul>'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs'},
-{id:'color',title:'Change the atmosphere',short:'Color & contrast',minutes:8,file:'css',
-intro:'The same words can feel different on a different surface. Start with one background and one readable text color.',
-explain:'A CSS rule selects an element, then sets properties inside curly braces. body selects the page. background paints its surface; color sets the text color.',
-task:'Change the two color values on body. Try a dark background with light text, then a light background with dark text.',
-hint:'A hex color begins with # and has six digits, such as #ffffff for white. Change one value at a time and keep the semicolon.',
-notice:'Can you comfortably read the smallest sentence? A strong mood still needs readable contrast.',html:clubHTML,css:baseCSS,js:'',change:{label:'Try an evening palette',file:'css',from:'background: #f1f3ec;\n  color: #25382c;',to:'background: #25382c;\n  color: #f1f3ec;'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units'},
-{id:'type',title:'Let type do the talking',short:'Typography & hierarchy',minutes:10,file:'css',
-intro:'Typography tells someone what to read first and how to move through a page. Size is only one part of it.',
-explain:'font-family chooses a typeface. font-size controls its size. line-height sets the height of each line. max-width limits how far a line of text can stretch.',
-task:'Change the heading to Georgia, serif. Try a smaller heading and a looser line-height. Keep the paragraph easy to read.',
-hint:'Change the h1 rule to affect only the heading. Try font-size: 36px and line-height: 1.2. Later rules can override earlier rules for the same element.',
-notice:'Which words get your attention first? Does a new typeface change what you expect from this club?',html:clubHTML,css:baseCSS+`\nh1 {
-  font-family: Arial, sans-serif;
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-p { max-width: 34ch; }`,js:'',change:{label:'Try a serif heading',file:'css',from:'font-family: Arial, sans-serif;\n  font-size: 56px;',to:'font-family: Georgia, serif;\n  font-size: 56px;'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals'},
-{id:'space',title:'Make room for the message',short:'The box model',minutes:8,file:'css',
-intro:'Every element occupies a box. The space inside and around that box changes how the page feels.',
-explain:'padding sits between the content and its border. margin sits outside the border. Neither changes the words, but both change their relationship to everything nearby.',
-task:'Increase main’s padding from 16px to 48px. Then change its margin. Watch which side of the border gains space.',
-hint:'One value applies to all sides. margin: 32px 0 gives the top and bottom 32px, and the left and right 0.',notice:'Which elements feel related? Which need a little more distance?',
-html:`<main>
-  <p>A little invitation</p>
-  <h1>Come make<br>a mess.</h1>
-  <p>Bring an unfinished idea. We will bring snacks.</p>
-</main>`,css:baseCSS+`\nbody { background: #e3e8de; padding: 24px; }
-main {
-  background: #ffffff;
-  border: 2px solid #25382c;
-  padding: 16px;
-  margin: 16px 0;
-}
-h1 { margin: 16px 0; }
-p { margin: 0; }`,js:'',change:{label:'Give it breathing room',file:'css',from:'padding: 16px;',to:'padding: 48px;'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model'},
-{id:'layout',title:'Arrange a few things',short:'Layout with CSS Grid',minutes:10,file:'css',
-intro:'A layout is a set of relationships. A grid can turn a list of items into columns without changing their HTML order.',
-explain:'display: grid creates a grid. grid-template-columns describes its columns. repeat(2, 1fr) makes two equal columns; gap adds space between them.',
-task:'Change the grid from two columns to one, then three. Try increasing gap to 24px.',
-hint:'The number in repeat(2, 1fr) is the column count. Keep the content in an order that makes sense when stacked.',notice:'When do the items become too narrow? A layout needs to suit its content.',
-html:`<main>
-  <h1>Tonight’s menu.</h1>
-  <div class="menu">
-    <article><h2>Make</h2><p>One rough idea.</p></article>
-    <article><h2>Share</h2><p>One useful question.</p></article>
-    <article><h2>Eat</h2><p>Something on toast.</p></article>
-  </div>
-</main>`,css:baseCSS+`\n.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-article { background: #d8e69b; padding: 20px; }
-h2 { margin-top: 0; }`,js:'',change:{label:'Try one column',file:'css',from:'repeat(2, 1fr)',to:'repeat(1, 1fr)'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids'},
-{id:'responsive',title:'Let the page change size',short:'Responsive design',minutes:10,file:'css',
-intro:'A good website adapts when the space changes. A phone is not a small screenshot of a desktop page.',
-explain:'A media query applies CSS only when a condition is true. Here the layout becomes two columns when the preview is at least 420px wide. Below that, it stays in one column.',
-task:'Use the Wide and Phone preview buttons. Change 420px to 600px and compare where the layout changes. Use Focus preview if you need more room.',
-hint:'The query measures the preview’s width, not your whole browser. On a narrow screen, Wide fills the available space. Use Focus preview for more room.',notice:'Does the heading fit? Can someone use the page without horizontal scrolling?',
-html:`<main class="poster">
-  <section><p>Friday’s small gathering</p><h1>Good ideas.<br>Bad drawings.<br>Great company.</h1></section>
-  <aside><h2>Everyone starts somewhere.</h2><p>7 pm. Bring a pen. Stay for a snack.</p></aside>
-</main>`,css:baseCSS+`\n.poster { display: grid; gap: 24px; }
-h1 { font-size: clamp(32px, 6vw, 64px); }
-aside { background: #d8e69b; padding: 24px; }
-@media (min-width: 420px) {
-  .poster { grid-template-columns: 2fr 1fr; }
-}`,js:'',change:{label:'Move the breakpoint',file:'css',from:'min-width: 420px',to:'min-width: 600px'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design'},
-{id:'interaction',title:'Make the page respond',short:'A little JavaScript',minutes:12,file:'js',
-intro:'HTML makes a button. CSS gives it a form. JavaScript lets it do something when a person uses it.',
-explain:'querySelector finds an element. addEventListener listens for a click. The function inside runs when that click happens, updating the paragraph’s textContent.',
-task:'Click the button in the preview. Edit the message inside the JavaScript quotation marks and click again.',
-hint:'Keep quotation marks around the message and braces around the function. Use Run preview to restart the interaction.',notice:'Does the button label tell you what will happen? Try reaching it with Tab and pressing Enter.',
-html:`<main>
-  <h1>A tiny invitation.</h1>
-  <button type="button" id="invite">Open the invitation</button>
-  <p id="message" aria-live="polite">There is something here for you.</p>
-</main>`,css:baseCSS+'\nbutton { padding: 14px 20px; border: 0; background: #25382c; color: white; }\nbutton:focus-visible { outline: 3px solid #b83d28; outline-offset: 4px; }',
-js:`const button = document.querySelector('#invite');
-const message = document.querySelector('#message');
-
-button.addEventListener('click', () => {
-  message.textContent = 'You are invited. Bring your unfinished ideas.';
-});`,change:{label:'Change the invitation',file:'js',from:'You are invited. Bring your unfinished ideas.',to:'Friday at seven. There will be toast.'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events'},
-{id:'motion',title:'Add a small moment of delight',short:'States & transitions',minutes:8,file:'css',
-intro:'A small transition can make a state change easier to follow. It should support the interaction and respect people who prefer less motion.',
-explain:'transition connects two values over time. :hover responds to a pointer; :focus-visible supports keyboard focus. The reduced-motion query removes movement when requested by the device.',
-task:'Hover over or tab to the button. Change translateY(-6px) to translateY(-12px), then make the transition slower.',
-hint:'The minus sign moves the button upward. 200ms is one fifth of a second. Keep the reduced-motion rule at the bottom.',notice:'Does the movement help you notice the button, or get in the way?',
-html:'<main><p>A small experiment in movement</p><h1>Ready when<br>you are.</h1><button type="button">Just a little lift</button></main>',
-css:baseCSS+`\nbutton {
-  background: #25382c;
-  color: #ffffff;
-  padding: 20px 28px;
-  border: 0;
-  transition: transform 200ms ease-out, background 200ms ease-out;
-}
-button:hover, button:focus-visible {
-  transform: translateY(-6px);
-  background: #b83d28;
-}
-button:focus-visible { outline: 3px solid #b83d28; outline-offset: 5px; }
-@media (prefers-reduced-motion: reduce) {
-  button { transition: none; }
-  button:hover, button:focus-visible { transform: none; }
-}`,js:'',change:{label:'Try a bigger lift',file:'css',from:'translateY(-6px)',to:'translateY(-12px)'},ref:'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion'},
-{id:'make',title:'Make a little place of your own',short:'Your first small website',minutes:20,file:'html',
-intro:'Bring the pieces together. Make a one-page invitation for a fictional shop, club, exhibition, or gathering. Give it a reason to exist.',
-explain:'Start with one visitor and one useful action. Rewrite the HTML, make a few deliberate CSS choices, and give the button a clear response. All three files are yours to edit.',
-task:'Choose who it is for. Change the name, headline, colors, and button message. Test at phone width, then download your HTML file.',
-hint:'Try a late-night toast shop for tired students, a drawing club for beginners, or a tiny exhibition in your kitchen. Keep the offer specific.',notice:'Ask a friend: What is this place? Who is it for? What would you do next? Listen before explaining your intention.',
-html:`<main>
-  <header><strong>AFTER HOURS</strong><span>Open late. Come as you are.</span></header>
-  <section class="intro">
-    <p>A toast shop for the way home.</p>
-    <h1>Something warm.<br>Before you<br>call it a night.</h1>
-    <p>Three good things on toast. A seat for a minute.</p>
-    <button type="button" id="menu-button">What’s on tonight?</button>
-    <p id="menu-message" aria-live="polite"></p>
-  </section>
-  <footer>Tuesday–Sunday · 6 pm–midnight · A fictional place, made by you.</footer>
-</main>`,
-css:`* { box-sizing: border-box; }
-body { margin: 0; background: #25382c; color: #f1f3ec; font: 18px/1.5 Arial, sans-serif; }
-main { max-width: 1000px; margin: auto; padding: 28px; }
-header { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid; padding-bottom: 20px; }
-header span { font-size: 14px; }
-.intro { padding: 48px 0; }
-h1 { font: 400 clamp(44px, 9vw, 88px)/1 Georgia, serif; margin: 24px 0; }
-p { max-width: 42ch; }
-button { font: inherit; background: #d8e69b; color: #25382c; border: 0; padding: 16px 22px; cursor: pointer; }
-button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
-footer { border-top: 1px solid; padding-top: 20px; font-size: 14px; }
-@media (max-width: 420px) {
-  main { padding: 20px; }
-  .intro { padding: 24px 0; }
-}`,js:`const button = document.querySelector('#menu-button');
-const message = document.querySelector('#menu-message');
-
-button.addEventListener('click', () => {
-  message.textContent = 'Tonight: mushroom, kimchi cheese, or honey butter toast.';
-});`,change:{label:'Make it a drawing club',file:'html',from:'AFTER HOURS',to:'THE UNFINISHED CLUB'},ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website'}
+const books = [
+ {id:'html',name:'HTML',number:'01',file:'html',color:'lime',tagline:'Give your words a structure.',description:'Begin with a single paragraph. Learn elements, links, images, and a complete HTML page, one small step at a time.',prerequisite:'No coding knowledge needed. Start here.',outcome:'A clear, unstyled page about something you care about.',ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content',chapters:[
+  {id:'first-elements',title:'Your first elements',description:'Text, tags, headings, and what the browser does with them.'},
+  {id:'meaning-and-lists',title:'Meaning and lists',description:'Emphasis, nesting, and grouping related items.'},
+  {id:'links-and-names',title:'Links and names',description:'An ordinary link first. A name tag next. Then connect them.'},
+  {id:'pictures-and-controls',title:'Pictures and simple controls',description:'Add an image, a button, an input, and a disclosure.'},
+  {id:'a-page-of-your-own',title:'A page of your own',description:'Groups, page regions, a document, and a small final project.'}
+ ]},
+ {id:'css',name:'CSS',number:'02',file:'css',color:'mint',tagline:'Change how a page looks.',description:'Start with one color rule. Build up to readable type, spacing, simple layouts, and a page that fits a phone.',prerequisite:'Use the HTML book first, especially tags, attributes, and groups. The HTML beside each example uses those ideas.',outcome:'A small styled page with a layout you can explain.',ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics',chapters:[
+  {id:'first-rules',title:'Your first rules',description:'Selectors, properties, values, and named colors.'},
+  {id:'readable-type',title:'Readable type',description:'Typeface, size, weight, and the distance between lines.'},
+  {id:'space-and-boxes',title:'Space and boxes',description:'Margin, padding, borders, and width, separately.'},
+  {id:'choosing-and-combining',title:'Choosing and combining rules',description:'Classes, the cascade, inheritance, and sizing boxes.'},
+  {id:'first-layouts',title:'Your first layouts',description:'Flex, gaps, grid, and what a fraction of space really means.'},
+  {id:'different-screens',title:'Different screens and states',description:'Relative width, responsive layouts, hover, keyboard focus, and your project.'}
+ ]},
+ {id:'javascript',name:'JavaScript',number:'03',file:'js',color:'coral',tagline:'Give a page a response.',description:'Start by printing a message. Learn values and names before functions, and functions before clicks.',prerequisite:'Exercises 1–18 start without HTML or CSS. Before chapter 5, finish the HTML book and learn CSS selectors.',outcome:'A small working click counter, with every line introduced earlier.',ref:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting',chapters:[
+  {id:'see-a-result',title:'See a result',description:'Print text and numbers. Calculate and combine.'},
+  {id:'names-and-values',title:'Names and values',description:'Store a value, change it, and compare it.'},
+  {id:'choices-and-lists',title:'Choices and lists',description:'Make a decision. Keep a list. Find an item.'},
+  {id:'reusable-steps',title:'Reusable steps',description:'Functions, inputs, returned values, and a first loop.'},
+  {id:'meet-the-page',title:'Meet the webpage',description:'Properties first, then finding and changing an HTML element.'},
+  {id:'respond-to-a-person',title:'Respond to a person',description:'A named click handler, an input, and a tiny final project.'}
+ ]}
 ];
+const lessons = [];
+function addLesson(bookId,chapter,id,record){
+ const book=books.find(b=>b.id===bookId);
+ const order=lessons.filter(l=>l.book===bookId).length;
+ lessons.push({id,book:bookId,chapter:book.chapters[chapter-1].id,chapterNumber:chapter,order,file:book.file,files:bookId==='html'?['html']:bookId==='css'?['html','css']:['js'],html:'',css:'',js:'',minutes:5,mode:bookId==='javascript'?'console':'page',ref:book.ref,requires:[],introduces:[],...record});
+}
+const imageAssets={
+ '/assets/cup.svg':'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180"><rect width="240" height="180" fill="white"/><path d="M65 55h100v65q0 25-25 25H90q-25 0-25-25Z" fill="coral"/><path d="M165 65h15q35 25 0 50h-15" fill="none" stroke="black" stroke-width="9"/><path d="M50 150h130" stroke="black" stroke-width="6"/></svg>',
+ '/assets/leaf.svg':'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180"><rect width="240" height="180" fill="white"/><path d="M55 140Q30 30 190 25q10 130-135 115Z" fill="seagreen"/><path d="m55 145 105-90" stroke="black" stroke-width="6"/></svg>'
+};
 
 'use strict';
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const storageKey='fnf-chapters-v1';
-const files=['html','css','js'];
-let storageOK=true, state={drafts:{},done:[],notes:{},last:'hello'}, active=null, tab='html', paused=false, phone=false, focused=false, timer, undoReset=null;
-try {
+addLesson('html',1,'html-words',{
+ title:'Put one sentence on a page',short:'Your first paragraph',introduces:['p'],
+ intro:'HTML gives content a role. Start with one sentence inside a paragraph. There is no CSS or JavaScript in this example.',
+ explain:'An element has an opening tag, content, and a closing tag. Here <p> starts a paragraph. </p> ends it. The slash belongs in the closing tag. The browser displays the words, not the tags.',
+ html:'<p>Hello, world.</p>',
+ guide:[['<p>','Start a paragraph.'],['Hello, world.','The text someone will read.'],['</p>','End that paragraph.']],
+ task:'Replace Hello, world. with one sentence about yourself. Keep <p> and </p> in place.',
+ hint:'Change only the words between the two tags. For example: <p>I like drawing.</p>',
+ predict:'Which part will appear in the result: the tags or the words?',expected:'One plain paragraph. Your browser supplies its default font and spacing.',
+ notice:'Did changing the words change anything about their appearance?',change:{label:'Try another sentence',file:'html',from:'Hello, world.',to:'I made my first change.'}
+});
+addLesson('html',1,'html-two-paragraphs',{
+ title:'Make two separate paragraphs',short:'Opening and closing tags',requires:['p'],introduces:[],
+ intro:'A new line in the editor is not automatically a new paragraph on the page. Use another paragraph element for another paragraph.',
+ explain:'Each <p> needs its own </p>. Putting the elements on separate editor lines makes the code easier to read. The paragraph elements, rather than the editor line breaks, create the separate paragraphs.',
+ html:'<p>I like making things.</p>\n<p>I am learning HTML.</p>',guide:[['<p>...</p>','One complete paragraph.'],['A second <p>...</p>','Another paragraph with its own opening and closing tags.']],
+ task:'Write a different sentence in each paragraph. Then add a third complete paragraph.',
+ hint:'Copy one whole <p>...</p> line. Change the words in the copy.',predict:'Will three editor lines without tags produce three paragraphs?',expected:'Two separated paragraphs before you edit; three after you add one.',
+ notice:'What separates content in the code, and what separates it in the result?',change:{label:'Add a third paragraph',file:'html',from:'<p>I am learning HTML.</p>',to:'<p>I am learning HTML.</p>\n<p>This is another paragraph.</p>'}
+});
+addLesson('html',1,'html-heading',{
+ title:'Give the page a heading',short:'The main heading',requires:['p'],introduces:['h1'],
+ intro:'A heading introduces the page. HTML describes that job with <h1>. It is not just a way to make text larger.',
+ explain:'Use one main <h1> for this small page. A paragraph explains the heading. Browsers usually draw an h1 larger and bolder, but its purpose is to identify the main topic.',
+ html:'<h1>My drawing club</h1>\n<p>A place to draw together.</p>',guide:[['<h1>...</h1>','The main heading. The 1 is part of the tag name.'],['<p>...</p>','A paragraph about that heading.']],
+ task:'Rename the club in the heading. Change the paragraph so it explains what the club does.',hint:'Keep the opening <h1> and closing </h1> matched. The paragraph still uses p.',predict:'Which line will your browser make more prominent?',expected:'One main heading followed by a paragraph.',
+ notice:'Does the heading tell someone what the page is about?',change:{label:'Rename the club',file:'html',from:'My drawing club',to:'The unfinished club'}
+});
+addLesson('html',1,'html-subheadings',{
+ title:'Give a section its own heading',short:'Heading levels',requires:['h1','p'],introduces:['h2'],
+ intro:'A page can have a main topic and smaller topics beneath it. Use h2 for a section beneath the h1.',
+ explain:'The numbers describe heading levels. h1 introduces the page; h2 introduces a section of it. Choose the level for the content’s place in the structure, not for a preferred font size.',
+ html:'<h1>My drawing club</h1>\n<p>We draw together.</p>\n<h2>What to bring</h2>\n<p>Bring a pencil and some paper.</p>',guide:[['<h2>...</h2>','A section heading beneath the main heading.']],
+ task:'Add another h2 section called When we meet, followed by a paragraph with a day and time.',hint:'Use the same h2-and-p pattern as the What to bring section.',predict:'Should the second section have another h1 or an h2?',expected:'A main heading, then a smaller section heading. Your new section should use the same level.',
+ notice:'Can you understand the page by reading only its headings?',change:{label:'Add a meeting section',file:'html',from:'<p>Bring a pencil and some paper.</p>',to:'<p>Bring a pencil and some paper.</p>\n<h2>When we meet</h2>\n<p>Friday at seven.</p>'}
+});
+addLesson('html',2,'html-strong',{
+ title:'Mark something as important',short:'Strong importance',requires:['p'],introduces:['strong','nesting'],
+ intro:'One element can sit inside another. Use strong inside a paragraph to mark important words.',
+ explain:'The inner element closes before the outer element: close strong first, then p. This is nesting. Browsers usually show strong text in bold. Its meaning is importance.',
+ html:'<p>Please bring <strong>your own pencil</strong>.</p>',guide:[['<strong>...</strong>','Mark these words as important.'],['</strong> before </p>','Finish the inner element before finishing its paragraph.']],
+ task:'Move the strong tags so only the word pencil is marked as important.',hint:'Keep all the sentence’s words inside p. Put strong immediately around pencil.',predict:'Which words will appear bolder before you edit?',expected:'One paragraph with just part of the sentence emphasized as important.',
+ notice:'Does the important part match what someone needs to remember?',change:{label:'Focus the importance',file:'html',from:'<strong>your own pencil</strong>',to:'your own <strong>pencil</strong>'}
+});
+addLesson('html',2,'html-emphasis',{
+ title:'Change the emphasis of a sentence',short:'Stress emphasis',requires:['p','nesting'],introduces:['em'],
+ intro:'Emphasis can change the way a sentence sounds. The em element marks a word you would stress when speaking.',
+ explain:'Browsers usually draw em text in italics. Use it for stress, rather than simply to decorate a word. It nests inside a paragraph the same way strong does.',
+ html:'<p>I said we should draw <em>today</em>.</p>',guide:[['<em>...</em>','Stress these words when reading the sentence aloud.']],
+ task:'Move em from today to draw. Read both versions aloud.',hint:'Remove the first pair of em tags, keeping the word today. Put a matching pair around draw.',predict:'How does stressing today differ from stressing draw?',expected:'One italicized word inside a plain paragraph.',
+ notice:'What changes in the meaning when the stressed word changes?',change:{label:'Stress a different word',file:'html',from:'draw <em>today</em>',to:'<em>draw</em> today'}
+});
+addLesson('html',2,'html-list',{
+ title:'Make a list of things',short:'Unordered lists',requires:['nesting'],introduces:['ul','li'],
+ intro:'A shopping list has items, not separate little essays. Use a list element to describe that relationship.',
+ explain:'ul holds an unordered list. Each li is one list item inside it. Close each li before starting the next. The indentation is for your reading; the tags tell the browser what belongs where.',
+ html:'<ul>\n  <li>A pencil</li>\n  <li>Some paper</li>\n</ul>',guide:[['<ul>...</ul>','The whole unordered list.'],['<li>...</li>','One item in that list.'],['Two spaces before li','Indentation helps people see the nesting.']],
+ task:'Add a third item. Then put your favorite item first.',hint:'Add a complete <li>...</li> before </ul>, so it stays inside the list.',predict:'Will changing the item order change the bullet style?',expected:'A list with a bullet beside each item.',
+ notice:'Why is a list useful here instead of one long paragraph?',change:{label:'Add one more item',file:'html',from:'</ul>',to:'  <li>A curious question</li>\n</ul>'}
+});
+addLesson('html',2,'html-numbered-list',{
+ title:'Put steps in order',short:'Ordered lists',requires:['ul','li'],introduces:['ol'],
+ intro:'Some lists need an order. An ordered list numbers its items for you.',
+ explain:'ol is the container for an ordered list. Its items still use li. The browser supplies the numbers, so you do not type 1, 2, and 3 into the text.',
+ html:'<ol>\n  <li>Open your sketchbook.</li>\n  <li>Draw one object.</li>\n  <li>Share your drawing.</li>\n</ol>',guide:[['<ol>...</ol>','A list whose order matters.'],['li','The same list-item element you already know.']],
+ task:'Add a new step between the first and second items. Watch the numbers update.',hint:'Insert a complete li line. Let the browser handle the numbering.',predict:'What will happen to the numbers after the inserted step?',expected:'A numbered list in the same order as the li elements.',
+ notice:'Would reversing these steps still make sense?',change:{label:'Insert a new step',file:'html',from:'  <li>Draw one object.</li>',to:'  <li>Choose a pencil.</li>\n  <li>Draw one object.</li>'}
+});
+addLesson('html',3,'html-attributes',{
+ title:'Give an element extra information',short:'Your first attribute',requires:['p'],introduces:['attribute','title-attribute'],
+ intro:'An attribute gives an element extra information. It lives inside the opening tag, after the tag name.',
+ explain:'title="An extra note" is an attribute. title is the name; the quoted text is its value. A mouse hover may show this note as a tooltip. It is not a replacement for visible instructions or an accessible label.',
+ html:'<p title="An extra note">Move your pointer over this sentence.</p>',guide:[['title','The attribute’s name.'],['=','Connect the name to its value.'],['"An extra note"','The value, inside quotation marks.'],['<p title="...">','Put the attribute in the opening tag. The closing tag remains </p>.']],
+ task:'Change the title value. If you have a mouse, hover over the paragraph to read it. Keep the visible sentence useful on its own.',hint:'Edit the text between the quotation marks, not the word title. On a phone, the tooltip may not appear.',predict:'Will the title value become another visible paragraph?',expected:'The same visible sentence. On many desktop browsers, hovering reveals the extra note.',
+ notice:'Which information should stay visible rather than depend on hovering?',change:{label:'Change the extra note',file:'html',from:'An extra note',to:'This is an attribute value'}
+});
+addLesson('html',3,'html-link',{
+ title:'Make an ordinary link',short:'Links and destinations',requires:['attribute'],introduces:['a','href','url'],
+ intro:'A link has a clickable label and a destination. Those are two different things.',
+ explain:'The a element makes a link. Its href attribute holds the destination URL, or web address. The text between <a> and </a> is the label someone clicks. Changing the label does not change the destination.',
+ html:'<a href="https://example.com">Visit Example</a>',guide:[['<a>...</a>','A link element.'],['href="https://example.com"','The web address the link points to.'],['Visit Example','The clickable label. This is not the address.']],
+ task:'Change only the label to Read the example website. Leave the destination unchanged. Then identify which part you would edit to point somewhere else.',hint:'href stays inside the opening tag. The label stays between the tags. External navigation is disabled in this preview; clicking reports the destination. The downloaded page uses ordinary links.',predict:'Does changing Visit Example change where the link goes?',expected:'One underlined link. Its label changes when you edit the words between the tags.',
+ notice:'Does your label tell someone where the link leads?',change:{label:'Change just the label',file:'html',from:'Visit Example',to:'Read the example website'}
+});
+addLesson('html',3,'html-id',{
+ title:'Give one element a name tag',short:'An ID is a name',requires:['attribute','h2'],introduces:['id'],
+ intro:'An id gives one element a unique name within the page. Giving it a name does not make it into a link.',
+ explain:'id="meeting" names this heading meeting. Use that ID only once on this page. No # is needed in the id value. In the next exercise, a link will use that name as its destination.',
+ html:'<h2 id="meeting">When we meet</h2>\n<p>Friday at seven.</p>',guide:[['id="meeting"','Give this heading the unique name meeting.'],['When we meet','The heading’s visible text. It can differ from the ID.']],
+ task:'Change the ID from meeting to schedule. Leave the visible heading unchanged.',hint:'Edit the quoted value after id=. The preview should look the same: an ID is not a styling instruction.',predict:'Will a different ID change the visible heading?',expected:'A heading and paragraph. Renaming the ID should not change how they look.',
+ notice:'Can you point to the visible text and the separate name tag in the code?',change:{label:'Rename the element',file:'html',from:'id="meeting"',to:'id="schedule"'}
+});
+addLesson('html',3,'html-anchor',{
+ title:'Link to a place on this page',short:'Connect href and id',requires:['id','a','href','h1','h2','p'],introduces:['fragment'],minutes:7,
+ intro:'Now connect two things you already know: a link and an element’s ID. The # means the destination is a named place on this page.',
+ explain:'href="#meeting" points to id="meeting". The destination name must match exactly. The # goes in href, not in id. There is no hidden website or separate file called meeting.',
+ html:'<h1>Our drawing day</h1>\n<a href="#meeting">Jump to the meeting time</a>\n<p>First, we will choose something to draw.</p>\n<p>We can draw things from the kitchen.</p>\n<p>A cup is a good place to start.</p>\n<p>Try looking at its shape.</p>\n<p>Notice how the handle joins the body.</p>\n<p>Use more than one page if you like.</p>\n<p>Take a break when you need one.</p>\n<p>Then show someone what you noticed.</p>\n<h2 id="meeting">Meeting time</h2>\n<p>Friday at seven.</p>',
+ guide:[['href="#meeting"','Directions to the element named meeting on this page.'],['id="meeting"','The destination’s name tag.'],['#','A marker for a place within the page, also called a fragment.']],
+ task:'Click the link. Then rename both meeting values to time and click again. Keep the # only in href.',hint:'Change href="#meeting" to href="#time", and id="meeting" to id="time". The paragraphs give the preview enough height to demonstrate the jump.',predict:'What would happen if you renamed only one of the two values?',expected:'Clicking the link scrolls the preview toward the Meeting time heading.',
+ notice:'Which part is the instruction to go somewhere, and which part names that place?',change:{label:'Rename both matching values',file:'html',from:'href="#meeting"',to:'href="#time"',replacements:[['href="#meeting"','href="#time"'],['id="meeting"','id="time"']]}
+});
+addLesson('html',4,'html-image',{
+ title:'Show a picture and describe it',short:'Images, src, and alt',requires:['attribute'],introduces:['img','src','alt'],minutes:7,
+ intro:'An image element points to a picture file. It also needs useful text for someone who cannot see that picture.',
+ explain:'img is a void element: it has no content between tags and no </img>. src gives the picture’s location. alt describes the meaningful content of the picture. This workspace supplies two simple image files to practice with.',
+ html:'<img src="/assets/cup.svg" alt="A coral cup with a handle">',guide:[['<img>','Place an image. No closing img tag is needed.'],['src="/assets/cup.svg"','Use the picture file called cup.svg inside the assets folder.'],['alt="A coral cup with a handle"','Describe what the picture conveys. It is not a visible caption.']],
+ task:'Change cup.svg to leaf.svg. Rewrite the alt text to describe the new image.',hint:'Keep /assets/ at the start of the path. The other picture is a green leaf.',predict:'Which attribute changes the picture, and which changes its text alternative?',expected:'A small coral cup. Changing the file to leaf.svg shows a leaf instead.',
+ notice:'Would the alt description still be accurate if the picture did not load?',change:{label:'Try the other picture',file:'html',from:'src="/assets/cup.svg" alt="A coral cup with a handle"',to:'src="/assets/leaf.svg" alt="A green leaf with a dark stem"'}
+});
+addLesson('html',4,'html-button',{
+ title:'Add a button',short:'A control is not a link',requires:['p'],introduces:['button'],
+ intro:'A button is a control someone can activate. It does not automatically know what action to perform.',
+ explain:'Use button for an action, and a for a destination. This button is outside a form and has no JavaScript attached, so clicking it will not change the page. That is expected. We will attach an action in the JavaScript book.',
+ html:'<p>A small invitation</p>\n<button>Open the invitation</button>',guide:[['<button>...</button>','A native button control. Its content is its label.']],
+ task:'Give the button a clearer action label of your own. Use Tab to focus it, then Enter or Space to activate it.',hint:'Change the words between the button tags. No href is needed: this is not a link.',predict:'Will changing the label create an action by itself?',expected:'A paragraph and a button. The button can receive focus but has no attached action yet.',
+ notice:'What would someone expect after reading your button label?',change:{label:'Try a different action label',file:'html',from:'Open the invitation',to:'Show the meeting details'}
+});
+addLesson('html',4,'html-input',{
+ title:'Label a place to type',short:'A text input',requires:['id','attribute'],introduces:['label','for','input','type'],minutes:7,
+ intro:'A text input gives someone a place to type. A visible label tells them what belongs there.',
+ explain:'input is another void element, so it has no closing tag. type="text" requests a text field. The label’s for value matches the input’s id. This connection lets clicking the label focus the field.',
+ html:'<label for="name">Your name</label>\n<input id="name" type="text">',guide:[['<label>...</label>','Visible words describing the field.'],['for="name"','Connect this label to the element with id="name".'],['<input id="name" type="text">','A text field with the unique name name.']],
+ task:'Click the label, then type your name. Change both name attribute values to visitor and check that clicking the label still focuses the field.',hint:'for and id must match, just as href and id had to match for a page link. There is no # in for.',predict:'What does clicking the label do when the two names match?',expected:'A labeled field that accepts text. It does not submit or save that text anywhere.',
+ notice:'How does the label help someone who cannot guess what the field is for?',change:{label:'Change the visible label',file:'html',from:'Your name',to:'What should we call you?'}
+});
+addLesson('html',4,'html-details',{
+ title:'Hide and reveal extra information',short:'Details and summary',requires:['p','nesting'],introduces:['details','summary'],
+ intro:'HTML has a built-in disclosure control. You can open and close it without writing any JavaScript.',
+ explain:'details holds the whole disclosure. Its first summary is the clickable label. Content after the summary is shown when the disclosure is open. The element name details is unrelated to an ID named details.',
+ html:'<details>\n  <summary>What should I bring?</summary>\n  <p>A pencil and some paper.</p>\n</details>',guide:[['<details>...</details>','The whole expandable disclosure.'],['<summary>...</summary>','Its always-visible label.'],['The paragraph after summary','The information that is revealed when opened.']],
+ task:'Open and close the disclosure. Rewrite the question and its answer.',hint:'The summary and paragraph stay inside details. You do not need href or an ID to make this work.',predict:'Which words will be visible while the disclosure is closed?',expected:'A question that expands to reveal a paragraph.',
+ notice:'Can someone guess what information they will find from the summary alone?',change:{label:'Try another question',file:'html',from:'What should I bring?',to:'Do I need drawing experience?'}
+});
+addLesson('html',5,'html-group',{
+ title:'Put related elements in a group',short:'A neutral container',requires:['p','h2','nesting'],introduces:['div'],
+ intro:'Sometimes several elements need a shared container. A div groups them without adding a special meaning of its own.',
+ explain:'div is a generic group. It can contain a heading and paragraphs. It does not automatically add a border, color, or layout. The indentation helps you see what belongs inside it.',
+ html:'<div>\n  <h2>Our first meeting</h2>\n  <p>Friday at seven.</p>\n</div>',guide:[['<div>...</div>','A neutral group of elements.'],['The indented elements','The children inside this group.']],
+ task:'Add a second paragraph inside the div. Then add another paragraph after </div>, outside the group.',hint:'Look for the closing </div>. It separates the inside of the group from the outside.',predict:'Will a div draw a visible box around its contents by default?',expected:'A heading and paragraph. The group itself has no visible border.',
+ notice:'Can you identify which elements belong to the group by reading the tags?',change:{label:'Add a child paragraph',file:'html',from:'</div>',to:'  <p>Bring one unfinished idea.</p>\n</div>'}
+});
+addLesson('html',5,'html-regions',{
+ title:'Name the main part and its sections',short:'Meaningful page regions',requires:['h1','h2','p','nesting'],introduces:['main','section'],
+ intro:'Some containers tell us what their content means. main identifies the page’s main content. section groups a distinct topic, usually with a heading.',
+ explain:'Use one main for this page. Put related sections inside it. A section is not a generic styling box: give it a real topic. Its heading makes that topic clear.',
+ html:'<main>\n  <h1>The drawing club</h1>\n  <section>\n    <h2>When we meet</h2>\n    <p>Friday at seven.</p>\n  </section>\n</main>',guide:[['<main>...</main>','The main content of the page.'],['<section>...</section>','A distinct topic within that content.'],['The h2 inside section','A heading that names the topic.']],
+ task:'Add a second section inside main, with an h2 and a paragraph about what to bring.',hint:'Close the first section before opening another. Both sections belong before </main>.',predict:'Will the second section need another main?',expected:'A main heading with one smaller topic. Your edit adds another topic at the same level.',
+ notice:'How is a meaningful section different from a neutral div?',change:{label:'Add a second topic',file:'html',from:'</main>',to:'  <section>\n    <h2>What to bring</h2>\n    <p>A pencil and some paper.</p>\n  </section>\n</main>'}
+});
+addLesson('html',5,'html-document',{
+ title:'See the whole HTML document',short:'The document around your content',requires:['h1','p','attribute','nesting'],introduces:['doctype','html','lang','head','title','body'],document:true,minutes:8,
+ intro:'Until now, the workspace supplied a blank document around your content. This exercise shows that outer structure for the first time.',
+ explain:'A complete document starts with a doctype. html contains the document. head holds information about it, such as its title. body holds the content people see. The language attribute describes the language of that content.',
+ html:'<!doctype html>\n<html lang="en">\n  <head>\n    <title>My drawing club</title>\n  </head>\n  <body>\n    <h1>My drawing club</h1>\n    <p>A place to draw together.</p>\n  </body>\n</html>',guide:[['<!doctype html>','Tell the browser to use modern HTML. This declaration has no closing tag.'],['<html lang="en">','The document’s outer element. en means its content is in English.'],['<head>...</head>','Information about the document, rather than its visible page content.'],['<title>...</title>','The document name, normally shown in a browser tab.'],['<body>...</body>','The visible page content you have been writing in earlier exercises.']],
+ task:'Change only the title, then only the h1. Compare their jobs. Download the HTML and open it in a browser to see the title on its own tab.',hint:'The embedded preview has no separate browser tab, so its title is not drawn inside the page. That is expected.',predict:'Will a title inside head appear as another heading on the page?',expected:'The h1 and paragraph appear in the page. The title names the document, outside the visible page content.',
+ notice:'Which part describes the document, and which part contains its visible content?',change:{label:'Change the document title',file:'html',from:'<title>My drawing club</title>',to:'<title>A first page by me</title>'}
+});
+addLesson('html',5,'html-project',{
+ title:'Make a plain page of your own',short:'HTML practice project',requires:['main','section','h1','h2','p','ul','li','a','href'],introduces:[],minutes:15,
+ intro:'Bring the HTML ideas together. Make a clear page for a club, a gathering, or something you would like to share. Leave styling for the CSS book.',
+ explain:'Choose elements for the jobs they do: one main heading, sections for topics, a list for related items, and a link with an honest label. Every element in this starter has appeared earlier.',
+ html:'<main>\n  <h1>The drawing club</h1>\n  <p>Make something small, together.</p>\n  <section>\n    <h2>What to bring</h2>\n    <ul>\n      <li>A pencil</li>\n      <li>Some paper</li>\n    </ul>\n  </section>\n  <section>\n    <h2>Find out more</h2>\n    <p>We meet on Friday at seven.</p>\n    <a href="https://example.com">Visit our example website</a>\n  </section>\n</main>',
+ guide:[['No new tags','Use what you have already learned.'],['The starter structure','Replace the topic and words. Keep only the sections your page needs.']],
+ task:'Change the topic, heading, paragraphs, list, and link label. Ask someone to read it. Check whether they can find the main point and the next action.',hint:'You can add a picture, input, or disclosure if it helps, but use the earlier exercise to check its tags and attributes.',predict:'Can this page be useful before adding any CSS?',expected:'A simple, readable page using the browser’s default styles.',
+ notice:'Does the structure make the content easier to understand?',change:{label:'Try a different gathering',file:'html',from:'The drawing club',to:'The Sunday book swap'}
+});
+
+'use strict';
+addLesson('css',1,'css-first-rule',{
+ title:'Change one color with one rule',short:'Your first CSS rule',introduces:['rule','selector','color'],
+ intro:'CSS changes the appearance of HTML. Start with one paragraph and one rule. The HTML tab holds the paragraph; the CSS tab holds its styling.',
+ explain:'Read p { color: blue; } as: find paragraph elements, then make their text blue. The selector is p. Inside the braces, color is the property and blue is its value. A colon separates the property and value; a semicolon ends the declaration.',
+ html:'<p>Hello, CSS.</p>',css:'p {\n  color: blue;\n}',
+ guide:[['p','Select paragraph elements.'],['{ and }','Contain this rule’s declarations.'],['color','The property that controls text color.'],[': blue;','Give it the value blue, then end the declaration.']],
+ task:'Replace blue with red. Keep the punctuation. Look at the HTML tab to see which paragraph the rule selects.',hint:'Red is a named CSS color, so write red without quotation marks.',predict:'Will this change the words or their color?',expected:'A blue paragraph. Changing the value to red makes its text red.',notice:'Which word chooses the element, and which word chooses the color?',change:{label:'Try red text',file:'css',from:'blue',to:'red'}
+});
+addLesson('css',1,'css-selectors',{
+ title:'Choose which element to style',short:'Element selectors',requires:['rule','selector','color'],introduces:[],
+ intro:'A selector tells CSS which elements should receive a rule. Different elements can have different rules.',
+ explain:'h1 selects main headings. p selects paragraphs. These are the HTML element names you already learned. Each rule has its own braces and declarations.',
+ html:'<h1>Our little club</h1>\n<p>Everyone is welcome.</p>',css:'h1 {\n  color: blue;\n}\n\np {\n  color: green;\n}',guide:[['h1','Select the h1 element, not its words.'],['p','Select the paragraph separately.']],
+ task:'Make only the heading red. Leave the paragraph green. Then swap the two color values.',hint:'Edit the declaration inside the h1 rule to affect the heading.',predict:'Would changing p to h1 make that rule affect the paragraph?',expected:'A blue heading and a green paragraph before you edit.',notice:'Can you predict which part of the page will change before running an edit?',change:{label:'Make only the heading red',file:'css',from:'color: blue;',to:'color: red;'}
+});
+addLesson('css',1,'css-background',{
+ title:'Give the page a background',short:'The page surface',requires:['selector','color'],introduces:['background-color'],
+ intro:'Text color and background color do different jobs. A readable page needs a useful relationship between them.',
+ explain:'body is the HTML element around the visible content. Its background-color paints the page surface. color sets the text color. These are two declarations inside the same body rule.',
+ html:'<h1>Come draw with us</h1>\n<p>Bring a pencil.</p>',css:'body {\n  background-color: navy;\n  color: white;\n}',guide:[['body','Select the visible page’s outer element.'],['background-color: navy;','Paint its background navy.'],['color: white;','Set its text to white.']],
+ task:'Try black instead of navy. Then try a white background and black text.',hint:'Change both properties when switching to a light background. White text on white disappears.',predict:'Which declaration changes the surface behind the text?',expected:'Light text on a navy page.',notice:'Can you comfortably read both the heading and the paragraph?',change:{label:'Try a black background',file:'css',from:'background-color: navy;',to:'background-color: black;'}
+});
+addLesson('css',1,'css-color-practice',{
+ title:'Practice matching a selector to a color',short:'Color practice',requires:['color','background-color','selector'],introduces:[],
+ intro:'Use the first three exercises together. Choose one page background and separate colors for two kinds of text.',
+ explain:'The body background sits behind the content. The h1 rule targets the heading, while the p rule targets paragraphs. This example adds no new CSS syntax.',
+ html:'<h1>A small invitation</h1>\n<p>Friday at seven.</p>\n<p>Bring one idea.</p>',css:'body {\n  background-color: white;\n}\n\nh1 {\n  color: navy;\n}\n\np {\n  color: black;\n}',guide:[['Three familiar selectors','body, h1, and p each have a separate job.'],['Both paragraphs','The p rule affects every p on this page.']],
+ task:'Choose a new heading color. Keep both paragraphs easy to read. Add a third paragraph in the HTML tab and see whether it gets the same rule.',hint:'Use named colors such as black, navy, green, red, and white. No hex codes are needed.',predict:'Will a new paragraph use the existing p rule?',expected:'A navy heading and two black paragraphs on white.',notice:'Does the heading stand out without making the information harder to read?',change:{label:'Try a green heading',file:'css',from:'color: navy;',to:'color: green;'}
+});
+addLesson('css',2,'css-font-family',{
+ title:'Choose a typeface family',short:'Font family',requires:['rule'],introduces:['font-family'],
+ intro:'A typeface changes the forms of the letters. Start with two built-in categories, so there are no font files to install.',
+ explain:'font-family chooses the typeface. serif asks the browser for a serif font; sans-serif asks for a font without serifs. These are generic family names. The exact fonts depend on the device.',
+ html:'<h1>The drawing club</h1>\n<p>A place to try something.</p>',css:'body {\n  font-family: serif;\n}',guide:[['font-family','The typeface property.'],['serif','A generic family with small finishing strokes on many letters.'],['sans-serif','A generic family without those serifs.']],
+ task:'Change serif to sans-serif. Compare the shapes of the letters in the same words.',hint:'The hyphen in sans-serif is part of the value. No quotation marks are needed for these generic names.',predict:'Will a new font family change the words?',expected:'The browser’s serif typeface, then its sans-serif typeface after your edit.',notice:'Which visible differences can you describe without calling one better?',change:{label:'Try sans-serif',file:'css',from:'font-family: serif;',to:'font-family: sans-serif;'}
+});
+addLesson('css',2,'css-font-size',{
+ title:'Set a text size',short:'Numbers and pixels',requires:['rule'],introduces:['font-size','px'],
+ intro:'Many CSS values combine a number and a unit. px is the pixel unit. Keep the number and the unit together.',
+ explain:'font-size: 24px sets the paragraph’s text size to 24 CSS pixels. Changing this value does not change the HTML paragraph into a heading.',
+ html:'<p>Small changes are worth noticing.</p>',css:'p {\n  font-size: 24px;\n}',guide:[['font-size','The size of the text.'],['24px','A number followed immediately by its unit.']],
+ task:'Try 16px, then 32px. Compare how many words fit on one line.',hint:'Write 32px, not 32 px. Keep the semicolon after the value.',predict:'What might happen to line breaks when the text gets larger?',expected:'A paragraph set at 24 pixels.',notice:'At what size does this sentence become comfortable to read?',change:{label:'Try larger type',file:'css',from:'24px',to:'32px'}
+});
+addLesson('css',2,'css-font-weight',{
+ title:'Change the weight of the letters',short:'Font weight',requires:['rule'],introduces:['font-weight'],
+ intro:'Weight changes how heavy the letterforms appear. It is separate from the size of the text.',
+ explain:'font-weight can use the values normal and bold. This is a visual choice. HTML strong still describes importance, even when CSS changes its appearance.',
+ html:'<p>There is room for your idea.</p>',css:'p {\n  font-weight: normal;\n}',guide:[['font-weight','Control the heaviness of the letterforms.'],['normal and bold','Two keyword values for this exercise.']],
+ task:'Change normal to bold. Keep the HTML and text size unchanged.',hint:'This rule selects p, so its weight changes even though you did not use a strong element.',predict:'Will bold necessarily make the text taller?',expected:'A normal-weight paragraph before your edit.',notice:'How does a heavier weight affect where your eye goes?',change:{label:'Try bold text',file:'css',from:'normal',to:'bold'}
+});
+addLesson('css',2,'css-line-height',{
+ title:'Make several lines easier to read',short:'Line height',requires:['font-size','px'],introduces:['line-height'],
+ intro:'When text wraps, the distance between lines matters. Line height controls the height of each line’s space.',
+ explain:'A unitless line-height is a multiplier of the text’s font size. With 20px text, line-height: 1.5 gives each line a 30px-high line box. The letter size stays 20px.',
+ html:'<p>We meet to draw, look closely, and share unfinished ideas. You do not need to be good at drawing to begin.</p>',css:'p {\n  font-size: 20px;\n  line-height: 1;\n}',guide:[['line-height: 1;','Use one times the font size for each line’s space.'],['line-height: 1.5;','Use one and a half times the font size. No unit is needed for this multiplier.']],
+ task:'Change 1 to 1.5. If the paragraph fits on one line, narrow the preview using Phone.',hint:'Change only the line-height value. A larger font-size would change a different thing.',predict:'Will line-height make the letters themselves larger?',expected:'A paragraph with tight line spacing. Larger line-height separates its lines.',notice:'Which setting makes it easier to find the beginning of the next line?',change:{label:'Add space between lines',file:'css',from:'line-height: 1;',to:'line-height: 1.5;'}
+});
+addLesson('css',3,'css-margin',{
+ title:'Put space outside an element',short:'Margin',requires:['px','background-color'],introduces:['margin'],
+ intro:'Margin is space outside an element’s box. A colored background makes that space easier to notice.',
+ explain:'margin: 40px puts 40 pixels outside all four sides of each paragraph. The margin is not painted with the paragraph’s background. Zero removes the margin for this rule.',
+ html:'<p>One idea.</p>\n<p>Another idea.</p>',css:'p {\n  background-color: lightyellow;\n  margin: 0;\n}',guide:[['margin','Space outside the paragraph’s box.'],['0','No margin. Zero does not need a unit.'],['40px','The same amount on all four sides in this shorthand.']],
+ task:'Change the margin from 0 to 40px. Look at the space outside the yellow areas.',hint:'The background belongs to the paragraph. The unpainted space around it is outside the box.',predict:'Will increasing margin make the yellow area around the letters bigger?',expected:'Two yellow paragraphs with their margins removed. Your edit adds space outside them.',notice:'Which colored edges help you tell inside space from outside space?',change:{label:'Add outside space',file:'css',from:'margin: 0;',to:'margin: 40px;'}
+});
+addLesson('css',3,'css-padding',{
+ title:'Put space inside an element',short:'Padding',requires:['px','background-color','margin'],introduces:['padding'],
+ intro:'Padding is space inside the box, between the content and its edge. Compare it with the margin you just tried.',
+ explain:'padding: 30px adds 30 pixels inside all four sides. The background extends through the padding. The margin in this example stays unchanged.',
+ html:'<p>An idea needs a little room.</p>',css:'p {\n  background-color: lightblue;\n  margin: 20px;\n  padding: 0;\n}',guide:[['padding','Space inside the element’s box.'],['margin: 20px;','Keep this outside space unchanged while testing padding.']],
+ task:'Change padding from 0 to 30px. Then compare changing margin instead.',hint:'A one-value padding declaration applies to all four sides, just like a one-value margin declaration.',predict:'Which change will add more blue space around the text?',expected:'A blue paragraph with outside space but no added inside space.',notice:'Can you explain margin and padding without using the same definition?',change:{label:'Add inside space',file:'css',from:'padding: 0;',to:'padding: 30px;'}
+});
+addLesson('css',3,'css-border',{
+ title:'Draw the edge of the box',short:'Borders',requires:['px','padding','color'],introduces:['border'],
+ intro:'A border makes the edge of an element visible. The padding sits inside it; the margin sits outside it.',
+ explain:'border is a shorthand with three values here: width, style, and color. 2px solid black means a two-pixel-wide, continuous, black border.',
+ html:'<p>A small framed idea.</p>',css:'p {\n  padding: 20px;\n  border: 2px solid black;\n}',guide:[['2px','The border’s thickness.'],['solid','A continuous line rather than dots or dashes.'],['black','The border’s color.']],
+ task:'Change 2px to 6px. Then try red instead of black.',hint:'Keep solid between the width and color. Change one value at a time.',predict:'Will a thicker border change the words?',expected:'A paragraph with a thin border and padding inside it.',notice:'Where is the padding relative to the border?',change:{label:'Try a thicker border',file:'css',from:'2px solid black',to:'6px solid black'}
+});
+addLesson('css',3,'css-width',{
+ title:'Choose a box’s content width',short:'Width',requires:['px','border'],introduces:['width'],
+ intro:'Width controls how far a box’s content area stretches. Start with a fixed pixel value and watch text wrap.',
+ explain:'The browser’s default content-box sizing makes width refer to the content area. Borders and padding, if present, add to that width. We will change that sizing model in a later exercise.',
+ html:'<p>A small space can hold a surprisingly long thought.</p>',css:'p {\n  width: 160px;\n  border: 2px solid black;\n}',guide:[['width: 160px;','Give the content area a width of 160 pixels.'],['The border','Sits around that area, rather than being included in its 160 pixels by default.']],
+ task:'Try 240px, then 100px. Watch the paragraph’s line breaks.',hint:'A smaller width gives each line less room. The text size is unchanged.',predict:'Which width will produce more lines?',expected:'A narrow bordered paragraph.',notice:'What changes when the width changes, and what stays the same?',change:{label:'Try a wider content area',file:'css',from:'160px',to:'240px'}
+});
+addLesson('css',4,'css-class',{
+ title:'Select one group of elements',short:'Classes and the dot',requires:['selector','color'],introduces:['class','class-selector'],minutes:7,
+ intro:'An element selector affects all matching tags. A class lets you name a group and style only the elements in that group.',
+ explain:'In HTML, class="note" adds the class name note. In CSS, .note selects that class. The dot belongs in the CSS selector, not in the HTML attribute value. Several elements can share a class.',
+ html:'<p class="note">Bring your own pencil.</p>\n<p>We have some spare paper.</p>',css:'.note {\n  color: red;\n}',guide:[['class="note"','Add the class name note to this HTML element.'],['.note','Select HTML elements with that class.'],['The dot','Means a class selector here. It is not part of the class name.']],
+ task:'Add class="note" to the second paragraph. Then change the class color.',hint:'The attribute goes in the second paragraph’s opening tag: <p class="note">.',predict:'Will the unclassified paragraph become red before your edit?',expected:'Only the paragraph with class="note" is red.',notice:'How is a shared class different from a unique HTML ID?',change:{label:'Change the note color',file:'css',from:'color: red;',to:'color: blue;'}
+});
+addLesson('css',4,'css-cascade',{
+ title:'See which matching rule wins',short:'The cascade',requires:['rule','selector','color'],introduces:['source-order'],
+ intro:'A page can have more than one rule for the same element. When otherwise equally ranked declarations conflict, later ones win.',
+ explain:'Both rules here use exactly the same selector and property, so the later color declaration wins. This is a simple case of the cascade. It does not mean the last rule always wins against every other kind of selector.',
+ html:'<p>Which color will I be?</p>',css:'p {\n  color: blue;\n}\n\np {\n  color: red;\n}',guide:[['Two p rules','Both select the same paragraph.'],['The later color declaration','Wins in this equal-selector example.']],
+ task:'Predict the color. Then swap the positions of the two rules without changing their values.',hint:'Move a whole rule, including its selector and braces. Do not leave a declaration outside the braces.',predict:'Which color will appear before you swap the rules?',expected:'A red paragraph, because the red declaration comes later.',notice:'Why was it useful to compare rules with exactly the same selector first?',change:{label:'Change the winning value',file:'css',from:'color: red;',to:'color: green;'}
+});
+addLesson('css',4,'css-inheritance',{
+ title:'Let text inherit a value',short:'Parents and children',requires:['color','selector'],introduces:['inheritance'],
+ intro:'Some properties pass from a parent element to its children. Text color is one of them.',
+ explain:'body contains the visible content. Its color is inherited by the h1 and p here. A more direct p color declaration gives the paragraph its own value instead. Not every CSS property inherits; borders, for example, do not.',
+ html:'<h1>Our little club</h1>\n<p>We draw together.</p>',css:'body {\n  color: green;\n}\n\np {\n  color: blue;\n}',guide:[['body color','A text color that children can inherit.'],['p color','A value set directly on the paragraph.']],
+ task:'Change the body color. Check which text follows it and which text keeps its own color.',hint:'The heading has no separate color rule. The paragraph does.',predict:'Will changing the body color change both lines?',expected:'A green heading and a blue paragraph.',notice:'Which value came from a parent, and which was set on the element itself?',change:{label:'Change the inherited color',file:'css',from:'color: green;',to:'color: red;'}
+});
+addLesson('css',4,'css-box-sizing',{
+ title:'Decide what width includes',short:'Border-box sizing',requires:['width','padding','border'],introduces:['box-sizing'],minutes:7,
+ intro:'You already know content, padding, and border. Now decide whether an assigned width includes all three.',
+ explain:'content-box is the browser’s default: padding and border add to the specified width. border-box includes them inside the specified width instead. This changes sizing, not the border’s appearance.',
+ html:'<p>A box with padding and a border.</p>',css:'p {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n  box-sizing: content-box;\n}',guide:[['content-box','200px content + 40px padding + 10px border = 250px across.'],['border-box','200px across in total, including padding and border.']],
+ task:'Change content-box to border-box. Compare the outside width of the box.',hint:'There is 20px padding on each side and a 5px border on each side. Count both sides.',predict:'Which sizing model makes the outside width 200px?',expected:'A box that starts 250px wide in total, then becomes 200px wide with border-box.',notice:'Why can sizing be surprising when padding is added to a fixed width?',change:{label:'Include padding and border',file:'css',from:'content-box',to:'border-box'}
+});
+addLesson('css',5,'css-flex',{
+ title:'Put a group’s children in a row',short:'A first flex layout',requires:['class','class-selector'],introduces:['display-flex'],
+ intro:'Layout rules belong on a container. Flex can arrange that container’s direct children along a row.',
+ explain:'display: flex turns .row into a flex container. Its two paragraph children become flex items. You do not need to add display: flex to each paragraph.',
+ html:'<div class="row">\n  <p>Tea</p>\n  <p>Toast</p>\n</div>',css:'.row {\n  display: flex;\n}',guide:[['.row','The div container with class="row".'],['display: flex;','Arrange its direct children in a flex layout. The initial direction is a row.']],
+ task:'Add a third paragraph inside the div. Then remove the display declaration and compare the arrangement.',hint:'The new paragraph belongs before </div>. Keep all items inside the same parent.',predict:'Where will a third paragraph appear in the flex layout?',expected:'Tea and Toast sit alongside each other rather than on separate rows.',notice:'Which element receives the layout rule: the parent or the individual items?',change:{label:'Try a normal block layout',file:'css',from:'display: flex;',to:'display: block;'},extraGuide:[['display: block;','Return this div to its usual block layout for this comparison.']],introduces:['display-flex','display-block']
+});
+addLesson('css',5,'css-gap',{
+ title:'Separate the items in a layout',short:'Gaps between children',requires:['display-flex','padding','background-color'],introduces:['gap'],
+ intro:'Gap adds space between items in a flex or grid layout. It does not add a frame of space around the whole container.',
+ explain:'The gap declaration goes on the same parent as display: flex. The paragraph backgrounds and padding are familiar styling, included so the item edges are easy to see.',
+ html:'<div class="row">\n  <p>Tea</p>\n  <p>Toast</p>\n  <p>Soup</p>\n</div>',css:'.row {\n  display: flex;\n  gap: 8px;\n}\n\np {\n  background-color: lightblue;\n  padding: 10px;\n}',guide:[['gap: 8px;','Eight pixels between neighboring flex items.'],['The p rule','Familiar background and padding to reveal each item’s edges.']],
+ task:'Increase the gap to 24px. Leave the padding at 10px.',hint:'Gap is outside the blue items; padding is inside each blue item.',predict:'Will increasing gap make each blue item itself larger?',expected:'Three blue items separated by a small gap.',notice:'Can you tell which space comes from gap and which comes from padding?',change:{label:'Try a wider gap',file:'css',from:'gap: 8px;',to:'gap: 24px;'}
+});
+addLesson('css',5,'css-grid-fractions',{
+ title:'Divide space between columns',short:'Grid and fr',requires:['class-selector','gap','padding','background-color'],introduces:['display-grid','grid-template-columns','fr'],minutes:8,
+ intro:'Grid can arrange items into columns and rows. Start by telling it how to divide the available column space.',
+ explain:'1fr means one share of the available space, after gaps. 1fr 1fr creates two equal flexible columns in this example. 2fr 1fr gives the first column two shares and the second one share. Content can also impose minimum sizes, so start with short words.',
+ html:'<div class="grid">\n  <p>One</p>\n  <p>Two</p>\n  <p>Three</p>\n</div>',css:'.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\np {\n  background-color: lightyellow;\n  padding: 10px;\n}',guide:[['display: grid;','Use grid layout for this container.'],['grid-template-columns','Describe the widths of its columns.'],['1fr 1fr','Two columns with one share each.'],['2fr 1fr','Two shares for the first; one for the second.']],
+ task:'Change only the first 1fr to 2fr. Then change both columns to 2fr 2fr and compare.',hint:'Fractions are relative shares. Increasing both equally keeps the proportions equal. It does not create more page width.',predict:'Will 2fr 2fr look different from 1fr 1fr for these short items?',expected:'Two equal columns, with the third item on a new row.',notice:'Explain fr as shares of space, rather than a fixed number of pixels.',change:{label:'Give the first column two shares',file:'css',from:'1fr 1fr',to:'2fr 1fr'}
+});
+addLesson('css',5,'css-repeat',{
+ title:'Write repeated columns more briefly',short:'Repeat without a surprise',requires:['grid-template-columns','fr','display-grid'],introduces:['repeat'],minutes:7,
+ intro:'repeat is shorthand for repeating a column description. Its first number counts columns; the second part describes each one.',
+ explain:'repeat(2, 1fr) means 1fr 1fr. repeat(3, 1fr) means 1fr 1fr 1fr. Changing the count changes the number of columns. Changing every equal share from 1fr to 2fr does not change their equal proportions.',
+ html:'<div class="grid">\n  <p>One</p>\n  <p>Two</p>\n  <p>Three</p>\n</div>',css:'.grid {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 12px;\n}\n\np {\n  background-color: lightblue;\n  padding: 10px;\n}',guide:[['repeat(2, 1fr)','Repeat a one-share column twice.'],['2','The number of columns in this repeated pattern.'],['1fr','The size description of each repeated column.']],
+ task:'Change repeat(2, 1fr) to repeat(3, 1fr). Then test repeat(3, 2fr). Predict which edit changes the arrangement.',hint:'The comma separates the repeat count from the repeated column description.',predict:'Which number counts the columns?',expected:'Two columns initially, then three equal columns after the first edit.',notice:'Why does increasing every fr value equally leave the proportions unchanged?',change:{label:'Try three equal columns',file:'css',from:'repeat(2, 1fr)',to:'repeat(3, 1fr)'}
+});
+addLesson('css',6,'css-percent',{
+ title:'Use a width that follows its container',short:'Percentage widths',requires:['width','background-color'],introduces:['percent'],
+ intro:'A pixel width stays fixed. A percentage width responds to the width of the containing block.',
+ explain:'For this ordinary paragraph, width: 50% means half of its containing block’s width. The available width changes when you switch the preview between Wide and Phone.',
+ html:'<p>This paragraph takes half the available width.</p>',css:'p {\n  width: 50%;\n  background-color: lightyellow;\n}',guide:[['50%','Half of the containing block’s width in this example.'],['100%','All of that width.']],
+ task:'Change 50% to 100%. Then return to 50% and switch between Wide and Phone.',hint:'The percentage is not half the entire computer screen. It follows the paragraph’s containing block inside the preview.',predict:'Will 50% always mean the same number of pixels?',expected:'A yellow paragraph occupying about half the preview’s content width.',notice:'How does relative sizing differ from a fixed 160px width?',change:{label:'Use the full available width',file:'css',from:'50%',to:'100%'}
+});
+addLesson('css',6,'css-media',{
+ title:'Change the layout when space gets narrow',short:'Your first media query',requires:['display-grid','grid-template-columns','fr','gap','background-color','padding'],introduces:['media-query'],minutes:8,
+ intro:'A media query applies rules only when a condition matches. Use one to change a two-column layout into a one-column layout.',
+ explain:'@media (max-width: 420px) means: when this preview is 420 pixels wide or less, use the rules inside these braces too. The later matching .grid rule changes the columns to 1fr.',
+ html:'<div class="grid">\n  <p>Make</p>\n  <p>Share</p>\n</div>',css:'.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\np {\n  background-color: lightblue;\n  padding: 10px;\n}\n\n@media (max-width: 420px) {\n  .grid {\n    grid-template-columns: 1fr;\n  }\n}',guide:[['@media (...)','Start a conditional group of CSS rules.'],['max-width: 420px','Match preview widths up to and including 420 pixels.'],['The inner .grid rule','Use one column when that condition matches.'],['Two closing braces','One closes the .grid rule; the other closes the media group.']],
+ task:'Compare Wide and Phone. Then change 420px to 600px. Use Focus preview if you need a wider area.',hint:'The query measures the preview, not the whole browser. A narrow browser can make both preview options match the condition.',predict:'At 375 pixels wide, should this example have one column or two?',expected:'Two columns above 420 pixels and one column at or below 420 pixels.',notice:'Why is changing a layout more useful than shrinking a desktop screenshot?',change:{label:'Move the breakpoint',file:'css',from:'420px',to:'600px'}
+});
+addLesson('css',6,'css-hover',{
+ title:'Show a pointer state',short:'Hover',requires:['background-color','color','padding'],introduces:['hover'],
+ intro:'A state selector can apply when someone interacts with an element. Hover responds to a pointing device over the element.',
+ explain:'button:hover selects a button while a pointer is over it. The colon connects the element selector to its hover state. The ordinary button rule still provides its other styles.',
+ html:'<button>Come draw with us</button>',css:'button {\n  background-color: navy;\n  color: white;\n  padding: 12px;\n}\n\nbutton:hover {\n  background-color: blue;\n}',guide:[['button:hover','Select the button in its hover state.'],['The second background-color','Override the usual background while hovered.']],
+ task:'Move your pointer over the button. Change the hover color to green.',hint:'Touchscreens do not have a reliable hover interaction. The normal label must remain understandable without hovering. No click action is attached yet.',predict:'Which color appears when the pointer leaves the button?',expected:'A navy button that becomes blue while hovered on a pointer device.',notice:'Can someone understand the button without discovering its hover state?',change:{label:'Try a green hover state',file:'css',from:'background-color: blue;',to:'background-color: green;'}
+});
+addLesson('css',6,'css-focus',{
+ title:'Make keyboard focus easy to see',short:'Focus-visible and outline',requires:['padding','border'],introduces:['focus-visible','outline'],
+ intro:'People can move through controls with a keyboard. A visible focus indicator shows which control is ready to activate.',
+ explain:'button:focus-visible targets a button when the browser decides focus should be visibly indicated, commonly after keyboard navigation. outline draws an indicator around it without taking up layout space.',
+ html:'<button>First choice</button>\n<button>Second choice</button>',css:'button {\n  padding: 12px;\n}\n\nbutton:focus-visible {\n  outline: 3px solid red;\n}',guide:[['button:focus-visible','Style a button when keyboard focus needs an indicator.'],['outline: 3px solid red;','A red, three-pixel continuous outline. The value pattern is like border.']],
+ task:'Click inside the preview, then use Tab to move between the buttons. Change the outline color or thickness.',hint:'Tab moves focus; Enter or Space activates a focused button. These example buttons have no JavaScript action. Keep a visible indicator rather than removing it.',predict:'Which button should have an indicator at a time?',expected:'A visible red outline when a button receives keyboard-visible focus.',notice:'Could you identify the focused control without using the pointer?',change:{label:'Try a thicker focus outline',file:'css',from:'3px solid red',to:'5px solid red'}
+});
+addLesson('css',6,'css-project',{
+ title:'Style a small page with familiar rules',short:'CSS practice project',requires:['class-selector','font-family','font-size','line-height','margin','padding','display-grid','grid-template-columns','fr','gap','media-query','hover','focus-visible','outline'],introduces:[],minutes:18,
+ intro:'Make a clear page for one small gathering. Use only the rules you have already tried. Choose what matters, then make it easy to read.',
+ explain:'This starter combines type, spacing, classes, grid, a media query, and link states. There are no imported fonts, CSS resets, animations, or new layout functions hidden in it.',
+ html:'<main>\n  <h1>The drawing club</h1>\n  <p>Make something small, together.</p>\n  <div class="topics">\n    <p class="topic">Bring a pencil.</p>\n    <p class="topic">Come on Friday.</p>\n  </div>\n  <a href="https://example.com">Read the example website</a>\n</main>',
+ css:'body {\n  font-family: sans-serif;\n  background-color: white;\n  color: black;\n  padding: 20px;\n}\n\nh1 {\n  font-size: 36px;\n  color: navy;\n}\n\np {\n  line-height: 1.5;\n}\n\n.topics {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.topic {\n  background-color: lightyellow;\n  padding: 16px;\n}\n\na:hover {\n  color: green;\n}\n\na:focus-visible {\n  outline: 3px solid red;\n}\n\n@media (max-width: 420px) {\n  .topics {\n    grid-template-columns: 1fr;\n  }\n}',
+ guide:[['A combination of familiar rules','Change one at a time and say what it affects.'],['.topics and .topic','Two class names: topics is on the container; topic is on each highlighted paragraph. Each uses the class selector you already learned.']],
+ task:'Choose readable colors and type sizes. Adjust the spacing and column shares. Check Phone, and tab to the link. Explain one choice to someone else.',hint:'Use the earlier exercises as a reference. Keep your first version small. The CSS tab changes the form; the HTML tab changes the words.',predict:'Which rule would you change to give the first column more space?',expected:'A styled invitation with two highlighted topics that stack on a narrow preview.',notice:'Can you connect each style choice to something a visitor needs?',change:{label:'Change the heading color',file:'css',from:'color: navy;',to:'color: green;'}
+});
+
+'use strict';
+addLesson('javascript',1,'js-print',{
+ title:'Print one message',short:'Your first instruction',introduces:['console.log','string','statement'],
+ intro:'JavaScript follows instructions. Start with one instruction that prints a message in the Output panel. There is no HTML or CSS to read yet.',
+ explain:'console.log is a built-in browser command for showing a value. The dot connects console to its log command. Parentheses hold what to print. Quotation marks mean the value is text, also called a string. A semicolon ends this instruction.',
+ js:'console.log("Hello, world.");',guide:[['console.log','The browser’s print-to-console command. Our Output panel displays its messages.'],['("Hello, world.")','Put the value to print inside parentheses.'],['" and "','Mark the beginning and end of the text.'],[';','End this instruction.']],
+ task:'Change Hello, world. to a short message of your own. Keep the quotation marks and punctuation.',hint:'Write your words between the quotation marks. Do not put another unescaped quotation mark inside that message yet.',predict:'Will the quotation marks themselves be printed?',expected:'Output shows Hello, world. The page preview is not needed for this exercise.',notice:'Can you identify the instruction and the value it prints?',change:{label:'Print another message',file:'js',from:'Hello, world.',to:'I made my first instruction.'}
+});
+addLesson('javascript',1,'js-numbers',{
+ title:'Print a number instead of text',short:'Numbers and strings',requires:['console.log','string'],introduces:['number'],
+ intro:'JavaScript distinguishes numbers from text. A number has no quotation marks around it.',
+ explain:'7 is a number. "7" is a string containing the character 7. They can look alike when printed, but JavaScript can treat them differently in calculations. Each console.log call prints another line here.',
+ js:'console.log(7);\nconsole.log("7");',guide:[['7','A numeric value.'],['"7"','A text value containing a digit.'],['Two console.log instructions','Print two values, in order.']],
+ task:'Change the first value to 12 and the second to "twelve". Keep the first unquoted and the second quoted.',hint:'Words need quotation marks when they are string values. Numbers do not.',predict:'Can two different types of value look similar in plain output?',expected:'Two lines that both initially show 7.',notice:'Which difference is easier to see in the code than in the output?',change:{label:'Print a different number',file:'js',from:'console.log(7);',to:'console.log(12);'}
+});
+addLesson('javascript',1,'js-arithmetic',{
+ title:'Ask JavaScript to calculate',short:'Arithmetic',requires:['console.log','number'],introduces:['arithmetic'],
+ intro:'An expression can calculate a value before it is printed. Start with addition.',
+ explain:'JavaScript evaluates 3 + 4, then gives the result to console.log. The math signs are operators: + adds, - subtracts, * multiplies, and / divides. This exercise uses only numbers.',
+ js:'console.log(3 + 4);',guide:[['3 + 4','An expression that calculates a value.'],['+ - * /','Addition, subtraction, multiplication, and division.']],
+ task:'Predict the result, then change + to *. Try 12 / 3 next.',hint:'Keep the calculation inside the console.log parentheses. Do not quote it, or it becomes text.',predict:'Will 3 * 4 produce the same result as 3 + 4?',expected:'One line showing 7 before you edit.',notice:'What is printed: the written expression or its calculated value?',change:{label:'Try multiplication',file:'js',from:'3 + 4',to:'3 * 4'}
+});
+addLesson('javascript',1,'js-join-text',{
+ title:'Join two pieces of text',short:'The other job of plus',requires:['console.log','string','arithmetic'],introduces:['concatenation'],
+ intro:'The + sign can join strings as well as add numbers. The kind of value matters.',
+ explain:'"Hello, " + "Jun" joins two strings. Spaces inside quotation marks belong to the text. With 3 + 4, both values are numbers, so + adds. With "3" + "4", it joins text into "34". If one side is a string and the other is a number, + converts the number to text and joins them.',
+ js:'console.log("Hello, " + "Jun");\nconsole.log(3 + 4);\nconsole.log("3" + "4");\nconsole.log("Count: " + 3);',guide:[['"Hello, " + "Jun"','Join two text values. Notice the space after the comma.'],['3 + 4','Add two numbers.'],['"3" + "4"','Join two strings that happen to contain digits.'],['"Count: " + 3','Join a string and a number. The number becomes text, producing Count: 3.']],
+ task:'Replace Jun with your name. Predict all four lines before running. Try removing the space after the comma.',hint:'Spaces outside strings help format the code. A space you want to print belongs inside a string.',predict:'Which line prints 7, and which prints 34?',expected:'A greeting, then 7, then 34, then Count: 3.',notice:'Why is it useful to distinguish a numeric value from a string?',change:{label:'Greet everyone',file:'js',from:'"Jun"',to:'"everyone"'}
+});
+addLesson('javascript',2,'js-const',{
+ title:'Give a value a name',short:'A first variable',requires:['console.log','string'],introduces:['const','variable'],
+ intro:'A variable lets you refer to a value by a name. Start with a name that will not be reassigned.',
+ explain:'const name = "Jun" creates a binding called name with the value "Jun". The equals sign assigns that value; it is not asking a question. Writing name later looks up its value. Do not put quotation marks around the variable name when you want that lookup.',
+ js:'const name = "Jun";\nconsole.log(name);',guide:[['const','Declare a name that cannot be reassigned.'],['name','The variable’s name, chosen by us.'],['= "Jun"','Assign the string value to that name.'],['console.log(name)','Print the value referred to by name, not the literal word name.']],
+ task:'Change the assigned name value to your own name. Then compare console.log(name) with console.log("name").',hint:'Change the quoted value after =. Keep the variable name the same in both lines.',predict:'Does console.log(name) print Jun or the word name?',expected:'One line showing Jun.',notice:'Which part is the name, and which part is the value?',change:{label:'Assign another name',file:'js',from:'"Jun"',to:'"Alex"'}
+});
+addLesson('javascript',2,'js-let',{
+ title:'Change the value a name refers to',short:'Reassignment with let',requires:['variable','console.log','number'],introduces:['let','reassignment'],
+ intro:'Some values change while a program runs. Use let when you want to reassign a variable.',
+ explain:'let count = 1 creates the variable. Later, count = 2 gives that existing variable a new value. Do not write let again to reassign it. The instructions run from top to bottom.',
+ js:'let count = 1;\nconsole.log(count);\ncount = 2;\nconsole.log(count);',guide:[['let count = 1;','Create a variable that can be reassigned.'],['count = 2;','Give the existing variable a new value.'],['The two log calls','Observe its value before and after reassignment.']],
+ task:'Change the reassigned value from 2 to 5. Keep the first value at 1.',hint:'Edit the count = 2 line, not the let declaration.',predict:'Will the first printed line change when you edit only the later assignment?',expected:'1, then 2 on a second line.',notice:'When in the program does the value change?',change:{label:'Reassign to five',file:'js',from:'count = 2;',to:'count = 5;'}
+});
+addLesson('javascript',2,'js-update',{
+ title:'Use an old value to make a new one',short:'An update step',requires:['let','reassignment','arithmetic'],introduces:[],
+ intro:'A changing variable can take part in its own update. Read the right side of the assignment first.',
+ explain:'In count = count + 1, JavaScript reads the current count, adds one, then stores the result back in count. Assignment is a step performed over time, not a statement that two mathematical expressions are always equal.',
+ js:'let count = 1;\ncount = count + 1;\nconsole.log(count);',guide:[['count + 1','Calculate using the current value.'],['count = ...','Store that calculated result as the new value.']],
+ task:'Add a second count = count + 1 line before console.log. Predict the final value.',hint:'There should be one let declaration, followed by two update instructions, then the log.',predict:'After two updates starting at 1, what value will be printed?',expected:'2 before you add another update.',notice:'How many times does the update run in this code?',change:{label:'Add one more update',file:'js',from:'console.log(count);',to:'count = count + 1;\nconsole.log(count);'}
+});
+addLesson('javascript',2,'js-compare',{
+ title:'Ask a question about two values',short:'Comparisons and booleans',requires:['console.log','number'],introduces:['comparison','boolean'],
+ intro:'A comparison produces a yes-or-no value: true or false. These values are called booleans.',
+ explain:'5 > 3 asks whether five is greater than three. < means less than. === asks whether two values are strictly equal, including their type. These are comparisons, unlike the single = used for assignment.',
+ js:'console.log(5 > 3);\nconsole.log(5 < 3);\nconsole.log(5 === 5);',guide:[['> and <','Compare whether a value is greater or less.'],['===','Compare strict equality. It is not the assignment sign =.'],['true and false','Boolean values, without quotation marks.']],
+ task:'Change the numbers so the first comparison becomes false. Then compare 5 === "5".',hint:'The number 5 and the string "5" have different types, so strict equality treats them as different.',predict:'Which of the three starter comparisons is false?',expected:'true, false, then true.',notice:'How does asking a comparison differ from assigning a value?',change:{label:'Make the first comparison false',file:'js',from:'5 > 3',to:'2 > 3'}
+});
+addLesson('javascript',3,'js-if',{
+ title:'Run a step only when a condition is true',short:'A first if statement',requires:['comparison','console.log','string'],introduces:['if','block'],
+ intro:'An if statement makes a choice. It runs a group of instructions only when its condition is true.',
+ explain:'The comparison inside parentheses is the condition. The braces hold the block of instructions to run. If the condition is false, JavaScript skips that block and continues afterward.',
+ js:'if (5 > 3) {\n  console.log("The condition is true.");\n}',guide:[['if (...)','Check a condition.'],['5 > 3','The familiar comparison used as the condition.'],['{ ... }','A block containing the instruction to run if it is true.']],
+ task:'Change the condition to 2 > 3. Run it again. Then make it true with a different comparison.',hint:'An empty Output panel is expected when this condition is false. No instruction outside the block prints anything.',predict:'Will the message print if the comparison becomes false?',expected:'A message when the condition is true; no printed line when it is false.',notice:'Which part makes the decision, and which part is the optional action?',change:{label:'Try a false condition',file:'js',from:'5 > 3',to:'2 > 3'}
+});
+addLesson('javascript',3,'js-else',{
+ title:'Choose between two paths',short:'If and else',requires:['if','block','const','comparison'],introduces:['else'],
+ intro:'Else gives an if statement another path to take when the condition is false.',
+ explain:'Only one of these two blocks runs. The first runs when seats > 0 is true; the else block runs when it is false. The variable makes the situation easy to change.',
+ js:'const seats = 2;\n\nif (seats > 0) {\n  console.log("There is room.");\n} else {\n  console.log("We are full.");\n}',guide:[['else','The alternative path when the if condition is false.'],['seats > 0','A comparison using the stored number.']],
+ task:'Change seats to 0, then to 4. Predict which message appears each time.',hint:'The const variable is assigned once when the program starts. Editing the starter and running again creates a new run.',predict:'Will both messages print during one run?',expected:'There is room. with the initial value of 2.',notice:'How does this make the two outcomes explicit?',change:{label:'Try no remaining seats',file:'js',from:'seats = 2',to:'seats = 0'}
+});
+addLesson('javascript',3,'js-array',{
+ title:'Keep several values in one list',short:'Arrays',requires:['const','string','console.log'],introduces:['array'],
+ intro:'An array is an ordered collection of values. One variable can refer to the whole collection.',
+ explain:'Square brackets hold the array. Commas separate its items. Here each item is a string, so each one has its own quotation marks. The Output panel displays the list in a compact text form.',
+ js:'const snacks = ["Toast", "Soup"];\nconsole.log(snacks);',guide:[['[ ... ]','An array containing items in order.'],[',','Separate one item from the next.'],['snacks','The name referring to the whole array.']],
+ task:'Add "Tea" as a third item. Keep each item quoted and separated by a comma.',hint:'Place the new item before the closing ]. Do not put all three names inside one pair of quotes.',predict:'Will the new value become one more item or one longer string?',expected:'A printed list containing Toast and Soup.',notice:'Why might a list be more useful than separate variables for each snack?',change:{label:'Add a third snack',file:'js',from:'["Toast", "Soup"]',to:'["Toast", "Soup", "Tea"]'}
+});
+addLesson('javascript',3,'js-index',{
+ title:'Read one item from an array',short:'Indexes start at zero',requires:['array','console.log','const'],introduces:['index'],
+ intro:'An index identifies an item’s position in an array. JavaScript starts counting array positions at zero.',
+ explain:'snacks[0] reads the first item; snacks[1] reads the second. Square brackets after the array’s name perform this lookup. They do a different job from the brackets that create the array.',
+ js:'const snacks = ["Toast", "Soup", "Tea"];\nconsole.log(snacks[0]);',guide:[['[0] after snacks','Read the item at position zero: the first item.'],['[1] and [2]','The second and third items.']],
+ task:'Print the second item, then the third. Try index 3 and compare the result.',hint:'This three-item array has indexes 0, 1, and 2. Index 3 does not exist, so the result is undefined: no value at that position.',predict:'Which item will snacks[1] read?',expected:'Toast, the item at index 0.',notice:'How does an item’s position differ from the number of items?',change:{label:'Read the second item',file:'js',from:'snacks[0]',to:'snacks[1]'}
+});
+addLesson('javascript',3,'js-length',{
+ title:'Count the items in a list',short:'The length property',requires:['array','const','console.log'],introduces:['length','property-access'],
+ intro:'A list can tell you how many items it contains. That count is stored in its length property.',
+ explain:'snacks.length reads a property of the array. The dot means look up this named property on that value. No parentheses follow length because you are reading a value, not calling a command.',
+ js:'const snacks = ["Toast", "Soup", "Tea"];\nconsole.log(snacks.length);',guide:[['.length','Read the array’s item count.'],['No () after length','This is a property value rather than a function call.']],
+ task:'Add another item in the array. Run again and compare length with the last valid index.',hint:'A four-item array has length 4 and indexes 0 through 3. Length is a count, not the final index.',predict:'Will length be 2 or 3 for the starter array?',expected:'3.',notice:'Why is the last index one less than the length?',change:{label:'Add one item to count',file:'js',from:'"Tea"]',to:'"Tea", "Fruit"]'}
+});
+addLesson('javascript',4,'js-function',{
+ title:'Give a reusable group of steps a name',short:'Your first function',requires:['block','console.log','string'],introduces:['function','function-call'],minutes:7,
+ intro:'A function groups instructions so you can run them by name. Defining the function and calling it are separate steps.',
+ explain:'function greet() defines a function named greet. Its braces hold the instructions. The definition does not print anything on its own. greet() calls the function and runs those instructions.',
+ js:'function greet() {\n  console.log("Hello, everyone.");\n}\n\ngreet();',guide:[['function greet()','Define a function with the name greet.'],['{ ... }','The steps it will run.'],['greet();','Call that function now. Empty parentheses mean no input values are passed here.']],
+ task:'Add a second greet() call. Then remove both calls and compare the output.',hint:'Keep the function definition. Each separate call runs its block again.',predict:'How many lines will two greet() calls print?',expected:'One greeting from the one call below the definition.',notice:'Which part stores the steps, and which part actually runs them?',change:{label:'Call the function twice',file:'js',from:'\ngreet();',to:'\ngreet();\ngreet();'}
+});
+addLesson('javascript',4,'js-parameter',{
+ title:'Give a function an input',short:'Parameters and arguments',requires:['function','function-call','concatenation'],introduces:['parameter'],minutes:7,
+ intro:'A reusable function becomes more useful when it can work with a different input each time.',
+ explain:'name in the definition is a parameter: a local name for the input. "Jun" in the call is the argument: the actual value supplied for this call. Inside the function, name refers to that value.',
+ js:'function greet(name) {\n  console.log("Hello, " + name);\n}\n\ngreet("Jun");\ngreet("Alex");',guide:[['name in greet(name)','The parameter, a name available inside the function.'],['"Jun" in greet("Jun")','The argument value passed in this call.'],['"Hello, " + name','The string joining you already know, using the input value.']],
+ task:'Change both argument values to names of your own. Keep the function definition the same.',hint:'The function’s parameter name is unquoted. The specific names in the calls are strings and need quotes.',predict:'Will both calls print the same greeting name?',expected:'Hello, Jun and Hello, Alex on separate lines.',notice:'What stayed reusable while the inputs changed?',change:{label:'Try a different input',file:'js',from:'greet("Jun")',to:'greet("Sam")'}
+});
+addLesson('javascript',4,'js-return',{
+ title:'Get a value back from a function',short:'Return',requires:['function','parameter','arithmetic','const'],introduces:['return'],minutes:7,
+ intro:'A function can give its result back to the code that called it. That is different from printing inside the function.',
+ explain:'return sends a value back from the function and finishes that call. Here addOne(4) returns 5. The result variable receives it, and a separate console.log prints it.',
+ js:'function addOne(number) {\n  return number + 1;\n}\n\nconst result = addOne(4);\nconsole.log(result);',guide:[['return number + 1;','Give the calculated value back to the caller.'],['const result = addOne(4);','Call the function and store what it returns.'],['console.log(result);','Print that stored result separately.']],
+ task:'Pass in 9 instead of 4. Then change the function so it adds 2 instead of 1.',hint:'The function name is a name we chose; its behavior comes from the instructions in its body.',predict:'What value will result hold before your edit?',expected:'5.',notice:'How is returning a value different from directly printing it?',change:{label:'Pass in another number',file:'js',from:'addOne(4)',to:'addOne(9)'}
+});
+addLesson('javascript',4,'js-loop',{
+ title:'Repeat a step for each item',short:'A for…of loop',requires:['array','const','block','console.log'],introduces:['for-of'],minutes:7,
+ intro:'A loop repeats a group of steps. A for…of loop works through the values of an array one at a time.',
+ explain:'During each pass, snack refers to the next value in snacks. The block prints that value. The loop stops after the final item. This avoids introducing counters and index arithmetic at the same time as your first loop.',
+ js:'const snacks = ["Toast", "Soup", "Tea"];\n\nfor (const snack of snacks) {\n  console.log(snack);\n}',guide:[['for (... of ...)','Run the block once for each value in the collection.'],['const snack','A name for the current item during this pass.'],['snacks','The array to work through.']],
+ task:'Add a fourth snack to the array. Predict how many lines will print before running.',hint:'snack is the current item; snacks is the whole list. Their names are similar but their jobs differ.',predict:'Does the loop print the whole array at once or one item per pass?',expected:'Three lines: Toast, Soup, and Tea.',notice:'What determines when this loop stops?',change:{label:'Repeat for one more item',file:'js',from:'"Tea"]',to:'"Tea", "Fruit"]'}
+});
+addLesson('javascript',5,'js-object',{
+ title:'Read a named property from an object',short:'Objects and properties',requires:['const','property-access','string'],introduces:['object'],minutes:7,
+ intro:'An object groups information under property names. You already read an array’s length property; now make a small object yourself.',
+ explain:'The braces after = create an object here, rather than a function or if block. name: "Jun" defines a property and its value. person.name reads that named property. A property name is not an array index.',
+ js:'const person = {\n  name: "Jun"\n};\n\nconsole.log(person.name);',guide:[['{ name: "Jun" }','An object with one named property.'],['name:','The property name, followed by a colon.'],['person.name','Read that property from the object referred to by person.']],
+ task:'Change the name property’s value. Then compare person.name with the literal string "person.name" in console.log.',hint:'The property’s value needs quotation marks because it is text. The variable and property access do not.',predict:'Will person.name print Jun or the words person.name?',expected:'Jun.',notice:'How is a named property different from an array’s numbered position?',change:{label:'Change the property value',file:'js',from:'"Jun"',to:'"Alex"'}
+});
+addLesson('javascript',5,'js-find-element',{
+ title:'Find something in an HTML page',short:'The document and selectors',requires:['const','property-access','object'],introduces:['document','querySelector','textContent'],mode:'page-console',files:['html','js'],minutes:8,
+ intro:'Now meet the webpage. Use the HTML book first: this example assumes you know a paragraph element. CSS element selectors help too.',
+ explain:'document is the browser’s object for the current page. Its querySelector command finds the first element matching a selector. "p" selects a paragraph, like the CSS selector p. The found element has a textContent property holding its text.',
+ html:'<p>Hello from the page.</p>',js:'const paragraph = document.querySelector("p");\nconsole.log(paragraph.textContent);',guide:[['document','The browser-provided object representing this page.'],['querySelector("p")','Find the first paragraph element. The selector is a string.'],['paragraph','Our variable referring to that found element.'],['.textContent','Read the element’s text content.']],
+ task:'Change the words in the HTML paragraph. Run again and check the printed result.',hint:'Switch to the HTML tab to change the words. The JavaScript is reading them, not supplying them.',predict:'Will the output include the <p> tags?',expected:'The paragraph appears in the page, and its text is printed in Output.',notice:'Which code defines the content, and which code reads it?',change:{label:'Read the whole element in Output',file:'js',from:'console.log(paragraph.textContent);',to:'console.log(paragraph);'},extraGuide:[['console.log(paragraph)','Our Output panel displays this found element as its HTML, so you can compare element and text.']]
+});
+addLesson('javascript',5,'js-change-text',{
+ title:'Change text that is already on a page',short:'Assign to textContent',requires:['document','querySelector','textContent','reassignment'],introduces:[],mode:'page-console',files:['html','js'],
+ intro:'The same textContent property can be read or assigned a new value. The page changes when JavaScript performs that assignment.',
+ explain:'The paragraph variable still refers to the same element. Assigning a string to paragraph.textContent replaces the text inside that element. This is not reassigning the paragraph variable itself, so using const is still appropriate.',
+ html:'<p>Before JavaScript runs.</p>',js:'const paragraph = document.querySelector("p");\nparagraph.textContent = "After JavaScript runs.";',guide:[['paragraph.textContent = ...','Assign a new value to a property on the found element.'],['const paragraph','The variable keeps referring to the same element.']],
+ task:'Change the assigned message. Run again. Compare the HTML starter with the visible page.',hint:'JavaScript runs after the HTML has been added. It replaces the starter text immediately, before you click anything.',predict:'Which sentence will be visible after the program runs?',expected:'The visible paragraph reads After JavaScript runs.',notice:'Why can a const variable refer to an element whose content changes?',change:{label:'Try another message',file:'js',from:'After JavaScript runs.',to:'A small change, made with JavaScript.'}
+});
+addLesson('javascript',5,'js-select-id',{
+ title:'Choose one particular element',short:'Find an element by ID',requires:['querySelector','textContent'],introduces:['id-selector'],mode:'page-console',files:['html','js'],minutes:7,
+ intro:'A page can have several paragraphs. Use the unique ID from the HTML book to choose just one of them.',
+ explain:'The selector "#message" means the element with id="message". The # belongs in the selector string, not in the HTML ID value. querySelector("p") would choose the first paragraph instead.',
+ html:'<p>This paragraph stays the same.</p>\n<p id="message">This one can change.</p>',js:'const message = document.querySelector("#message");\nmessage.textContent = "This is the chosen paragraph.";',guide:[['id="message"','The unique name tag in the HTML.'],['"#message"','The JavaScript selector string pointing to that name tag.']],
+ task:'Rename the ID to greeting in the HTML and update the selector to match. Leave the first paragraph alone.',hint:'Change id="message" to id="greeting" and "#message" to "#greeting". Variable names can stay the same; the matching selector and ID are what matter.',predict:'What will happen if the selector points to an ID that is not present?',expected:'Only the second paragraph changes. A missing match causes an error when this code tries to use its textContent.',notice:'How is this name matching similar to the page links you made in HTML?',change:{label:'Change the chosen paragraph’s text',file:'js',from:'This is the chosen paragraph.',to:'Only this paragraph changed.'}
+});
+addLesson('javascript',6,'js-click',{
+ title:'Run a named function after a click',short:'Your first event listener',requires:['function','querySelector','textContent'],introduces:['addEventListener','event-handler'],mode:'page-console',files:['html','js'],minutes:9,
+ intro:'Instead of changing the page immediately, wait until someone uses a button. You already know every part except the event listener.',
+ explain:'addEventListener connects an event to a function. "click" names the event. greet is the function to call later. Write greet without parentheses here: greet() would run immediately rather than pass the function for later.',
+ html:'<button>Say hello</button>\n<p id="message">Waiting for a hello.</p>',js:'const button = document.querySelector("button");\nconst message = document.querySelector("#message");\n\nfunction greet() {\n  message.textContent = "Hello, everyone.";\n}\n\nbutton.addEventListener("click", greet);',guide:[['function greet() { ... }','The named function you already know how to define.'],['button.addEventListener','Attach a listener to the found button.'],['"click"','The event to listen for. Keyboard activation of this native button can also produce a click.'],['greet, without ()','Give the browser a function to run when the event happens.'],['The comma','Separate the event name from its handler function.']],
+ task:'Click the button. Change the message inside greet and try again. Then activate the button with Tab and Enter.',hint:'The function is defined first and passed to the listener afterward. No arrow function or anonymous callback is needed.',predict:'Should the paragraph change before the button is activated?',expected:'The initial paragraph remains until you activate the button, then changes to the greeting.',notice:'What is the difference between giving a function to the listener and calling it now?',change:{label:'Try another greeting',file:'js',from:'Hello, everyone.',to:'Welcome to the drawing club.'}
+});
+addLesson('javascript',6,'js-input',{
+ title:'Read what someone typed',short:'Input values and input events',requires:['addEventListener','function','querySelector','concatenation','textContent'],introduces:['value','input-event'],mode:'page-console',files:['html','js'],minutes:9,
+ intro:'A text field has a value property containing its current text. An input event tells us that value has changed.',
+ explain:'Read input.value to get the text that is in the field now. The named showName function reads it each time the input event happens. The label and its matching input ID are familiar HTML.',
+ html:'<label for="name">Your name</label>\n<input id="name" type="text">\n<p id="message">Your greeting will appear here.</p>',js:'const input = document.querySelector("#name");\nconst message = document.querySelector("#message");\n\nfunction showName() {\n  message.textContent = "Hello, " + input.value;\n}\n\ninput.addEventListener("input", showName);',guide:[['input.value','Read the field’s current text.'],['"input"','The event name for a user change to this field’s value.'],['showName','Our familiar named function, passed without parentheses.']],
+ task:'Type a name into the field. Change the greeting prefix in the JavaScript. Run again, then type another name.',hint:'Running the preview recreates the page, so the field starts empty again. Your saved code is separate from someone’s temporary typing in the preview.',predict:'Will the greeting update once, or each time the field value changes?',expected:'Typing updates the paragraph with a greeting.',notice:'How is an input’s value different from a paragraph’s textContent?',change:{label:'Change the greeting prefix',file:'js',from:'"Hello, "',to:'"Glad you are here, "'}
+});
+addLesson('javascript',6,'js-project',{
+ title:'Build a tiny working counter',short:'JavaScript practice project',requires:['let','const','querySelector','function','arithmetic','reassignment','concatenation','textContent','addEventListener'],introduces:[],mode:'page-console',files:['html','js'],minutes:15,
+ intro:'Combine changing values, named functions, and a click listener. Every idea in this counter has appeared in an earlier exercise.',
+ explain:'count stores the changing number. The button and message variables refer to HTML elements. Each click calls addOne, which updates count and shows the result. Joining a string and a number with + turns the number into text for this message.',
+ html:'<button>Add one</button>\n<p id="message">You clicked 0 times.</p>',js:'let count = 0;\nconst button = document.querySelector("button");\nconst message = document.querySelector("#message");\n\nfunction addOne() {\n  count = count + 1;\n  message.textContent = "You clicked " + count + " times.";\n}\n\nbutton.addEventListener("click", addOne);',guide:[['count = count + 1','The update step you practiced before adding any events.'],['The named addOne function','Groups the familiar update and text assignment steps.'],['The click listener','Runs those steps after each activation, not while the page is being set up.']],
+ task:'Click three times and explain the new value after each click. Change the increment to 2. Then change the wording to describe something you would like to count.',hint:'Keep one let declaration. Edit the update inside the function. Running the preview again resets the temporary count to its initial value.',predict:'Does defining the function add one before the first click?',expected:'The count starts at zero and increases by one per activation.',notice:'Can you follow one click from the event, through the function, to the updated value and visible message?',change:{label:'Count two at a time',file:'js',from:'count = count + 1;',to:'count = count + 2;'}
+});
+
+'use strict';
+const $=selector=>document.querySelector(selector);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const allFiles=['html','css','js'];
+const storageKey='fnf-books-v1';
+const playground={id:'playground',title:'Free play',short:'Your own experiment',file:'html',files:allFiles,mode:'page-console',html:'<p>A page of my own.</p>',css:'',js:''};
+const byId=id=>lessons.find(l=>l.id===id);
+const bookFor=id=>books.find(b=>b.id===id);
+const bookLessons=id=>lessons.filter(l=>l.book===id);
+const firstLesson=id=>bookLessons(id)[0];
+const visibleFiles=()=>active?.files||allFiles;
+let state={drafts:{},done:[],notes:{},last:{}},legacyDrafts={},storageOK=true,active=null,tab='html',paused=false,phone=false,focused=false,timer,undoReset=null,runSerial=0,currentRun='';
+function sourceFor(l){return{html:l.html,css:l.css,js:l.js};}
+function loadState(){
+ try{
   const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-  if(saved && typeof saved==='object') {
-    state.done=Array.isArray(saved.done)?[...new Set(saved.done.filter(id=>lessons.some(l=>l.id===id)))]:[];
-    state.last=lessons.some(l=>l.id===saved.last)?saved.last:'hello';
-    for(const id of [...lessons.map(l=>l.id),'playground']) {
-      if(saved.drafts?.[id] && files.every(f=>typeof saved.drafts[id][f]==='string'&&saved.drafts[id][f].length<=120000)) state.drafts[id]=Object.fromEntries(files.map(f=>[f,saved.drafts[id][f]]));
-      if(typeof saved.notes?.[id]==='string')state.notes[id]=saved.notes[id].slice(0,4000);
-    }
+  if(saved&&typeof saved==='object'){
+   state.done=Array.isArray(saved.done)?[...new Set(saved.done.filter(id=>byId(id)))]:[];
+   for(const l of [...lessons,playground]){
+    const d=saved.drafts?.[l.id];
+    if(d&&l.files.every(f=>typeof d[f]==='string'&&d[f].length<=120000))state.drafts[l.id]={...sourceFor(l),...Object.fromEntries(l.files.map(f=>[f,d[f]]))};
+    if(typeof saved.notes?.[l.id]==='string')state.notes[l.id]=saved.notes[l.id].slice(0,4000);
+   }
+   for(const b of books){const l=byId(saved.last?.[b.id]);if(l?.book===b.id)state.last[b.id]=l.id;}
   }
-}catch {storageOK=false;}
+  const old=JSON.parse(localStorage.getItem('fnf-chapters-v1')||'null');
+  if(old?.drafts&&typeof old.drafts==='object')for(const [id,d]of Object.entries(old.drafts).slice(0,30))if(allFiles.every(f=>typeof d?.[f]==='string'&&d[f].length<=120000))legacyDrafts[id]=Object.fromEntries(allFiles.map(f=>[f,d[f]]));
+ }catch{storageOK=false;}
+}
+loadState();
+function paintSave(){const n=$('#save-state');if(n)n.textContent=storageOK?'Draft saved in this browser':'In memory only: download to keep your work';}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}paintSave();}
-function paintSave(){const n=$('#save-state');if(n)n.textContent=storageOK?'Draft saved in this browser':'Draft in memory only · download to keep it';}
-function notify(message){const n=$('#toast');n.textContent=message;n.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('visible'),3500);}
-function sourceFor(l){return {html:l.html,css:l.css,js:l.js};}
-const playground={id:'playground',title:'A little room to experiment',file:'html',html:clubHTML,css:baseCSS,js:'// Your JavaScript goes here.\n'};
 function draft(){if(!state.drafts[active.id])state.drafts[active.id]=sourceFor(active);return state.drafts[active.id];}
-function num(i){return String(i+1).padStart(2,'0');}
-function lessonLinks(){return lessons.map((l,i)=>`<a href="#lesson/${l.id}" ${active?.id===l.id?'aria-current="page"':''}><span class="lesson-index">${state.done.includes(l.id)?'✓':num(i)}</span><span>${esc(l.short)}</span><span class="lesson-time">${l.minutes}m</span></a>`).join('');}
-function home(){return `<div class="home portal">
-<section class="portal-heading"><div><p class="opening">FNF / A design playground</p><h1>Make it.<br>Break it.<br><span>Make it yours.</span></h1></div><div class="portal-intro"><span class="open-bracket" aria-hidden="true">{ }</span><p class="lead">A place to learn design by playing with it. Open a chapter, change the code, and see what happens.</p><p>No installation. No perfect answers. Start wherever you are.</p><a class="button primary" href="#lesson/hello">Start your first experiment</a></div></section>
-<div class="portal-columns"><section class="chapter-shelf"><div class="section-heading"><h2>Choose a chapter</h2><span>One to start with.</span></div><a class="book" href="#chapter/web-design"><div class="book-spine">CHAPTER 01</div><div class="book-cover"><div class="book-top"><span>HTML + CSS + JS</span><span>10 experiments</span></div><h3>WEB<br>DESIGN<span class="book-asterisk" aria-hidden="true">✳</span></h3><p>From a few words on a page<br>to a little website of your own.</p><div class="book-bottom"><span>Beginner friendly / Go at your own pace</span><b>Open chapter</b></div></div></a></section>
-<section class="small-lab" aria-label="Interactive color experiment"><div class="section-heading"><h2>Try a small change</h2><span>Before you jump in.</span></div><div class="mini-window"><div class="sample-heading"><span>A live experiment</span><span>CSS</span></div><div class="sample-result" id="sample-result"><p>Same words. Different feeling.</p><strong>What if<br>we tried<br><em>this?</em></strong></div><div class="sample-code"><code>h1 { color: <b id="sample-color">#25382c</b>; }</code><div class="swatches" aria-label="Try a text color"><button data-action="swatch" data-color="#25382c" style="--swatch:#25382c" aria-label="Forest green" aria-pressed="true"></button><button data-action="swatch" data-color="#b83d28" style="--swatch:#b83d28" aria-label="Vermilion" aria-pressed="false"></button><button data-action="swatch" data-color="#3948a0" style="--swatch:#3948a0" aria-label="Indigo" aria-pressed="false"></button></div></div></div><p class="sample-caption">Pick a color. You just changed a CSS value.</p></section></div>
-<section class="portal-bottom"><h2>Curiosity is enough.</h2><p>Read a little. Edit a little. Keep what you like.<br>Every experiment has working code, a hint, and a way back.</p><a href="#playground">Skip the instructions. Open free play.</a></section></div>`;}
-function chapter(){return `<div class="chapter-page"><div class="library-path"><a href="#home">All chapters</a><span>/ Chapter 01</span></div><section class="chapter-intro"><div><p class="opening">HTML / CSS / JavaScript</p><h1>WEB<br><span>DESIGN.</span></h1><p class="lead">Ten experiments to help you understand what a webpage is made of, and make one that feels like yours.</p><div class="actions"><a class="button primary" href="#lesson/${state.last}">${state.drafts[state.last]?'Continue experimenting':'Start with HTML'}</a><a class="text-link" href="#playground">Open free play</a></div></div><aside class="chapter-note"><div class="note-heading">Before you begin</div><h2>One change<br>at a time.</h2><p>Start with working code. Change a word, a color, or a value. Watch the preview respond.</p><p>Every experiment is open. Take about 100 minutes for the whole chapter, or follow your curiosity.</p><span>${state.done.length} of 10 marked as tried</span><p class="draft-note">Drafts stay in this browser. Download anything you want to keep.</p></aside></section>
-<section class="experiment-list" aria-label="Experiments"><div class="list-heading"><span>Experiments</span><span>Start anywhere. Come back anytime.</span></div>${lessons.map((l,i)=>`<a href="#lesson/${l.id}"><span class="list-index">${state.done.includes(l.id)?'✓':num(i)}</span><div><h2>${esc(l.title)}</h2><p>${esc(l.short)}</p></div><span class="list-time">${l.minutes} min</span><span class="list-open">${state.drafts[l.id]?'Continue':'Open experiment'}</span></a>`).join('')}</section><p class="chapter-bottom">Here together? Take turns changing the code. Ask each other what changed, and why it might matter.</p></div>`;}
-function studio(l){const isFree=l.id==='playground',i=lessons.indexOf(l);return `<div class="studio${isFree?' free-studio':''}">
-<div class="desk-bar"><button class="chapter-switch" data-action="chapters" aria-haspopup="dialog">Web design <span>${isFree?'Free play':`${num(i)} / 10`}</span></button><span class="desk-title">${esc(l.short||'Your own experiment')}</span><nav class="desk-pagination" aria-label="Experiment navigation">${!isFree&&i>0?`<a href="#lesson/${lessons[i-1].id}">Previous</a>`:''}${!isFree&&i<lessons.length-1?`<a href="#lesson/${lessons[i+1].id}">Next experiment</a>`:'<a href="#chapter/web-design">Chapter index</a>'}</nav></div>
-<div class="studio-grid"><section class="lesson-intro" aria-label="Instructions"><div class="pane-heading info-heading"><span>Read & try</span><span>${isFree?'Your pace':`${l.minutes} min`}</span><button class="mobile-edit" data-action="show-code">Edit code</button></div><div class="info-scroll"><p class="lesson-breadcrumb">${isFree?'Free play':`Experiment ${num(i)}`}</p><h1>${esc(l.title)}</h1><p class="lead">${isFree?'No instructions this time. Start with the sample, try an idea, and see what you can make.':esc(l.intro)}</p>
-${!isFree?`<details class="explanation"><summary>How it works</summary><p>${esc(l.explain)}</p><a href="${l.ref}" target="_blank" rel="noopener">Read more on MDN</a></details><div class="try-prompt"><h2>Your turn</h2><p>${esc(l.task)}</p></div><details class="hint"><summary>A little hint</summary><p>${esc(l.hint)}</p></details><button class="suggestion-button" data-action="suggestion">${esc(l.change.label)}</button><p class="suggestion-caption">Applies one change to your code. You can edit it from there.</p><section class="after-experiment"><h2>What do you notice?</h2><p>${esc(l.notice)}</p><details class="reflection-disclosure"><summary>Keep a note to yourself</summary><label class="sr-only" for="reflection">A note to yourself</label><textarea id="reflection" maxlength="4000" placeholder="What changed? What would you try next?">${esc(state.notes[l.id]||'')}</textarea></details><button class="button ${state.done.includes(l.id)?'':'primary'}" data-action="tried">${state.done.includes(l.id)?'Marked as tried ✓':'Mark as tried'}</button></section>`:'<div class="try-prompt"><h2>Three files. One page.</h2><p>HTML goes inside the page body. CSS styles it. JavaScript runs after the HTML is ready.</p></div><p class="free-note">Your drafts stay in this browser. Download an HTML file to keep a copy.</p>'}
-<details class="quick-reference"><summary>Small code reference</summary><div class="reference-grid"><div><h3>HTML · Content</h3><code>&lt;h1&gt;A heading&lt;/h1&gt;<br>&lt;p&gt;A paragraph&lt;/p&gt;</code></div><div><h3>CSS · Form</h3><code>h1 {<br>  color: #25382c;<br>  font-size: 48px;<br>}</code></div><div><h3>JavaScript · Response</h3><code>button.addEventListener('click', () =&gt; {<br>  message.textContent = 'Hello!';<br>});</code></div></div></details></div></section>
-<section class="workbench" aria-label="Code and live preview"><div class="bench-toolbar"><div class="bench-title">Code + result</div><div class="bench-actions"><button data-action="run" class="button small">Run preview</button><label class="auto-label"><input type="checkbox" id="auto-preview" checked> Auto update</label><button data-action="download" class="button small dark">Download HTML</button></div></div>
-<div class="panes"><section class="code-pane" aria-label="Code editor"><div class="file-tabs" role="tablist" aria-label="Files">${files.map(f=>`<button id="tab-${f}" role="tab" aria-controls="editor-panel" aria-selected="${tab===f}" tabindex="${tab===f?'0':'-1'}" data-action="file" data-file="${f}">${f==='html'?'index.html':f==='css'?'style.css':'script.js'}</button>`).join('')}<button class="reset-button" data-action="reset" title="Reset all three files">Reset</button></div><div class="code-surface" id="editor-panel" role="tabpanel" aria-labelledby="tab-${tab}"><div class="line-numbers" id="line-numbers" aria-hidden="true"></div><pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre><textarea id="code-editor" aria-label="${tab.toUpperCase()} code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div><div class="editor-foot"><span id="file-description">${fileDescription()}</span><span>Ctrl / Cmd + Enter</span></div></section>
-<section class="preview-pane" aria-label="Live preview"><div class="preview-toolbar"><strong>Preview</strong><span id="preview-width"></span><div class="view-buttons" aria-label="Preview size"><button data-action="view" data-view="wide" aria-pressed="true">Wide</button><button data-action="view" data-view="phone" aria-pressed="false">Phone</button></div><button data-action="focus" aria-pressed="false" id="focus-preview">Focus preview</button></div><div class="preview-stage"><iframe id="preview" title="Your website preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></section></div>
-<div class="bench-status"><span id="save-state"></span><span id="run-state" role="status">Preview ready</span><button data-action="undo-reset" id="undo-reset" hidden>Undo reset</button></div><div id="error-panel" class="error-panel" role="status" hidden></div></section></div>
-<dialog id="chapter-dialog" class="chapter-dialog" aria-labelledby="chapter-menu-title"><div class="dialog-heading"><h2 id="chapter-menu-title">Web design</h2><button class="button small" data-action="close-chapters">Close</button></div><p>Chapter 01 / All experiments</p><nav class="chapter-menu" aria-label="Experiments">${lessonLinks()}</nav><a class="button" href="#chapter/web-design">Chapter overview</a></dialog></div>`;}
-function about(){return `<div class="about-page"><p class="opening">FNF Branding</p><h1>Learn a little.<br>Make <span>something.</span></h1><p class="lead">This started as a place for three friends to get curious about design. It is becoming a collection of small, hands-on chapters you can follow on your own or explore together.</p><section><h2>One chapter, for now.</h2><p>Web design begins with working examples. You can edit their HTML, CSS, and JavaScript, watch the result, and leave with a small webpage of your own. Future chapters have room to grow here.</p></section><section><h2>Ideas behind this place</h2><div class="credit"><a href="https://demoland.gdwithgd.com" target="_blank" rel="noopener">Demoland · GD with GD</a><p>A major inspiration for learning through editable code and immediate feedback. Our lessons, examples, and interface were made independently for FNF.</p></div><div class="credit"><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a><p>A reference for HTML, CSS, JavaScript, responsive design, and accessible interaction. Each experiment links to a relevant guide.</p></div></section><section><h2>Your work stays with you.</h2><p>Draft code, notes, and the experiments you mark as tried are saved in this browser. They do not sync across devices. There is no account or server storing your work. Download the HTML file to keep or share a copy.</p><p>The preview runs in an isolated frame. Network requests, external scripts, and embedded services are disabled in the preview. The downloadable file contains your HTML, CSS, and JavaScript and runs as a normal page when opened.</p></section><a class="button primary" href="#chapter/web-design">Explore web design</a></div>`;}
-function fileDescription(){return tab==='html'?'HTML · the content':tab==='css'?'CSS · the form':'JavaScript · the response';}
-function paintEditor(){const e=$('#code-editor');if(!e)return;e.value=draft()[tab];e.setAttribute('aria-label',tab.toUpperCase()+' code');$('#file-description').textContent=fileDescription();$('#editor-panel').setAttribute('aria-labelledby','tab-'+tab);document.querySelectorAll('[data-action="file"]').forEach(b=>{const selected=b.dataset.file===tab;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;});paintLines();}
-function highlightCode(code){
-  const tokens=/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|<\/?[\w-]+|#[a-fA-F0-9]{3,8}\b|\b(?:const|let|var|function|return|if|else|true|false|null|document|window)\b|\b\d+(?:\.\d+)?(?:px|rem|em|ms|vh|vw|fr)?\b|[\w-]+(?=\s*:)/g;
-  let result='',end=0;
-  for(const match of code.matchAll(tokens)){
-    const value=match[0];let kind='property';
-    if(/^(?:<!--|\/\*|\/\/)/.test(value))kind='comment';
-    else if(/^["']/.test(value))kind='string';
-    else if(value.startsWith('<'))kind='tag';
-    else if(/^(?:#|\d)/.test(value))kind='number';
-    else if(/^(?:const|let|var|function|return|if|else|true|false|null|document|window)$/.test(value))kind='keyword';
-    result+=esc(code.slice(end,match.index))+`<span class="syntax-${kind}">${esc(value)}</span>`;end=match.index+value.length;
-  }
-  return result+esc(code.slice(end))+'\n';
-}
-function paintLines(){const e=$('#code-editor');if(!e)return;$('#line-numbers').textContent=Array.from({length:e.value.split('\n').length},(_,i)=>i+1).join('\n');$('#line-numbers').style.transform=`translateY(${-e.scrollTop}px)`;const code=$('#code-highlight');if(code){code.innerHTML=highlightCode(e.value);code.style.transform=`translate(${-e.scrollLeft}px,${-e.scrollTop}px)`;}}
+function notify(message){const n=$('#toast');n.textContent=message;n.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('visible'),4000);}
+const two=n=>String(n).padStart(2,'0');
+function bookProgress(b){return bookLessons(b.id).filter(l=>state.done.includes(l.id)).length;}
+function bookCard(b){const count=bookLessons(b.id).length;return `<a class="book book-${b.id}" href="#book/${b.id}"><div class="book-spine">BOOK ${b.number}</div><div class="book-cover"><div class="book-top"><span>${b.chapters.length} chapters</span><span>${count} exercises</span></div><h3>${b.id==='javascript'?'JAVA<br>SCRIPT':b.name.toUpperCase()}</h3><p>${esc(b.tagline)}</p><div class="book-bottom"><span>${bookProgress(b)} of ${count} tried</span><b>Open book</b></div></div></a>`;}
+function home(){return `<div class="home portal"><section class="portal-heading"><div><p class="opening">FNF / Web design from the beginning</p><h1>Make it.<br>Learn it.<br><span>Make it yours.</span></h1></div><div class="portal-intro"><p class="lead">Three books. Small steps. Start with one paragraph, then one style rule, then one JavaScript instruction.</p><p>Every new piece of syntax is explained where it first appears. Work in order, or revisit a step whenever you need it.</p><a class="button primary" href="#lesson/html-words">Start with one paragraph</a></div></section><section class="books-library"><div class="section-heading"><h2>Choose a book</h2><span>HTML first. CSS next. JavaScript when you are ready.</span></div><div class="books-shelf">${books.map(bookCard).join('')}</div></section><section class="portal-bottom"><h2>One idea at a time.</h2><p>Predict a result. Read the new code. Make a small change. Compare what happened.</p><a href="#playground">Already have an idea? Open free play.</a></section></div>`;}
+function bookPage(b,chapterId){const selected=b.chapters.find(c=>c.id===chapterId);const list=bookLessons(b.id);const last=byId(state.last[b.id])||list[0];return `<div class="chapter-page book-page book-${b.id}"><div class="library-path"><a href="#books">All books</a><span>/ Book ${b.number}</span></div><section class="chapter-intro"><div><p class="opening">${b.chapters.length} chapters / ${list.length} exercises</p><h1>${esc(b.name)}</h1><p class="lead">${esc(b.description)}</p><div class="actions"><a class="button primary" href="#lesson/${last.id}">${state.drafts[last.id]?'Continue this book':'Start from the beginning'}</a><a class="text-link" href="#playground">Free play</a></div></div><aside class="chapter-note"><div class="note-heading">Before this book</div><p class="book-prerequisite">${esc(b.prerequisite)}</p>${b.id!=='html'?'<a class="prerequisite-link" href="#book/html">Open the HTML book</a>':''}<span>${bookProgress(b)} of ${list.length} exercises marked as tried</span><p class="draft-note">By the end: ${esc(b.outcome)}</p></aside></section><nav class="chapter-tabs" aria-label="Chapters in this book"><a href="#book/${b.id}" ${!selected?'aria-current="page"':''}>All chapters</a>${b.chapters.map((c,i)=>`<a href="#book/${b.id}/${c.id}" ${selected===c?'aria-current="page"':''}>${i+1}. ${esc(c.title)}</a>`).join('')}</nav>${b.chapters.filter(c=>!selected||selected===c).map((c)=>{const items=list.filter(l=>l.chapter===c.id);return `<section class="book-chapter"><div class="book-chapter-heading"><p>Chapter ${b.chapters.indexOf(c)+1}</p><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p></div><div class="experiment-list" aria-label="${esc(c.title)} exercises">${items.map(l=>`<a href="#lesson/${l.id}"><span class="list-index">${state.done.includes(l.id)?'✓':two(l.order+1)}</span><div><h3>${esc(l.title)}</h3><p>${esc(l.short)}</p></div><span class="list-time">${l.minutes} min</span><span class="list-open">${state.drafts[l.id]?'Continue':'Open exercise'}</span></a>`).join('')}</div></section>`;}).join('')}<p class="chapter-bottom">All exercises are open. The sequence builds on itself; earlier steps remain available while you learn.</p></div>`;}
+function lessonMenu(b){return b.chapters.map((c,i)=>`<div class="menu-chapter"><h3>${i+1}. ${esc(c.title)}</h3>${bookLessons(b.id).filter(l=>l.chapter===c.id).map(l=>`<a href="#lesson/${l.id}" ${active?.id===l.id?'aria-current="page"':''}><span class="lesson-index">${state.done.includes(l.id)?'✓':two(l.order+1)}</span><span>${esc(l.short)}</span><span class="lesson-time">${l.minutes}m</span></a>`).join('')}</div>`).join('');}
+function guideMarkup(l){return [...(l.guide||[]),...(l.extraGuide||[])].map(([code,meaning])=>`<div><dt><code>${esc(code)}</code></dt><dd>${esc(meaning)}</dd></div>`).join('');}
+function previewMarkup(l){const consoleOnly=l.mode==='console',withConsole=consoleOnly||l.mode==='page-console';return `<section class="preview-pane ${consoleOnly?'console-only':''} ${withConsole?'has-console':''}" aria-label="${consoleOnly?'Program output':'Live preview'}"><div class="preview-toolbar"><strong>${consoleOnly?'Output':'Preview'}</strong>${consoleOnly?'<span>console.log</span><button class="clear-output" data-action="clear-output">Clear output</button>':'<span id="preview-width"></span><div class="view-buttons" aria-label="Preview size"><button data-action="view" data-view="wide" aria-pressed="true">Wide</button><button data-action="view" data-view="phone" aria-pressed="false">Phone</button></div><button data-action="focus" aria-pressed="false" id="focus-preview">Focus preview</button>'}</div><div class="preview-stage" ${consoleOnly?'hidden':''}><iframe id="preview" title="Your exercise preview" sandbox="allow-scripts" referrerpolicy="no-referrer" ${consoleOnly?'hidden':''}></iframe></div>${withConsole?`<section class="console-panel" aria-label="Console output">${!consoleOnly?'<div class="console-heading"><span>Output</span><button data-action="clear-output">Clear</button></div>':''}<div id="console-lines" role="log" aria-live="polite"><p class="output-placeholder">${consoleOnly?'Your printed messages appear here.':'Messages from console.log appear here.'}</p></div></section>`:''}</section>`;}
+function studio(l){const free=l.id==='playground',b=bookFor(l.book),list=b?bookLessons(b.id):[],i=l.order,c=b?.chapters.find(c=>c.id===l.chapter);const next=!free?list[i+1]:null,prev=!free?list[i-1]:null;return `<div class="studio ${free?'free-studio':''} ${b?'book-'+b.id:''}"><div class="desk-bar"><button class="chapter-switch" data-action="chapters" aria-haspopup="dialog">${b?b.name:'Free play'}<span>${free?'All files':`${two(i+1)} / ${list.length}`}</span></button><span class="desk-title">${c?`Chapter ${l.chapterNumber}: ${esc(c.title)}`:'Your own experiment'}</span><nav class="desk-pagination" aria-label="Exercise navigation">${prev?`<a href="#lesson/${prev.id}">Previous</a>`:''}${next?`<a href="#lesson/${next.id}">Next exercise</a>`:`<a href="#${b?'book/'+b.id:'books'}">${b?'Book overview':'All books'}</a>`}</nav></div><div class="studio-grid"><section class="lesson-intro" aria-label="Instructions"><div class="pane-heading info-heading"><span>Read & try</span><span>${free?'Your pace':l.minutes+' min'}</span><button class="mobile-edit" data-action="show-code">Edit code</button></div><div class="info-scroll"><p class="lesson-breadcrumb">${free?'Free play':`${b.name} / Exercise ${two(i+1)}`}</p><h1>${esc(l.title)}</h1><p class="lead">${free?'Start with a plain paragraph. Add only the HTML, CSS, or JavaScript you want to explore.':esc(l.intro)}</p>${!free?`<section class="explanation lesson-explanation"><h2>How it works</h2><p>${esc(l.explain)}</p></section><details class="code-guide" open><summary>Read the new code</summary><dl>${guideMarkup(l)}</dl></details><details class="prediction"><summary>Before you change anything</summary><p>${esc(l.predict)}</p></details><div class="try-prompt"><h2>Your turn</h2><p>${esc(l.task)}</p></div><details class="hint"><summary>A little hint</summary><p>${esc(l.hint)}</p></details><details class="expected-result"><summary>What to expect</summary><p>${esc(l.expected)}</p></details><button class="suggestion-button" data-action="suggestion">${esc(l.change.label)}</button><p class="suggestion-caption">Applies one explained edit. Keep experimenting from there.</p><section class="after-experiment"><h2>What do you notice?</h2><p>${esc(l.notice)}</p><details class="reflection-disclosure"><summary>Keep a note to yourself</summary><label class="sr-only" for="reflection">A note to yourself</label><textarea id="reflection" maxlength="4000" placeholder="What changed? What would you try next?">${esc(state.notes[l.id]||'')}</textarea></details><button class="button ${state.done.includes(l.id)?'':'primary'}" data-action="tried">${state.done.includes(l.id)?'Marked as tried ✓':'Mark as tried'}</button></section><a class="mdn-link" href="${l.ref}" target="_blank" rel="noopener">Book reference on MDN</a>`:'<div class="try-prompt"><h2>Your space to try things</h2><p>HTML is the content. CSS styles it. JavaScript can respond. All three files are available here.</p></div>'}<p class="workspace-note">${free?'Drafts stay in this browser.':l.mode==='console'?'The Output panel shows console.log messages. No HTML or CSS is needed yet.':l.document?'This exercise shows the complete HTML document.':b.id==='html'?'This editor contains page content. The preview supplies a blank HTML document around it.':b.id==='css'?'The HTML tab uses the HTML book’s elements. There is no JavaScript in these starters.':'The HTML tab provides the page. Your JavaScript runs after its elements exist.'}</p></div></section><section class="workbench" aria-label="Code and result"><div class="bench-toolbar"><div class="bench-title">${l.mode==='console'?'Code + output':'Code + result'}</div><div class="bench-actions"><button data-action="run" class="button small">Run ${l.mode==='console'?'code':'preview'}</button><label class="auto-label"><input type="checkbox" id="auto-preview" checked> Auto update</label><button data-action="download" class="button small dark">Download ${l.mode==='console'?'JS':'HTML'}</button></div></div><div class="panes"><section class="code-pane" aria-label="Code editor"><div class="file-tabs" role="tablist" aria-label="Files">${l.files.map(f=>`<button id="tab-${f}" role="tab" aria-controls="editor-panel" aria-selected="${tab===f}" tabindex="${tab===f?'0':'-1'}" data-action="file" data-file="${f}">${f==='html'?'index.html':f==='css'?'style.css':'script.js'}</button>`).join('')}<button class="reset-button" data-action="reset">Reset</button></div><div class="code-surface" id="editor-panel" role="tabpanel" aria-labelledby="tab-${tab}"><div class="line-numbers" id="line-numbers" aria-hidden="true"></div><pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre><textarea id="code-editor" aria-label="${tab.toUpperCase()} code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div><div class="editor-foot"><span id="file-description">${fileDescription()}</span><span>Ctrl / Cmd + Enter</span></div></section>${previewMarkup(l)}</div><div class="bench-status"><span id="save-state"></span><span id="run-state" role="status">Ready to run</span><button data-action="undo-reset" id="undo-reset" hidden>Undo reset</button></div><div id="error-panel" class="error-panel" role="status" hidden></div></section></div><dialog id="chapter-dialog" class="chapter-dialog" aria-labelledby="chapter-menu-title"><div class="dialog-heading"><h2 id="chapter-menu-title">${b?b.name:'Choose a book'}</h2><button class="button small" data-action="close-chapters">Close</button></div><nav class="book-switches" aria-label="Books">${books.map(book=>`<a href="#book/${book.id}" ${b===book?'aria-current="page"':''}>${book.name}</a>`).join('')}</nav>${b?`<nav class="chapter-menu" aria-label="Chapters and exercises">${lessonMenu(b)}</nav><a class="button" href="#book/${b.id}">Book overview</a>`:'<p>Choose a book for guided exercises, or close this menu to keep experimenting.</p>'}</dialog></div>`;}
+function about(){return `<div class="about-page"><p class="opening">FNF Branding / Learning by making</p><h1>Small steps.<br><span>Clear reasons.</span></h1><p class="lead">Three self-guided books introduce web design from the beginning. Each starter uses ideas introduced earlier, plus the new idea explained in that exercise.</p><section><h2>A path you can follow</h2><p>HTML has 20 exercises across five chapters. CSS has 25 across six. JavaScript has 24 across six. Go in order for the first pass; every exercise remains open for revisiting.</p><p>The early HTML examples have no added styling or scripts. CSS examples use familiar HTML. JavaScript starts with console output and reaches webpage interaction only after values, variables, conditions, arrays, functions, and properties.</p></section><section><h2>Your work</h2><p>Code, notes, and progress are saved in this browser. They do not sync. Storage may be cleared by browser settings, so download work you want to keep. Early JavaScript exercises download a .js source file; page exercises download HTML. The preview runs in an isolated frame and blocks external services.</p>${Object.keys(legacyDrafts).length?'<p><a href="#earlier-work">Open drafts from the previous course</a>. They remain separate from the new exercises.</p>':''}</section><section><h2>Sources and inspiration</h2><div class="credit"><a href="https://demoland.gdwithgd.com" target="_blank" rel="noopener">Demoland / GD with GD</a><p>Inspired the editable-code and immediate-feedback approach. Our course sequence, exercise text, starters, and interface are independently made for FNF.</p></div><div class="credit"><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a><p>The technical reference for the HTML, CSS, and JavaScript fundamentals in these books.</p></div></section><a class="button primary" href="#books">Explore the three books</a></div>`;}
+function earlierWork(){return `<div class="about-page"><h1>Earlier drafts</h1><p class="lead">Copies of your saved work from the previous ten-exercise course. Opening a copy in Free play leaves the original untouched.</p><div class="legacy-list">${Object.keys(legacyDrafts).map((id,i)=>`<div><p>${esc(id)}</p><button class="button" data-action="open-legacy" data-index="${i}">Open a copy in Free play</button></div>`).join('')||'<p>No earlier drafts were found in this browser.</p>'}</div><a href="#books">Back to the books</a></div>`;}
+function fileDescription(){return tab==='html'?'HTML / content':tab==='css'?'CSS / style':'JavaScript / instructions';}
+function paintEditor(){const e=$('#code-editor');if(!e||!active)return;e.value=draft()[tab];e.setAttribute('aria-label',tab.toUpperCase()+' code');$('#file-description').textContent=fileDescription();$('#editor-panel').setAttribute('aria-labelledby','tab-'+tab);document.querySelectorAll('[data-action="file"]').forEach(b=>{const selected=b.dataset.file===tab;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;});paintLines();}
+function highlightCode(code){const tokens=/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|<\/?[\w-]+|#[a-fA-F0-9]{3,8}\b|\b(?:const|let|var|function|return|if|else|for|of|true|false|null|document|console)\b|\b\d+(?:\.\d+)?(?:px|rem|em|ms|vh|vw|fr)?\b|[\w-]+(?=\s*:)/g;let result='',end=0;for(const m of code.matchAll(tokens)){const v=m[0];let kind='property';if(/^(?:<!--|\/\*|\/\/)/.test(v))kind='comment';else if(/^["']/.test(v))kind='string';else if(v.startsWith('<'))kind='tag';else if(/^(?:#|\d)/.test(v))kind='number';else if(/^(?:const|let|var|function|return|if|else|for|of|true|false|null|document|console)$/.test(v))kind='keyword';result+=esc(code.slice(end,m.index))+`<span class="syntax-${kind}">${esc(v)}</span>`;end=m.index+v.length;}return result+esc(code.slice(end))+'\n';}
+function paintLines(){const e=$('#code-editor');if(!e)return;$('#line-numbers').textContent=Array.from({length:e.value.split('\n').length},(_,i)=>i+1).join('\n');$('#line-numbers').style.transform=`translateY(${-e.scrollTop}px)`;const code=$('#code-highlight');code.innerHTML=highlightCode(e.value);code.style.transform=`translate(${-e.scrollLeft}px,${-e.scrollTop}px)`;}
+function inlineImages(html){return html.replace(/\bsrc\s*=\s*(["'])(\/assets\/(?:cup|leaf)\.svg)\1/g,(whole,quote,path)=>`src=${quote}data:image/svg+xml,${encodeURIComponent(imageAssets[path])}${quote}`);}
 function assembled(d,bridge=false){
-  const safeStyle=d.css.replace(/<\/style/gi,'<\\/style');
-  const safeJS=d.js.replace(/<\/script/gi,'<\\/script');
-  const policy=bridge?`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">`:'';
-  const reporter=bridge?`<script>window.addEventListener('error',function(e){parent.postMessage({type:'fnf-preview-error',message:e.message,line:e.lineno},'*')});window.addEventListener('unhandledrejection',function(e){parent.postMessage({type:'fnf-preview-error',message:String(e.reason)},'*')});<\/script>`:'';
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${policy}<title>My FNF experiment</title><style>${safeStyle}</style>${reporter}</head><body>\n${d.html}\n<script>\n${safeJS}\n<\/script>\n</body></html>`;
+ const css=d.css.replace(/<\/style/gi,'<\\/style'),js=d.js.replace(/<\/script/gi,'<\\/script');
+ const policy=bridge?`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">`:'';
+ const reporter=bridge?`<script>(function(){var run=${JSON.stringify(currentRun)};function send(type,data){parent.postMessage({type:type,data:data,run:run},'*');}function format(v){if(v&&v.nodeType===1)return v.outerHTML;if(typeof v==='string')return v;try{var s=JSON.stringify(v);return s===undefined?String(v):s;}catch(e){return String(v);}}var original=console.log;console.log=function(){var values=Array.prototype.slice.call(arguments);send('fnf-log',values.map(format).join(' '));original.apply(console,values);};document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');if(href&&href.charAt(0)!=='#'&&href.indexOf('about:srcdoc#')!==0){e.preventDefault();send('fnf-link',href);}},true);window.addEventListener('error',function(e){send('fnf-error',e.message);});window.addEventListener('unhandledrejection',function(e){send('fnf-error',String(e.reason));});})();<\/script>`:'';
+ const style=css?`<style>${css}</style>`:'',script=js?`<script>\n${js}\n<\/script>`:'';
+ const imageHTML=inlineImages(d.html);
+ const html=bridge?imageHTML.replace(/\bhref\s*=\s*(["'])#([^"']*)\1/g,(whole,quote,target)=>`href=${quote}about:srcdoc#${target}${quote}`):imageHTML;
+ if(active?.document||/^\s*(?:<!doctype|<html\b)/i.test(html)){let full=html.replace(/<head(?:\s[^>]*)?>/i,match=>match+policy+style+reporter);if(!/<head(?:\s|>)/i.test(html))full=policy+style+reporter+full;return /<\/body>/i.test(full)?full.replace(/<\/body>/i,script+'</body>'):full+script;}
+ return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${policy}<title>My FNF exercise</title>${style}${reporter}</head><body>\n${html}\n${script}\n</body></html>`;
 }
-function runPreview(){clearTimeout(timer);const f=$('#preview');if(!f||!active)return;$('#error-panel').hidden=true;$('#error-panel').textContent='';f.srcdoc=assembled(draft(),true);$('#run-state').textContent=paused?'Preview updated · auto update paused':'Preview updated';paintWidth();}
-function paintWidth(){const f=$('#preview');if(f&&$('#preview-width'))$('#preview-width').textContent=Math.round(f.getBoundingClientRect().width)+' px';}
-function download(){const blob=new Blob([assembled(draft())],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fnf-'+active.id+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('HTML downloaded. Open the file in a browser to see your page.');}
-function render(){clearTimeout(timer);if($('#reset-dialog').open)$('#reset-dialog').close();if($('#chapter-dialog')?.open)$('#chapter-dialog').close();active=null;undoReset=null;paused=false;phone=false;focused=false;document.body.classList.remove('focus-preview');const hash=location.hash||'#home';let markup;
-  if(hash==='#playground'){active=playground;tab='html';markup=studio(active);}
-  else if(hash.startsWith('#lesson/')){active=lessons.find(l=>l.id===hash.slice(8));if(active){tab=active.file;state.last=active.id;markup=studio(active);}else markup=chapter();}
-  else if(hash==='#chapter/web-design')markup=chapter();else if(hash==='#about')markup=about();else markup=home();
-  $('#main').innerHTML=markup;document.body.classList.toggle('lesson-mode',Boolean(active));document.title=active?`${active.title} · FNF`:(hash==='#chapter/web-design'?'Web design · FNF':'FNF — A design playground');
-  document.querySelectorAll('[data-nav]').forEach(a=>{const current=a.dataset.nav==='chapter'&&(hash.startsWith('#lesson/')||hash.startsWith('#chapter/'))||a.dataset.nav==='playground'&&hash==='#playground'||a.dataset.nav==='about'&&hash==='#about';if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(active){paintEditor();runPreview();persist();$('#code-editor').addEventListener('scroll',paintLines);}window.scrollTo(0,0);
+function clearOutput(){const n=$('#console-lines');if(n)n.replaceChildren();}
+function runPreview(){clearTimeout(timer);if(!active||!$('#preview'))return;currentRun='run-'+(++runSerial);clearOutput();$('#error-panel').hidden=true;$('#error-panel').textContent='';$('#preview').srcdoc=assembled(draft(),true);$('#run-state').textContent=paused?'Updated / auto update paused':'Updated';paintWidth();}
+function paintWidth(){const f=$('#preview'),n=$('#preview-width');if(f&&n)n.textContent=Math.round(f.getBoundingClientRect().width)+' px';}
+function download(){const jsOnly=active.mode==='console';const blob=new Blob([jsOnly?draft().js:assembled(draft())],{type:jsOnly?'text/javascript;charset=utf-8':'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fnf-'+active.id+(jsOnly?'.js':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify(jsOnly?'JavaScript source downloaded. Open it in a text editor to keep working.':'HTML downloaded. Open the file in a browser to see your page.');}
+const oldRoutes={hello:'html-words',structure:'html-link',color:'css-first-rule',type:'css-font-family',space:'css-padding',layout:'css-grid-fractions',responsive:'css-media',interaction:'js-click',motion:'css-hover',make:'js-project'};
+function render(){clearTimeout(timer);for(const selector of ['#reset-dialog','#chapter-dialog'])if($(selector)?.open)$(selector).close();active=null;undoReset=null;paused=false;phone=false;focused=false;document.body.classList.remove('focus-preview');const hash=location.hash||'#home',parts=hash.slice(1).split('/');let markup,title='FNF / Three books for web design';
+ if(parts[0]==='lesson'){active=byId(parts[1])||byId(oldRoutes[parts[1]]);if(active){tab=active.file;state.last[active.book]=active.id;markup=studio(active);title=active.title+' / FNF';}else markup=home();}
+ else if(parts[0]==='playground'){active=playground;tab='html';markup=studio(active);title='Free play / FNF';}
+ else if(parts[0]==='book'&&bookFor(parts[1])){const b=bookFor(parts[1]);markup=bookPage(b,parts[2]);title=b.name+' / FNF';}
+ else if(hash==='#about')markup=about();else if(hash==='#earlier-work')markup=earlierWork();else markup=home();
+ $('#main').innerHTML=markup;document.body.classList.toggle('lesson-mode',Boolean(active));document.title=title;
+ document.querySelectorAll('[data-nav]').forEach(a=>{const current=a.dataset.nav==='books'&&(['lesson','book','books','chapter'].includes(parts[0]))||a.dataset.nav==='playground'&&parts[0]==='playground'||a.dataset.nav==='about'&&parts[0]==='about';if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(active){paintEditor();runPreview();persist();$('#code-editor').addEventListener('scroll',paintLines);}window.scrollTo(0,0);
 }
-document.addEventListener('input',e=>{if(e.target.id==='code-editor'){draft()[tab]=e.target.value;paintLines();persist();if(!paused){clearTimeout(timer);timer=setTimeout(runPreview,350);}else $('#run-state').textContent='Changes waiting · run preview to see them';}if(e.target.id==='reflection'){state.notes[active.id]=e.target.value;persist();}});
-document.addEventListener('change',e=>{if(e.target.id==='auto-preview'){paused=!e.target.checked;if(!paused)runPreview();else{clearTimeout(timer);$('#run-state').textContent='Auto update paused';}}});
+document.addEventListener('input',e=>{if(e.target.id==='code-editor'&&active){draft()[tab]=e.target.value;paintLines();persist();clearTimeout(timer);if(!paused)timer=setTimeout(runPreview,350);else $('#run-state').textContent='Changes waiting / run to see them';}if(e.target.id==='reflection'&&active){state.notes[active.id]=e.target.value;persist();}});
+document.addEventListener('change',e=>{if(e.target.id==='auto-preview'){paused=!e.target.checked;clearTimeout(timer);if(!paused)runPreview();else $('#run-state').textContent='Auto update paused';}});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;
-  if(action==='swatch'){$('#sample-result').style.color=b.dataset.color;$('#sample-color').textContent=b.dataset.color;document.querySelectorAll('[data-action="swatch"]').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
-  if(action==='cancel-reset'){$('#reset-dialog').close();return;}
-  if(!active)return;
-  if(action==='show-code'){$('#code-editor').focus({preventScroll:true});$('#code-editor').scrollIntoView({block:'start',behavior:'auto'});}
-  if(action==='chapters')$('#chapter-dialog').showModal();
-  if(action==='close-chapters')$('#chapter-dialog').close();
-  if(action==='file'){tab=b.dataset.file;paintEditor();$('#tab-'+tab).focus();}
-  if(action==='run')runPreview();
-  if(action==='download')download();
-  if(action==='reset')$('#reset-dialog').showModal();
-  if(action==='confirm-reset'){undoReset={...draft()};state.drafts[active.id]=sourceFor(active);$('#reset-dialog').close();$('#undo-reset').hidden=false;paintEditor();persist();runPreview();notify('Starter restored. Undo reset is available below the editor.');}
-  if(action==='undo-reset'&&undoReset){state.drafts[active.id]=undoReset;undoReset=null;b.hidden=true;paintEditor();persist();runPreview();notify('Your changes are back.');}
-  if(action==='view'){phone=b.dataset.view==='phone';$('.preview-stage').classList.toggle('phone',phone);document.querySelectorAll('[data-action="view"]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintWidth();}
-  if(action==='focus'){focused=!focused;document.body.classList.toggle('focus-preview',focused);b.textContent=focused?'Return to editor':'Focus preview';b.setAttribute('aria-pressed',focused);paintWidth();}
-  if(action==='tried'){if(!state.done.includes(active.id)){state.done.push(active.id);b.textContent='Marked as tried ✓';b.classList.remove('primary');persist();notify('Marked as tried. You can come back and change it anytime.');const link=$(`#chapter-dialog a[href="#lesson/${active.id}"] .lesson-index`);if(link)link.textContent='✓';}}
-  if(action==='suggestion'){const s=active.change;if(!s)return;const d=draft();if(!d[s.file].includes(s.from)){notify('That starter text has already changed. Use the hint to try the idea by hand.');return;}d[s.file]=d[s.file].replace(s.from,s.to);tab=s.file;paintEditor();persist();if(!paused)runPreview();else $('#run-state').textContent='Suggested edit applied · run preview to see it';notify('Suggested edit applied. Find the change in your code.');}
+ if(action==='open-legacy'){const id=Object.keys(legacyDrafts)[Number(b.dataset.index)];if(id){state.drafts.playground={...legacyDrafts[id]};persist();location.hash='#playground';}return;}
+ if(action==='cancel-reset'){$('#reset-dialog').close();return;}if(!active)return;
+ if(action==='show-code'){$('#code-editor').focus({preventScroll:true});$('#code-editor').scrollIntoView({block:'start',behavior:'auto'});}
+ if(action==='chapters')$('#chapter-dialog').showModal();if(action==='close-chapters')$('#chapter-dialog').close();
+ if(action==='file'&&visibleFiles().includes(b.dataset.file)){tab=b.dataset.file;paintEditor();$('#tab-'+tab).focus();}
+ if(action==='run')runPreview();if(action==='clear-output')clearOutput();if(action==='download')download();if(action==='reset')$('#reset-dialog').showModal();
+ if(action==='confirm-reset'){undoReset={...draft()};state.drafts[active.id]=sourceFor(active);$('#reset-dialog').close();$('#undo-reset').hidden=false;paintEditor();persist();runPreview();notify('Starter restored. Undo reset is available beneath the editor.');}
+ if(action==='undo-reset'&&undoReset){state.drafts[active.id]=undoReset;undoReset=null;b.hidden=true;paintEditor();persist();runPreview();notify('Your changes are back.');}
+ if(action==='view'){phone=b.dataset.view==='phone';$('.preview-stage').classList.toggle('phone',phone);document.querySelectorAll('[data-action="view"]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintWidth();}
+ if(action==='focus'){focused=!focused;document.body.classList.toggle('focus-preview',focused);b.textContent=focused?'Return to editor':'Focus preview';b.setAttribute('aria-pressed',focused);paintWidth();}
+ if(action==='tried'&&!state.done.includes(active.id)){state.done.push(active.id);b.textContent='Marked as tried ✓';b.classList.remove('primary');persist();notify('Marked as tried. You can revisit this exercise anytime.');const link=$(`#chapter-dialog a[href="#lesson/${active.id}"] .lesson-index`);if(link)link.textContent='✓';}
+ if(action==='suggestion'){const s=active.change;if(!s)return;const edits=s.replacements||[[s.from,s.to]],d=draft();if(!edits.every(([from])=>d[s.file].includes(from))){notify('That starter text has changed. Use the hint to try this edit by hand.');return;}for(const[from,to]of edits)d[s.file]=d[s.file].replace(from,to);tab=s.file;paintEditor();persist();if(!paused)runPreview();else $('#run-state').textContent='Edit applied / run to see it';notify('Suggested edit applied. Find the change in your code.');}
 });
-document.addEventListener('keydown',e=>{
-  if(active&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPreview();}
-  if(e.target.getAttribute?.('role')==='tab'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let i=files.indexOf(tab);i=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;tab=files[i];paintEditor();$('#tab-'+tab).focus();}
+document.addEventListener('keydown',e=>{if(active&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPreview();}if(active&&e.target.getAttribute?.('role')==='tab'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const options=visibleFiles();let i=options.indexOf(tab);i=e.key==='Home'?0:e.key==='End'?options.length-1:(i+(e.key==='ArrowRight'?1:options.length-1))%options.length;tab=options[i];paintEditor();$('#tab-'+tab).focus();}});
+window.addEventListener('message',e=>{const f=$('#preview');if(!f||e.source!==f.contentWindow||e.data?.run!==currentRun)return;
+ if(e.data.type==='fnf-log'){const n=$('#console-lines');if(!n)return;const line=document.createElement('pre');line.className='output-line';line.textContent=String(e.data.data).slice(0,10000);n.append(line);while(n.children.length>100)n.firstElementChild.remove();}
+ if(e.data.type==='fnf-link')notify('This link points to '+String(e.data.data).slice(0,160)+'. External navigation is disabled in the preview; downloaded pages use ordinary links.');
+ if(e.data.type==='fnf-error'){const n=$('#error-panel');n.hidden=false;n.textContent='JavaScript could not finish: '+String(e.data.data).slice(0,500)+'. Check the new-code guide and your quotes, names, and brackets, then run again.';$('#run-state').textContent='Check the JavaScript error';}
 });
-window.addEventListener('message',e=>{const f=$('#preview');if(!f||e.source!==f.contentWindow||e.data?.type!=='fnf-preview-error')return;const n=$('#error-panel');n.hidden=false;n.textContent='JavaScript needs a look: '+String(e.data.message).slice(0,500)+'. Check your quotes, brackets, and element names, then run again.';$('#run-state').textContent='Preview has a JavaScript error';});
-window.addEventListener('resize',paintWidth);
-window.addEventListener('hashchange',()=>{render();$('#main').focus({preventScroll:true});});
+window.addEventListener('resize',paintWidth);window.addEventListener('hashchange',()=>{render();$('#main').focus({preventScroll:true});});
 render();
 </script></body>
 </html>

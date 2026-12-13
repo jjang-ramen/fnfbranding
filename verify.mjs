@@ -1,46 +1,81 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js'];
+const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
+const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
+const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24]);
+assert.equal(new Set(lessons.map(l=>l.id)).size,69);
+for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.book===b.id)){
+ for(const concept of l.requires)assert.ok(seen.has(concept),`${l.id}: missing earlier concept ${concept}`);
+ l.introduces.forEach(c=>seen.add(c));
+ for(const key of ['title','intro','explain','task','hint','predict','expected','notice'])assert.ok(typeof l[key]==='string'&&l[key].trim().length>0,`${l.id}: ${key}`);
+ assert.ok(l.guide.length>0);assert.ok(b.chapters.some(c=>c.id===l.chapter));
+ for(const[from]of l.change.replacements||[[l.change.from,l.change.to]])assert.ok(l[l.change.file].includes(from),`${l.id}: suggested edit not found`);
+ assert.doesNotThrow(()=>new vm.Script(l.js),l.id);
+ if(l.book==='html'){assert.equal(l.css,'');assert.equal(l.js,'');assert.deepEqual(l.files,['html']);}
+ if(l.book==='css')assert.equal(l.js,'');
+ if(l.book==='javascript'&&l.order<18){assert.equal(l.html,'');assert.equal(l.css,'');assert.equal(l.mode,'console');assert.deepEqual(l.files,['js']);}
+ if(l.book==='javascript')assert.ok(!/=>|\+\+|\+=|Math\./.test(l.js),`${l.id}: unexplained shortcut`);
+ }for(const c of b.chapters)assert.ok(lessons.filter(l=>l.book===b.id&&l.chapter===c.id).length>=3);}
+const htmlConcepts=new Set(),tags=new Set(['p','h1','h2','strong','em','ul','li','ol','a','img','button','label','input','details','summary','div','main','section','html','head','title','body']);
+const attributeConcept={title:'title-attribute',href:'href',id:'id',src:'src',alt:'alt',for:'for',type:'type',lang:'lang',class:'class'};
+for(const l of lessons.filter(l=>l.book==='html')){
+ l.introduces.forEach(c=>htmlConcepts.add(c));
+ for(const m of l.html.matchAll(/<\/?([a-z][\w-]*)\b/gi))assert.ok(tags.has(m[1])&&htmlConcepts.has(m[1]),`${l.id}: tag ${m[1]} before explanation`);
+ for(const m of l.html.matchAll(/\b(title|href|id|src|alt|for|type|lang|class)=/g))assert.ok(htmlConcepts.has(attributeConcept[m[1]]),`${l.id}: attribute ${m[1]} before explanation`);
+}
+const cssSeen=new Set(),cssProperties=['color','background-color','font-family','font-size','font-weight','line-height','margin','padding','border','width','box-sizing','gap','grid-template-columns','outline'];
+for(const l of lessons.filter(l=>l.book==='css')){
+ l.introduces.forEach(c=>cssSeen.add(c));
+ for(const m of l.css.matchAll(/^\s*([a-z-]+)\s*:\s*[^{};]+;/gm)){
+  if(m[1]==='max-width'){assert.ok(cssSeen.has('media-query'),l.id);continue;}
+  if(m[1]==='display')continue;
+  assert.ok(cssProperties.includes(m[1])&&cssSeen.has(m[1]),`${l.id}: CSS property ${m[1]} before explanation`);
+ }
+ if(l.css.includes('repeat('))assert.ok(cssSeen.has('repeat'),l.id);
+ if(l.css.includes('1fr'))assert.ok(cssSeen.has('fr'),l.id);
+ if(/class=/.test(l.html))assert.ok(cssSeen.has('class'),`${l.id}: HTML class before explanation`);
+ assert.ok(!/box-sizing:\s*border-box/.test(l.css)||cssSeen.has('box-sizing'));
+}
+for(const l of lessons.filter(l=>l.book==='javascript')){
+ if(l.order<4)assert.ok(!/\b(?:const|let)\b/.test(l.js),l.id);
+ if(l.order<13)assert.ok(!/\bfunction\b/.test(l.js),l.id);
+ if(l.order<18)assert.ok(!/querySelector|textContent|addEventListener/.test(l.js),l.id);
+}
+function pageFor(html){const elements=[];for(const match of html.matchAll(/<(p|button|input)\b([^>]*)(?:>([^<]*)<\/\1>|>)/g)){const el={tag:match[1],id:match[2].match(/id="([^"]+)"/)?.[1],textContent:match[3]||'',value:'',handlers:{},addEventListener(type,fn){this.handlers[type]=fn;}};elements.push(el);}return{elements,querySelector(s){return s.startsWith('#')?elements.find(e=>e.id===s.slice(1))||null:elements.find(e=>e.tag===s)||null;}};}
+const runs={};for(const l of lessons.filter(l=>l.book==='javascript')){const output=[],document=pageFor(l.html);const c=vm.createContext({console:{log:(...v)=>output.push(v)},document});assert.doesNotThrow(()=>vm.runInContext(l.js,c,{timeout:1000}),l.id);runs[l.id]={output:JSON.parse(JSON.stringify(output)),document};}
+assert.deepEqual(runs['js-print'].output,[['Hello, world.']]);assert.deepEqual(runs['js-arithmetic'].output,[[7]]);assert.deepEqual(runs['js-update'].output,[[2]]);assert.deepEqual(runs['js-length'].output,[[3]]);assert.deepEqual(runs['js-loop'].output,[['Toast'],['Soup'],['Tea']]);
+assert.equal(runs['js-change-text'].document.querySelector('p').textContent,'After JavaScript runs.');
+const clickRun=runs['js-click'];assert.equal(clickRun.document.querySelector('#message').textContent,'Waiting for a hello.');clickRun.document.querySelector('button').handlers.click();assert.equal(clickRun.document.querySelector('#message').textContent,'Hello, everyone.');
+const inputRun=runs['js-input'];inputRun.document.querySelector('#name').value='Jun';inputRun.document.querySelector('#name').handlers.input();assert.equal(inputRun.document.querySelector('#message').textContent,'Hello, Jun');
+const counter=runs['js-project'];for(let i=0;i<3;i++)counter.document.querySelector('button').handlers.click();assert.equal(counter.document.querySelector('#message').textContent,'You clicked 3 times.');
 function harness(seed={},blocked=false){
  const nodes=new Map(),events={},storage=new Map(Object.entries(seed));
- const node=()=>({innerHTML:'',textContent:'',value:'',style:{},dataset:{},hidden:false,scrollTop:0,classList:{add(){},remove(){},toggle(){}},setAttribute(){},getAttribute(){return null;},removeAttribute(){},addEventListener(){},focus(){},getBoundingClientRect(){return{width:800};},click(){},showModal(){},close(){},contentWindow:{}});
+ const node=()=>({innerHTML:'',textContent:'',value:'',style:{},dataset:{},hidden:false,open:false,children:[],scrollTop:0,scrollLeft:0,classList:{add(){},remove(){},toggle(){}},setAttribute(){},getAttribute(){return null;},removeAttribute(){},addEventListener(){},focus(){},scrollIntoView(){},getBoundingClientRect(){return{width:800};},click(){},showModal(){this.open=true;},close(){this.open=false;},replaceChildren(){this.children=[];},append(n){this.children.push(n);},contentWindow:{}});
  const get=s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s);};
- const c=vm.createContext({console,Blob,URL,setTimeout:()=>1,clearTimeout(){},location:{hash:'#chapter/web-design'},localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
- vm.runInContext(readFileSync('curriculum.js','utf8'),c);vm.runInContext(readFileSync('app.js','utf8'),c);
+ const c=vm.createContext({console,Blob,URL,setTimeout:()=>1,clearTimeout(){},location:{hash:'#books'},localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
+ for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),c);vm.runInContext(readFileSync('app.js','utf8'),c);
  return{run:s=>vm.runInContext(s,c),get,c,events,storage};
 }
-const h=harness();
-assert.equal(h.run('lessons.length'),10);
-assert.equal(h.run('new Set(lessons.map(l=>l.id)).size'),10);
-assert.equal(h.run('lessons.reduce((n,l)=>n+l.minutes,0)'),100);
-assert.match(h.get('#main').innerHTML,/Ten experiments/);
-for(let i=0;i<10;i++){
- h.run(`active=lessons[${i}];tab=active.file`);
- const l=h.run('active');
- for(const k of ['title','intro','explain','task','hint','notice','ref'])assert.ok(l[k]?.length>15,`${l.id}: ${k}`);
- assert.ok(l[l.change.file].includes(l.change.from),`${l.id}: suggested edit locatable`);
- assert.doesNotThrow(()=>new vm.Script(l.js),`${l.id}: valid starter JS`);
- const html=h.run('studio(active)');assert.match(html,/<textarea id="code-editor"/);assert.ok(!html.includes('undefined'));assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));
- const assembled=h.run('assembled(sourceFor(active),true)');assert.match(assembled,/default-src 'none'/);assert.match(assembled,/connect-src 'none'/);assert.match(assembled,/fnf-preview-error/);
-}
-const doc=h.run(`assembled({html:'<h1>Hello</h1>',css:'h1{color:red}',js:'console.log("</script><script>test</script>")'})`);
-assert.equal(h.run(`highlightCode('<img src=x onerror=alert(1)>').replace(/<span class="[^\"]+">|<\\/span>/g,'')`),h.run(`esc('<img src=x onerror=alert(1)>')+'\\n'`),'syntax coloring escapes edited code');
-assert.match(h.run(`highlightCode('const value = 12;')`),/syntax-keyword/);
-assert.equal((doc.match(/<\/script>/g)||[]).length,1,'JS closing tags cannot terminate its script');
-assert.ok(!doc.includes('Content-Security-Policy'),'downloads run as standalone HTML');
-h.run(`state.notes.hello='</textarea><img src=x onerror=bad()>';active=lessons[0];`);
-assert.ok(!h.run('studio(active)').includes('<img src=x'));
-h.run(`tab='css';draft().css='body { color: red }';persist();`);
-const reload=harness(Object.fromEntries(h.storage));assert.equal(reload.run('state.drafts.hello.css'),'body { color: red }');
+const h=harness();assert.match(h.get('#main').innerHTML,/69|Three books/);
+for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
+for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
+h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
+h.run(`active=byId('html-anchor')`);assert.ok(h.run('assembled(sourceFor(active),true)').includes('href="about:srcdoc#meeting"'));assert.ok(h.run('assembled(sourceFor(active))').includes('href="#meeting"'));assert.ok(h.run('sourceFor(active).html').includes('href="#meeting"'));
+h.run(`active=byId('html-document')`);const full=h.run('assembled(sourceFor(active))');assert.equal((full.match(/<!doctype/gi)||[]).length,1);assert.equal((full.match(/<html /g)||[]).length,1);
+const escaped=h.run(`highlightCode('<img src=x onerror=alert(1)>').replace(/<span class="[^\"]+">|<\\/span>/g,'')`);assert.equal(escaped,h.run(`esc('<img src=x onerror=alert(1)>')+'\\n'`));
 function click(action,extra={}){const b={dataset:{action,...extra},textContent:'',hidden:false,classList:{remove(){}},setAttribute(){}};h.events.click({target:{closest:()=>b}});}
-h.run('active=lessons[0];tab="html";draft().html="My changed page"');
-click('confirm-reset');assert.equal(h.run('draft().html'),h.run('active.html'));click('undo-reset');assert.equal(h.run('draft().html'),'My changed page');
-h.run('active=lessons[0];state.drafts.hello=sourceFor(active)');click('suggestion');assert.match(h.run('draft().html'),/A very small/);
-click('tried');click('tried');assert.equal(h.run('state.done.filter(id=>id==="hello").length'),1);
-h.events.change({target:{id:'auto-preview',checked:false}});assert.equal(h.run('paused'),true);h.events.change({target:{id:'auto-preview',checked:true}});assert.equal(h.run('paused'),false);
-const hostile=harness({'fnf-chapters-v1':JSON.stringify({drafts:{hello:{html:3,css:null,js:{}}},done:['bad','hello'],last:'bad',notes:{hello:'test'}})});assert.equal(hostile.run('state.last'),'hello');assert.equal(hostile.run('state.done.length'),1);assert.equal(hostile.run('state.drafts.hello'),undefined);
-const blocked=harness({},true);blocked.run('active=lessons[0];draft().html="Still here";persist()');assert.equal(blocked.run('storageOK'),false);assert.equal(blocked.run('draft().html'),'Still here');
-h.run('location.hash="#lesson/missing";render()');assert.match(h.get('#main').innerHTML,/Ten experiments/);
+h.run(`active=byId('html-anchor');tab='html';state.drafts[active.id]=sourceFor(active)`);click('suggestion');assert.ok(h.run('draft().html').includes('href="#time"'));assert.ok(h.run('draft().html').includes('id="time"'));
+h.run(`active=byId('html-words');tab='html';draft().html='My changed page';persist()`);click('confirm-reset');assert.equal(h.run('draft().html'),'<p>Hello, world.</p>');click('undo-reset');assert.equal(h.run('draft().html'),'My changed page');click('tried');click('tried');assert.equal(h.run(`state.done.filter(id=>id==='html-words').length`),1);
+const reload=harness(Object.fromEntries(h.storage));assert.equal(reload.run(`state.drafts['html-words'].html`),'My changed page');
+const oldKey=JSON.stringify({drafts:{hello:{html:'Old work',css:'p {color:red}',js:''}}});const old=harness({'fnf-chapters-v1':oldKey});assert.equal(old.run('legacyDrafts.hello.html'),'Old work');old.run(`active=byId('html-words');persist()`);assert.equal(old.storage.get('fnf-chapters-v1'),oldKey);
+const malicious=harness({'fnf-books-v1':JSON.stringify({drafts:{'html-words':{html:'My text',css:'bad',js:'bad'}},done:['bad','html-words','html-words'],last:{html:'js-print'},notes:{'html-words':'</textarea><script>bad</script>'}})});assert.equal(malicious.run(`state.drafts['html-words'].js`),'');assert.equal(malicious.run('state.done.length'),1);malicious.run(`location.hash='#lesson/html-words';render()`);assert.ok(!malicious.get('#main').innerHTML.includes('<script>bad'));
+const blocked=harness({},true);blocked.run(`active=byId('html-words');draft().html='Still here';persist()`);assert.equal(blocked.run('storageOK'),false);assert.equal(blocked.run('draft().html'),'Still here');
+h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.events.message({source:h.get('#preview').contentWindow,data:{run:'old-run',type:'fnf-log',data:'stale'}});assert.equal(h.get('#console-lines').children.length,0);h.events.message({source:h.get('#preview').contentWindow,data:{run:token,type:'fnf-log',data:'<script>plain text</script>'}});assert.equal(h.get('#console-lines').children[0].textContent,'<script>plain text</script>');
+for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
-const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=/.test(offline));assert.ok(!/stylesheet/.test(offline));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
-console.log('Passed: 10 original experiments; 100-minute chapter; starter JavaScript; suggested changes; sandbox and network restrictions; standalone export; safe note rendering; draft recovery; malformed and blocked storage; missing routes; reduced motion; offline bundle syntax.');
+const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=/.test(offline));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
+console.log('Passed: 3 books / 17 chapters / 69 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');

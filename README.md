@@ -1,27 +1,32 @@
-# FNF Branding — learning by making
+# FNF Branding / three beginner books
 
-The website is now a chapter-based, self-guided design playground. The first and only chapter is Web design: ten original experiments in HTML, CSS, typography, spacing, layout, responsive design, JavaScript, and motion, ending with a small website of your own.
+The course has 69 original exercises across 17 chapters: HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
 
-The interface uses a dark, full-height coding desk on desktop, with instructions, syntax-colored code, and preview visible together. A chapter dialog provides navigation; smaller screens use a stacked layout. The chapter library and palette are original to FNF, inspired by Demoland's practical learning environment.
+Each exercise includes an explanation, a new-code guide, a prediction prompt, a specific edit, a hint, an expected result, a reflection, and an optional suggested edit. Starter files contain only concepts introduced earlier or explained in that exercise. Early HTML has no CSS or JavaScript. CSS uses previously taught HTML. JavaScript begins with console output; webpage access starts at exercise 19, and events come after named functions. There are no arrow functions, CSS resets, imported fonts, framework APIs, or unexplained convenience helpers in the starters.
 
-## Use
+## Files and commands
 
-Open the chapter and pick any experiment. Edit the HTML, CSS, or JavaScript and watch the live preview. Each experiment offers a task, an explanation, a hint, a reflection prompt, and one optional suggested code edit. Nothing is locked or graded. Free play provides an open-ended editor.
+- curriculum.js: book/chapter metadata, lesson helper, two original image fixtures.
+- lessons-html.js, lessons-css.js, lessons-js.js: authored exercise data and code.
+- app.js: routes, book navigation, editor, sandbox, console output, drafts, export.
+- styles.css: the existing coding-desk design with book and output views.
+- build-offline.mjs: regenerate session-offline.html after source changes.
+- verify.mjs: curriculum ordering and runtime checks.
 
-Drafts, notes, and progress use the browser-local fnf-chapters-v1 key. They do not sync. Old workshop storage is untouched. Reset requires confirmation and can be undone before navigation. Download HTML creates a standalone file containing all three code files; it can be opened in a browser or shared. The site itself needs no dependencies or account.
+Run node --check on app.js and the four curriculum files, then node build-offline.mjs and node verify.mjs. node preview.mjs serves http://127.0.0.1:4174 when local preview is available.
 
-## Development
+## Preview and export
 
-- node --check app.js
-- node --check curriculum.js
-- node build-offline.mjs
-- node verify.mjs
-- node preview.mjs (http://127.0.0.1:4174)
+The iframe allows scripts but not same-origin access. CSP blocks network requests, external scripts, fonts, forms, and embeds. The two image fixtures are embedded by the workspace so learners can use readable file paths. Same-page fragment links are adapted only in the preview to about:srcdoc fragments; exports keep ordinary #target links. Printed output and errors use a source-checked, run-scoped message channel and text nodes. Old runs cannot append output to a newer run.
 
-The preview is sandboxed with scripts enabled, without same-origin access. A preview CSP blocks network requests, external scripts, forms, fonts, and embeds. This is a small-page learning editor, not a full project runtime. JavaScript errors appear beneath the preview. CSS and HTML are interpreted by the browser and do not receive exhaustive linting. Downloaded HTML runs as an ordinary local webpage, without the preview-only restrictions.
+HTML and CSS exercises download self-contained HTML. Early console-only JavaScript exercises download a .js source file; later page exercises download HTML. No preview reporter or preview-only policy is included in exports. This is an introductory small-page editor, not a complete development environment or exhaustive HTML/CSS validator.
 
-GitHub Pages publishes the main branch root at fnfbranding.com. Preserve CNAME and .nojekyll. Regenerate session-offline.html after source changes; it is a self-contained offline version of the new chapter website. The old print pack and its builder are retired.
+## Saved work
+
+The new course uses fnf-books-v1 in localStorage. It saves drafts, reflections, progress and the last exercise in each book. Previous course storage remains unchanged. Valid older drafts are available from About as copies opened in Free play. The new lesson IDs prevent old complex starters from being restored into elementary exercises. Blocked storage leaves in-memory editing and download usable.
+
+GitHub Pages publishes main from the root at fnfbranding.com. Preserve CNAME and .nojekyll. The repo-backed source is the durable project copy.
 
 ## Credits
 
-Demoland by GD with GD inspired the editable-example and live-feedback teaching approach. Our interface, lesson text, and examples are independent. MDN provides technical reference links. Both are acknowledged on the About page.
+Demoland by GD with GD inspired editable examples and immediate feedback. MDN Web Docs supplies the technical references. The sequence, explanations, starter code, fixture images and interface are independently made for FNF.

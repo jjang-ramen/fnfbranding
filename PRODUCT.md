@@ -1,25 +1,31 @@
 # FNF Branding
 
-## Product
+## Product and audience
 
-A chapter-based place to learn design through small, editable experiments. The current scope is exactly one chapter, Web design. It replaces the former facilitated branding workshop. A visitor may work alone at their own pace, or take turns with friends. The FNF name and fnfbranding.com domain remain.
+A self-guided design playground for complete beginners. Web design is split into three books: HTML, CSS and JavaScript. A person can learn alone or take turns with friends. Preserve FNF's name, domain, and compact, dark coding-desk design.
 
-## Current chapter
+## Learning contract
 
-Ten original experiments: HTML content, semantic structure, color and contrast, typography, box model, CSS Grid, responsive design, JavaScript events, transitions and reduced motion, and a final one-page website. Total suggested time: 100 minutes. Every experiment is unlocked.
+Start from the super-fundamentals. HTML begins with one p element and no styling or script. CSS begins with one selector and one color declaration. JavaScript begins with one printed message, no HTML, no CSS and no DOM helpers. Each starter may use concepts introduced earlier in its learning path plus concepts explained in that exact exercise. Do not add visual polish or convenience code at the expense of this rule.
 
-Each lesson has an explanation, a clear change to try, a hint, working code, immediate feedback, an optional suggested edit, a reflection question, and a relevant MDN reference. HTML/CSS/JS file tabs share a live sandboxed preview with manual Run, optional auto update, phone width, focus view, reset with undo, local drafts, and standalone HTML export.
+HTML: 20 exercises in five chapters, covering elements, emphasis/lists, attributes/links/IDs, pictures/controls, and page structure/project.
 
-## Design
+CSS: 25 exercises in six chapters, covering rules, type, spacing/boxes, combining rules, first layouts, and screens/states/project. CSS assumes the HTML book. Explain fr as relative shares and repeat as a repeated column description.
 
-Use a compact coding-desk interface for beginners sharing a laptop. A graphite and forest-green shell, lime chapter cover, coral instructional accents, mint code controls, and blue preview controls distinguish the learning surfaces. Bold sans-serif display type and monospace controls replace the former editorial landing-page treatment. Desktop lessons fill the viewport with independently scrolling instructions, highlighted editable code, and live preview. The chapter selector opens in an accessible dialog. Tablet and phone layouts flow vertically. Preserve FNF's name, lessons, drafts and domain; keep the reference credit. Avoid placeholder chapters, scores or gamified gates.
+JavaScript: 24 exercises in six chapters, covering output, variables, choices/lists, functions/loops, objects/page access, and events/project. Exercises 1–18 are console-first. DOM access starts at 19. Named functions precede event listeners. Do not use arrow functions or anonymous callbacks in these starters. HTML and selector knowledge is stated as a prerequisite before the webpage chapter.
+
+Each exercise needs an explanation, code guide, prediction, concrete task, hint, expected result, reflection, and relevant reference. Keep all exercises unlocked. Marking an exercise as tried records participation, not a grade or proof of mastery.
 
 ## Implementation
 
-Buildless HTML, CSS, JavaScript. GitHub Pages publishes the repository root from main. CNAME and .nojekyll remain. curriculum.js holds the chapter data; app.js owns routes, drafts, editor and preview; styles.css is responsive; build-offline.mjs emits a self-contained session-offline.html; verify.mjs checks content and functional contracts. Browser QA verifies native editing, iframe execution, resizing, reset, storage recovery, and export.
+Buildless HTML/CSS/JavaScript on GitHub Pages, publishing main at the root. curriculum.js contains books and chapters; three lessons-*.js files contain authored exercises. app.js supplies book/chapter/lesson routes, relevant file tabs only, syntax coloring, sandboxed preview and printed output, reset with undo, progress, reflections and downloads. Regenerate session-offline.html after every source change.
 
-Browser-local fnf-chapters-v1 stores drafts, notes, progress and last experiment. Other storage keys remain untouched. Storage errors leave in-memory work usable and downloads available. Code is never evaluated in the application origin: iframe sandbox allows scripts but omits same-origin access. Preview CSP disables network access. Standalone export intentionally has no preview restrictions.
+Use fnf-books-v1 for the new course. Leave previous storage keys untouched. Older valid drafts can be copied into Free play from About. Use distinct lesson IDs so previous advanced code cannot appear in a new elementary starter. No server, account, sync, analytics or simulated grading.
+
+## Verification
+
+verify.mjs checks prerequisite order, HTML tag/attribute and CSS property introduction order, minimal early starters, starter JavaScript execution, page interactions, all book/chapter/lesson routes, hidden future tabs, safe output and highlighting, stale-message rejection, image embedding, full-document/anchor exports, reset recovery and storage failures. Browser QA checks live output, editing, anchors, the final counter, book navigation, responsive layout and export.
 
 ## Sources
 
-Demoland (https://demoland.gdwithgd.com) is the teaching-model reference, with credit on About. No copied lesson text, UI assets, or code. MDN Web Docs informs technical explanations and is linked per lesson. Fictional businesses and gatherings connect design choices with intentions and audience interpretation.
+Demoland (https://demoland.gdwithgd.com) is a teaching-model reference, credited on About. MDN Web Docs is the technical reference. The sequence, explanations, starters and images are original. No copied exercise text, assets or code from Demoland.
