@@ -1,6 +1,6 @@
-# FNF Branding / five beginner books
+# FNF Branding / six beginner books
 
-Branding starts at #branding/color. The chapter has 12 interactive studies, a Side B record shop brief, contrast proofs, a blind critique view, and SVG and text exports. The standalone color.js and color.css also ship in the offline edition. Color controls, notes and one alternate palette use fnf-color-v1 in this browser.
+Branding starts at #book/color. Book 06 shares the shelf, chapter filters, progress, notes and exercise desk with the coding books. Legacy #branding/color links open the matching overview or chapter. Four chapters contain 12 interactive exercises, a Side B record shop brief, contrast proofs, a blind critique view, and SVG and text exports. The book files color.js and color.css also ship in the offline edition. Color controls, notes and one alternate palette use fnf-color-v1 in this browser.
 
 The coding course has 101 exercises in 25 chapters across HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6), p5.js (16 / 4) and Three.js (16 / 4). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
 

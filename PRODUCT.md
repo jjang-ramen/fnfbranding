@@ -6,7 +6,7 @@ A self-guided design playground for complete beginners. Web design is split into
 
 ## Branding
 
-The first chapter, Color Theory, works without coding. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
+Book 06, Color Theory, works without coding. Its four chapters and twelve exercises use the book index, lesson controls and progress system. Color controls replace the source editor and artwork replaces the iframe. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
 
 ## Learning contract
 

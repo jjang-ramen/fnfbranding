@@ -5,13 +5,14 @@ const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
-assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three']);
-assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16]);
-assert.equal(new Set(lessons.map(l=>l.id)).size,101);
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','color']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12]);
+assert.equal(new Set(lessons.map(l=>l.id)).size,113);
 for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.book===b.id)){
  for(const concept of l.requires)assert.ok(seen.has(concept),`${l.id}: missing earlier concept ${concept}`);
  l.introduces.forEach(c=>seen.add(c));
  for(const key of ['title','intro','explain','task','hint','predict','expected','notice'])assert.ok(typeof l[key]==='string'&&l[key].trim().length>0,`${l.id}: ${key}`);
+ if(l.mode==='color'){assert.ok(l.more&&l.panel&&l.label);assert.deepEqual(l.files,[]);continue;}
  assert.ok(l.guide.length>0);assert.ok(b.chapters.some(c=>c.id===l.chapter));
  for(const[from]of l.change.replacements||[[l.change.from,l.change.to]])assert.ok(l[l.change.file].includes(from),`${l.id}: suggested edit not found`);
  assert.doesNotThrow(()=>new vm.Script(l.js),l.id);
@@ -56,7 +57,7 @@ function harness(seed={},blocked=false){
  const nodes=new Map(),events={},storage=new Map(Object.entries(seed));
  const node=()=>({innerHTML:'',textContent:'',value:'',style:{},dataset:{},hidden:false,open:false,children:[],scrollTop:0,scrollLeft:0,classList:{add(){},remove(){},toggle(){}},setAttribute(){},getAttribute(){return null;},removeAttribute(){},addEventListener(){},focus(){},scrollIntoView(){},getBoundingClientRect(){return{width:800};},click(){},showModal(){this.open=true;},close(){this.open=false;},replaceChildren(){this.children=[];},append(n){this.children.push(n);},contentWindow:{}});
  const get=s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s);};
- const c=vm.createContext({console,Blob,URL,setTimeout:()=>1,clearTimeout(){},location:{hash:'#books'},localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
+ const c=vm.createContext({console,structuredClone,Blob,URL,setTimeout:()=>1,clearTimeout(){},location:{hash:'#books'},localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
  for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),c);vm.runInContext(readFileSync('app.js','utf8'),c);
  return{run:s=>vm.runInContext(s,c),get,c,events,storage};
 }
@@ -72,14 +73,27 @@ assert.equal(h.run("ColorChapter.hsl(240,0,50)"),'#808080');
 assert.equal(h.run("ColorChapter.neutral('#00ff00')"),'#DCDCDC');
 const testColor=harness({'fnf-color-v1':JSON.stringify({palette:['bad','bad','bad'],reason:'</textarea><script>bad</script>',h:900,brief:55})});
 testColor.run("location.hash='#branding/color/brief';render()");
-assert.equal(testColor.get('#main').innerHTML.match(/class="ct-study"/g).length,12);
+assert.ok(testColor.get('#main').innerHTML.includes('Give each color a job'));
+assert.ok(!testColor.get('#main').innerHTML.includes('One color, three dials'));
+testColor.run("location.hash='#lesson/color-palette';render()");
 assert.ok(!testColor.get('#main').innerHTML.includes('<script>bad'));
 assert.ok(testColor.get('#ct-identity').innerHTML.includes('#f9e6bd'));
 assert.ok(!testColor.get('#ct-identity').innerHTML.includes('undefined'));
+testColor.run("ColorChapter.example()");
+assert.ok(testColor.get('#ct-identity').innerHTML.includes('#d4e0cb'));
+testColor.run("location.hash='#lesson/color-contrast';render()");
+assert.ok(testColor.get('#ct-proof').innerHTML.includes('#d4e0cb'));
+testColor.run("location.hash='#lesson/color-critique';render()");
+assert.ok(!testColor.get('#main').innerHTML.includes('<script>bad'));
 testColor.run("location.hash='#books';render()");
 assert.ok(testColor.get('#main').innerHTML.includes('Creative coding'));
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
-for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
+for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(l.mode==='color'){
+ assert.ok(html.includes('Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
+ assert.ok(html.includes('Mark as tried')&&html.includes('Your turn'));
+ h.run('ColorChapter.example()');
+ continue;
+}assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
 h.run(`active=byId('html-anchor')`);assert.ok(h.run('assembled(sourceFor(active),true)').includes('href="about:srcdoc#meeting"'));assert.ok(h.run('assembled(sourceFor(active))').includes('href="#meeting"'));assert.ok(h.run('sourceFor(active).html').includes('href="#meeting"'));
 h.run(`active=byId('html-document')`);const full=h.run('assembled(sourceFor(active))');assert.equal((full.match(/<!doctype/gi)||[]).length,1);assert.equal((full.match(/<html /g)||[]).length,1);
@@ -133,4 +147,4 @@ for(const lesson of lessons.filter(l=>['p5','three'].includes(l.book))){
  }
 }
 assert.ok(offline.includes('p5.js v1.11.10')&&offline.includes('Three.js Authors'));
-console.log('Passed: 5 books / 25 chapters / 101 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
+console.log('Passed: 6 books / 29 chapters / 113 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
