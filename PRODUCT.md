@@ -2,7 +2,7 @@
 
 ## Product and audience
 
-A self-guided design playground for complete beginners. Web design is split into three books: HTML, CSS and JavaScript. A person can learn alone or take turns with friends. Preserve FNF's name, domain, and compact, dark coding-desk design.
+A self-guided design playground for complete beginners. Web design is split into five books covering HTML, CSS, JavaScript, p5.js and Three.js. A person can learn alone or take turns with friends. Preserve FNF's name, domain, and compact, dark coding-desk design.
 
 ## Learning contract
 
@@ -14,11 +14,13 @@ CSS: 25 exercises in six chapters, covering rules, type, spacing/boxes, combinin
 
 JavaScript: 24 exercises in six chapters, covering output, variables, choices/lists, functions/loops, objects/page access, and events/project. Exercises 1–18 are console-first. DOM access starts at 19. Named functions precede event listeners. Do not use arrow functions or anonymous callbacks in these starters. HTML and selector knowledge is stated as a prerequisite before the webpage chapter.
 
+The creative books each offer 16 exercises in four chapters after JavaScript. Either can be studied first. p5.js grows a dot into a drawing tool. Three.js begins with one object and transfers responsibility for building and rendering the scene in stages.
+
 Each exercise needs an explanation, code guide, prediction, concrete task, hint, expected result, reflection, and relevant reference. Keep all exercises unlocked. Marking an exercise as tried records participation, not a grade or proof of mastery.
 
 ## Implementation
 
-Buildless HTML/CSS/JavaScript on GitHub Pages, publishing main at the root. curriculum.js contains books and chapters; three lessons-*.js files contain authored exercises. app.js supplies book/chapter/lesson routes, relevant file tabs only, syntax coloring, sandboxed preview and printed output, reset with undo, progress, reflections and downloads. Regenerate session-offline.html after every source change.
+Buildless HTML/CSS/JavaScript on GitHub Pages, publishing main at the root. curriculum.js contains books and chapters; five lessons-*.js files contain authored exercises. app.js supplies book/chapter/lesson routes, relevant file tabs only, syntax coloring, sandboxed preview and printed output, reset with undo, progress, reflections and downloads. Regenerate session-offline.html after every source change.
 
 Use fnf-books-v1 for the new course. Leave previous storage keys untouched. Older valid drafts can be copied into Free play from About. Use distinct lesson IDs so previous advanced code cannot appear in a new elementary starter. No server, account, sync, analytics or simulated grading.
 

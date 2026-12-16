@@ -1,6 +1,6 @@
-# FNF Branding / three beginner books
+# FNF Branding / five beginner books
 
-The course has 69 original exercises across 17 chapters: HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
+The course has 101 exercises in 25 chapters across HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6), p5.js (16 / 4) and Three.js (16 / 4). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
 
 Each exercise includes an explanation, a new-code guide, a prediction prompt, a specific edit, a hint, an expected result, a reflection, and an optional suggested edit. Starter files contain only concepts introduced earlier or explained in that exercise. Early HTML has no CSS or JavaScript. CSS uses previously taught HTML. JavaScript begins with console output; webpage access starts at exercise 19, and events come after named functions. There are no arrow functions, CSS resets, imported fonts, framework APIs, or unexplained convenience helpers in the starters.
 
@@ -8,18 +8,23 @@ Each exercise includes an explanation, a new-code guide, a prediction prompt, a 
 
 - curriculum.js: book/chapter metadata, lesson helper, two original image fixtures.
 - lessons-html.js, lessons-css.js, lessons-js.js: authored exercise data and code.
+- creative.js, lessons-p5.js and lessons-three.js supply the creative books and their runtime. The desk gradually hands setup code to Three.js learners.
 - app.js: routes, book navigation, editor, sandbox, console output, drafts, export.
 - styles.css: the existing coding-desk design with book and output views.
 - build-offline.mjs: regenerate session-offline.html after source changes.
 - verify.mjs: curriculum ordering and runtime checks.
 
-Run node --check on app.js and the four curriculum files, then node build-offline.mjs and node verify.mjs. node preview.mjs serves http://127.0.0.1:4174 when local preview is available.
+Run node --check on app.js and all curriculum files, then node build-offline.mjs and node verify.mjs. node preview.mjs serves http://127.0.0.1:4174 when local preview is available.
 
 ## Preview and export
 
 The iframe allows scripts but not same-origin access. CSP blocks network requests, external scripts, fonts, forms, and embeds. The two image fixtures are embedded by the workspace so learners can use readable file paths. Same-page fragment links are adapted only in the preview to about:srcdoc fragments; exports keep ordinary #target links. Printed output and errors use a source-checked, run-scoped message channel and text nodes. Old runs cannot append output to a newer run.
 
 HTML and CSS exercises download self-contained HTML. Early console-only JavaScript exercises download a .js source file; later page exercises download HTML. No preview reporter or preview-only policy is included in exports. This is an introductory small-page editor, not a complete development environment or exhaustive HTML/CSS validator.
+
+The desk loads a local copy of each library on first use and embeds it in the isolated preview and exported HTML. For file:// use session-offline.html, which includes both. Downloading saves the sketch program, not a snapshot. Three.js uses WebGL.
+
+The vendor directory contains p5.js 1.11.10 (LGPL 2.1, from cdnjs, source https://github.com/processing/p5.js/tree/v1.11.10) and Three.js r160 (MIT, https://github.com/mrdoob/three.js/tree/r160). License texts accompany the distributions. Rebuild the offline edition after changing them.
 
 ## Saved work
 

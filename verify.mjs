@@ -1,13 +1,13 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
-assert.deepEqual(books.map(b=>b.id),['html','css','javascript']);
-assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24]);
-assert.equal(new Set(lessons.map(l=>l.id)).size,69);
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16]);
+assert.equal(new Set(lessons.map(l=>l.id)).size,101);
 for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.book===b.id)){
  for(const concept of l.requires)assert.ok(seen.has(concept),`${l.id}: missing earlier concept ${concept}`);
  l.introduces.forEach(c=>seen.add(c));
@@ -60,7 +60,9 @@ function harness(seed={},blocked=false){
  for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),c);vm.runInContext(readFileSync('app.js','utf8'),c);
  return{run:s=>vm.runInContext(s,c),get,c,events,storage};
 }
-const h=harness();assert.match(h.get('#main').innerHTML,/69|Three books/);
+const h=harness();
+h.c.vendor={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
+h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Five books/);
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
 for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
@@ -78,4 +80,42 @@ h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
 const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=/.test(offline));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
-console.log('Passed: 3 books / 17 chapters / 69 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
+// Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
+const threeEnv=vm.createContext({console:{warn(){}}});
+vm.runInContext(h.c.vendor.three,threeEnv);
+const THREE={...threeEnv.THREE,WebGLRenderer:class{
+ setSize(){} render(scene,camera){this.scene=scene;this.camera=camera;}
+ setAnimationLoop(fn){this.tick=fn;}
+}};
+for(const lesson of lessons.filter(l=>['p5','three'].includes(l.book))){
+ h.run("active=byId('"+lesson.id+"');tab='js'");
+ for(const edited of [false,true]){
+  if(edited)click('suggestion');
+  const page=h.run('assembled(draft())');
+  assert.ok(!page.includes('fnf-log')&&!page.includes('<script src='));
+  const code=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+  if(lesson.book==='three'){
+   const env=vm.createContext({THREE,document:{body:{appendChild(){}},addEventListener(type,fn){this.click=fn;}},window:{addEventListener(){}}});
+   vm.runInContext(code,env);
+   const renderer=vm.runInContext('renderer',env);
+   renderer.tick?.();
+   assert.equal(renderer.scene.children.length,lesson.id==='three-scene'&&edited?0:['three-pair','three-overlap','three-sculpture'].includes(lesson.id)?2:1,lesson.id);
+   if(env.document.click){
+    env.document.click();renderer.tick();
+    assert.equal(renderer.scene.children[0].rotation[lesson.id==='three-sculpture'?'z':'y'],0);
+   }
+  }else{
+   const marks=[];
+   function mark(...args){assert.ok(args.every(Number.isFinite));marks.push(args);}
+   const env=vm.createContext({createCanvas:mark,circle:mark,square:mark,background(){},noStroke(){},fill(){},stroke(){},strokeWeight(){},mouseX:80,mouseY:60,mouseIsPressed:false,frameCount:1});
+   vm.runInContext(code,env);env.setup();env.draw?.();
+   if(lesson.id==='p5-stamp'){
+    assert.equal(marks.length,1);env.mouseIsPressed=true;env.draw();
+    assert.deepEqual(marks.at(-1),[edited?64:96,60,16]);
+   }
+   if(lesson.id==='p5-return'){for(let i=0;i<171;i++)env.draw();assert.equal(marks.at(-1)[0],edited?160:-20);}
+  }
+ }
+}
+assert.ok(offline.includes('p5.js v1.11.10')&&offline.includes('Three.js Authors'));
+console.log('Passed: 5 books / 25 chapters / 101 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
