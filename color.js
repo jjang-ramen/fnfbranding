@@ -56,7 +56,7 @@ const ColorChapter=(()=>{
  const sample=(c,name=c.toUpperCase())=>`<div class="ct-chip" style="background:${c};color:${readable(c)}">${name}</div>`;
  const row=colors=>`<div class="ct-row">${colors.map(c=>sample(c)).join('')}</div>`;
  function flower(turn=0){
-  return `<svg viewBox="-200 -200 400 400" aria-hidden="true" class="ct-flower"><g transform="rotate(${turn})">${Array.from({length:24},(_,i)=>`<ellipse cx="0" cy="-90" rx="45" ry="100" fill="${hsl((i*15+turn)%360,90,58)}" transform="rotate(${15*i})"/>`).join('')}</g><circle r="37" fill="#f6f2e7"/><circle r="8" fill="#1c211c"/></svg>`;
+  return `<svg viewBox="-200 -200 400 400" aria-hidden="true" class="ct-flower"><g transform="rotate(${turn})">${Array.from({length:24},(_,i)=>`<ellipse cx="0" cy="-90" rx="45" ry="100" fill="${hsl(i*15,90,58)}" transform="rotate(${15*i})"/>`).join('')}</g><circle r="37" fill="#f6f2e7"/><circle r="8" fill="#1c211c"/></svg>`;
  }
  function entry(){
   return `<section class="ct-entry"><div class="section-heading"><h2>Branding</h2><span>Start here · No coding needed</span></div><a href="#branding/color"><div class="book-spine">CHAPTER 01</div><div><strong>Color <i>Theory</i></strong><p>From light and perception to a record shop’s identity.</p><b>Open chapter ↗</b></div>${flower()}</a></section>`;
@@ -156,7 +156,7 @@ const ColorChapter=(()=>{
  }
  function sleeve(p){
   const [paper,ink,accent]=p;
-  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="112" font-weight="900" letter-spacing="-8">Side B</text><text x="376" y="41" font-size="30" text-anchor="end">®</text><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
+  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text><circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
  }
  function identity(p){
   return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>21 June · ${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
@@ -169,7 +169,7 @@ const ColorChapter=(()=>{
  function lights(){
   const ink=state.mode;
   const colors=ink?['cyan','magenta','yellow']:['red','lime','blue'];
-  return `<div class="ct-lights" style="background:${ink?'white':'black'}"><svg viewBox="0 0 360 230" role="img" aria-label="Mix of ${colors.filter((c,i)=>state.channels&(1<<i)).join(', ')||'no channels'}">${[[143,87],[217,87],[180,148]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="74" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('')}</svg></div>`;
+  return `<div class="ct-lights" style="background:${ink?'white':'black'}"><svg viewBox="0 0 360 230" role="img" aria-label="Mix of ${colors.filter((c,i)=>state.channels&(1<<i)).join(', ').replace('lime','green')||'no channels'}">${[[143,87],[217,87],[180,148]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="74" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('')}</svg></div>`;
  }
  const put=(id,html)=>{const el=$('#ct-'+id);if(el&&el.innerHTML!==html)el.innerHTML=html;};
  function paint(group='all'){
@@ -278,6 +278,17 @@ const ColorChapter=(()=>{
   paint(group);save();
   if(!b.isConnected)$('[data-ct="'+b.dataset.ct+'"]')?.focus({preventScroll:true});
  }
+ function trackPart(){
+  const nav=$('.ct-nav');
+  if(!nav)return;
+  const current=ids.filter(id=>$('#ct-part-'+id).getBoundingClientRect().top<=100).at(-1);
+  const url='#branding/color'+(current?'/'+current:'');
+  for(const a of nav.querySelectorAll('a')){
+   if(a.hash===url)a.setAttribute('aria-current','location');
+   else a.removeAttribute('aria-current');
+  }
+ }
+ if(typeof window!=='undefined')window.addEventListener('scroll',trackPart,{passive:true});
  function mount(part){
   const root=$('.ct');root.addEventListener('input',handleInput);root.addEventListener('click',handleClick);
   const current=ids.includes(part)?'#branding/color/'+part:'#branding/color';
