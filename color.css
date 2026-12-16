@@ -78,26 +78,56 @@
  .ct-slider input::-webkit-slider-thumb{background:ButtonText;border-color:ButtonFace}
  .ct-slider input::-moz-range-thumb{background:ButtonText;border-color:ButtonFace}
 }
-.ct-main-color{aspect-ratio:2;display:flex;justify-content:space-between;align-items:end;gap:6px;flex-wrap:wrap;padding:20px;margin-bottom:21px;font:14px var(--mono)}
-.ct-main-color b{font:500 clamp(28px,3vw,52px)/1 var(--mono);letter-spacing:-.075em}
-.ct-row,.ct-steps,.ct-ramp{display:flex;min-height:94px}
-.ct-steps{aspect-ratio:2.15}
-.ct-steps i,.ct-chip{flex:1}
+.ct-duo,.ct-cloth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-gap{gap:16px}
+.ct-labels{display:flex;justify-content:space-between;gap:8px;margin:9px 0;font:13px/1.4 var(--mono)}
+.ct-paper .ct-caption{line-height:1.55}
+.ct-match{aspect-ratio:1.48}
+.ct-row{display:flex;min-height:94px}
+.ct-chip{flex:1}
+.ct-steps{display:flex;min-height:60px;aspect-ratio:5}
+.ct-steps button{border:0;border-radius:0;flex:1;padding:0;position:relative}
+.ct-steps button[aria-pressed=true]:after{content:"";display:block;border:2px solid currentColor;border-radius:50%;width:11px;aspect-ratio:1;margin:auto}
+.ct-steps button:hover,.ct-steps button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.ct-gig{margin-top:18px;padding:5%;display:grid;font:13px var(--mono);color:white}
+.ct-gig span{background:black;justify-self:start;padding:4px 7px;margin-bottom:9%}
+.ct-gig b{font:900 20cqw/.88 var(--sans);letter-spacing:-.085em}
+.ct-gig b:last-child{color:black}
 .ct-chip{display:grid;place-items:center;min-height:78px;text-align:center}
 .ct-wheel{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
 .ct-wheel svg,.ct-lights svg,.ct-sleeve{display:block;width:100%}
-.ct-lights{isolation:isolate}
-.ct-spectrum{background:var(--black);color:var(--paper);padding:24px}
+.ct-lights{isolation:isolate;padding:7% 5% 0;text-align:center;font:14px/1.5 var(--mono)}
+.ct-lights svg{margin:8% 0}
+.ct-lights div{padding:8px 0;margin:0 -5.55%}
+.ct-spectrum{background:var(--black);color:var(--paper);padding:8%}
+.ct-yellow{background:#ffed00;aspect-ratio:3}
+.ct-cloth i{aspect-ratio:.72;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)}
+.ct-meter{height:16px;background:#536059;position:relative;margin:14px 0 0}
+.ct-meter i{display:block;height:100%;background:var(--mint)}
+.ct-meter:after{content:"";position:absolute;left:50%;top:-5px;height:26px;width:2px;background:var(--lime);box-shadow:0 0 0 1px #171a17}
+.ct-grays .ct-chip{min-height:clamp(100px,46cqw,220px)}
+.ct-paper .ct-caption+.ct-duo{margin-top:10px}
 .ct-spectrum>div{height:170px;border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
 .ct-spectrum i{position:absolute;background:var(--paper);width:3px;height:86%;bottom:0}
 .ct-spectrum p{font-size:12px;text-align:center;margin-top:16px}
-.ct-ramp{min-height:180px;margin-bottom:12px}
-.ct-ramp .ct-chip:nth-child(2){flex:2}
-.ct-context,.ct-area{aspect-ratio:1.6;display:flex;align-items:center;justify-content:space-around;position:relative}
-.ct-context i,.ct-joined:after{background:#a69b89;width:17%;aspect-ratio:1}
-.ct-joined:after{content:"";position:absolute;left:25%;width:50%;aspect-ratio:50/17}
-.ct-area i{width:53%;aspect-ratio:1;border:clamp(10px,2vw,36px) solid var(--paper);border-radius:50%}
-#ct-posters{max-width:420px;margin:auto}
+#ct-context svg{display:block;width:100%}
+.ct-reveal{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ct-reveal button{background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
+.ct-reveal button:hover{background:#34563d}
+.ct-reveal .ct-caption{flex:1 1 128px;margin:0;min-height:3em;font-size:12px}
+.ct-area{aspect-ratio:.68;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;position:relative;color:var(--paper);font:clamp(10px,3cqw,16px) var(--mono)}
+.ct-area b{font:900 13cqw/1 var(--sans);letter-spacing:-.09em}
+.ct-area i{width:79%;aspect-ratio:1;border:3cqw solid var(--paper);border-radius:50%}
+.ct-area+.ct-area{box-shadow:-3px 0 var(--paper)}
+.ct-stub{display:grid;grid-template-columns:auto 1fr;gap:6px;font:12px var(--mono);padding:8%;margin-top:12px;align-items:center}
+.ct-stub span{grid-column:1/-1}
+.ct-stub i,.ct-proof i{height:14px;width:14px;border-radius:50%;justify-self:end;display:inline-block}
+.ct-memory{min-height:42vh;display:grid;place-content:center;text-align:center;padding:3vw}
+.ct-memory b{font-size:clamp(25px,4vw,50px);letter-spacing:-.05em}
+.ct-memory p{font-size:18px;line-height:1.5;margin:20px auto;max-width:32ch}
+.ct #ct-review .ct-identity{max-width:min(100%,101vh);margin:auto}
+.ct #ct-dialog .ct-ticket{font-size:clamp(10px,min(2.8vw,2.8vh),17px)}
+.ct #ct-dialog .ct-ticket b{font-size:clamp(20px,min(7vw,7vh),48px)}
 
 .ct-sleeve{box-shadow:0 0 0 1px #0002}
 .ct-identity{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;align-items:stretch}
@@ -132,8 +162,20 @@
 #ct-checks p{display:grid;grid-template-columns:1fr .8fr 1fr;gap:6px;align-items:center;border-bottom:1px solid #adb4a8;padding:12px 0;margin:0}
 .ct-paper .ct-ticket{font-size:clamp(10px,3cqw,17px)}
 .ct-paper .ct-ticket b{font-size:clamp(22px,7.7cqw,48px)}
-.ct-paper .ct-main-color{aspect-ratio:1.12;display:flex;flex-direction:column;justify-content:end;align-items:start;gap:16px;margin:0}
-.ct-paper .ct-main-color b{font-size:clamp(28px,11cqw,62px)}
+.ct-proof{font-size:clamp(14px,4cqw,18px);line-height:1.35}
+.ct-paper .ct-proof span{overflow-wrap:anywhere}
+.ct-paper .ct-proof span:last-child{padding:9px}
+.ct-paper #ct-checks p{grid-template-columns:1.3fr 1fr .95fr}
+.ct-paper #ct-checks b{white-space:nowrap}
+.ct-paper .ct-proof i{vertical-align:middle}
+.ct .ct-tools .ct-caption{margin-bottom:12px}
+.ct .ct-tools .ct-note textarea{color:#deecde}
+@container (max-width:340px){
+ .ct-labels,.ct-stub,.ct-paper #ct-checks{font-size:11px}
+ .ct-labels{letter-spacing:-.02em}
+ .ct-gap,.ct-compare{gap:8px}
+ .ct-paper .ct-chip{font-size:11px}
+}
 .ct-paper .ct-proof b{font-size:clamp(22px,7.5cqw,42px)}
 .ct-tools .ct-chip{font-size:12px}
 .ct-wheel{gap:15px}

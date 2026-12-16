@@ -85,6 +85,47 @@ testColor.run("location.hash='#lesson/color-contrast';render()");
 assert.ok(testColor.get('#ct-proof').innerHTML.includes('#d4e0cb'));
 testColor.run("location.hash='#lesson/color-critique';render()");
 assert.ok(!testColor.get('#main').innerHTML.includes('<script>bad'));
+// Exercise the actual event handlers as a learner moves through the four color chapters.
+const lab=harness(), labEvents={};
+lab.get('.ct').addEventListener=(name,fn)=>{labEvents[name]=fn;};
+const visitColor=id=>lab.run("location.hash='#lesson/color-"+id+"';render()");
+const pressColor=id=>labEvents.click({target:{closest:()=>({dataset:{ct:id},isConnected:true})}});
+const rangeColor=(k,value)=>labEvents.input({target:{dataset:{ctRange:k},value}});
+const rendered=id=>lab.get('#ct-'+id).innerHTML;
+const savedColor=()=>JSON.parse(lab.storage.get('fnf-color-v1'));
+visitColor('dials');
+pressColor('example');assert.equal(savedColor().s,0);
+rangeColor('h',270);rangeColor('s',80);rangeColor('l',50);assert.match(rendered('sample'),/seam is gone/);
+visitColor('value');pressColor('step-160');assert.match(rendered('mix'),/Tint/);
+pressColor('step-40');assert.match(rendered('mix'),/Shade/);
+visitColor('wheel');pressColor('relation-3');assert.match(rendered('wheel'),/120°/);
+visitColor('mix');pressColor('none');pressColor('channel-0');pressColor('channel-1');
+assert.match(rendered('lights'),/Red \+ Green gives Yellow/);
+assert.match(rendered('lights'),/Cyan \+ Magenta gives Blue/);
+visitColor('vision');pressColor('reveal');assert.equal(rendered('spectrum').match(/<i /g).length,3);
+pressColor('fabric-1');pressColor('day-1');assert.match(rendered('spectrum'),/match breaks/);
+visitColor('light');pressColor('linear');assert.match(rendered('graycode'),/50.3%/);
+pressColor('desat');assert.match(rendered('lightness'),/#F7F7F7/);
+visitColor('context');
+for(const field of [0,1,2]){
+ pressColor('field-'+field);
+ const original=rendered('context').match(/<g fill="(#[0-9a-f]{6})">/)[1];
+ assert.match(rendered('context'),/Hide surroundings/);
+ pressColor('link');assert.ok(rendered('context').includes(original.toUpperCase()));
+ assert.match(rendered('context'),/Show surroundings/);
+}
+visitColor('area');pressColor('portion-80');assert.match(rendered('area'),/80%/);
+pressColor('bare');assert.doesNotMatch(rendered('area'),/Side B/);
+visitColor('mood');pressColor('story-1');pressColor('pin');assert.match(rendered('posters'),/sleeves match/);
+pressColor('swap');visitColor('palette');pressColor('sleeve');pressColor('keep');
+assert.equal(savedColor().alt[0],'#eeff73');pressColor('exchange');assert.match(rendered('compare'),/Changed in B · Paper \/ Ink/);
+const personal=savedColor().palette;
+visitColor('contrast');pressColor('practice-1');assert.match(rendered('checks'),/2 of 3/);
+pressColor('inkDate');assert.match(rendered('checks'),/3 of 3/);
+pressColor('reset');assert.deepEqual(savedColor().palette,personal);
+visitColor('critique');pressColor('timed');assert.ok(lab.get('#ct-dialog').open);
+labEvents.input({target:{dataset:{ctNote:'words'},value:'Bright, busy, bold'}});
+assert.equal(savedColor().words,'Bright, busy, bold');
 testColor.run("location.hash='#books';render()");
 assert.ok(testColor.get('#main').innerHTML.includes('Creative coding'));
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}

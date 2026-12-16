@@ -123,26 +123,56 @@
  .ct-slider input::-webkit-slider-thumb{background:ButtonText;border-color:ButtonFace}
  .ct-slider input::-moz-range-thumb{background:ButtonText;border-color:ButtonFace}
 }
-.ct-main-color{aspect-ratio:2;display:flex;justify-content:space-between;align-items:end;gap:6px;flex-wrap:wrap;padding:20px;margin-bottom:21px;font:14px var(--mono)}
-.ct-main-color b{font:500 clamp(28px,3vw,52px)/1 var(--mono);letter-spacing:-.075em}
-.ct-row,.ct-steps,.ct-ramp{display:flex;min-height:94px}
-.ct-steps{aspect-ratio:2.15}
-.ct-steps i,.ct-chip{flex:1}
+.ct-duo,.ct-cloth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-gap{gap:16px}
+.ct-labels{display:flex;justify-content:space-between;gap:8px;margin:9px 0;font:13px/1.4 var(--mono)}
+.ct-paper .ct-caption{line-height:1.55}
+.ct-match{aspect-ratio:1.48}
+.ct-row{display:flex;min-height:94px}
+.ct-chip{flex:1}
+.ct-steps{display:flex;min-height:60px;aspect-ratio:5}
+.ct-steps button{border:0;border-radius:0;flex:1;padding:0;position:relative}
+.ct-steps button[aria-pressed=true]:after{content:"";display:block;border:2px solid currentColor;border-radius:50%;width:11px;aspect-ratio:1;margin:auto}
+.ct-steps button:hover,.ct-steps button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.ct-gig{margin-top:18px;padding:5%;display:grid;font:13px var(--mono);color:white}
+.ct-gig span{background:black;justify-self:start;padding:4px 7px;margin-bottom:9%}
+.ct-gig b{font:900 20cqw/.88 var(--sans);letter-spacing:-.085em}
+.ct-gig b:last-child{color:black}
 .ct-chip{display:grid;place-items:center;min-height:78px;text-align:center}
 .ct-wheel{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
 .ct-wheel svg,.ct-lights svg,.ct-sleeve{display:block;width:100%}
-.ct-lights{isolation:isolate}
-.ct-spectrum{background:var(--black);color:var(--paper);padding:24px}
+.ct-lights{isolation:isolate;padding:7% 5% 0;text-align:center;font:14px/1.5 var(--mono)}
+.ct-lights svg{margin:8% 0}
+.ct-lights div{padding:8px 0;margin:0 -5.55%}
+.ct-spectrum{background:var(--black);color:var(--paper);padding:8%}
+.ct-yellow{background:#ffed00;aspect-ratio:3}
+.ct-cloth i{aspect-ratio:.72;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)}
+.ct-meter{height:16px;background:#536059;position:relative;margin:14px 0 0}
+.ct-meter i{display:block;height:100%;background:var(--mint)}
+.ct-meter:after{content:"";position:absolute;left:50%;top:-5px;height:26px;width:2px;background:var(--lime);box-shadow:0 0 0 1px #171a17}
+.ct-grays .ct-chip{min-height:clamp(100px,46cqw,220px)}
+.ct-paper .ct-caption+.ct-duo{margin-top:10px}
 .ct-spectrum>div{height:170px;border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
 .ct-spectrum i{position:absolute;background:var(--paper);width:3px;height:86%;bottom:0}
 .ct-spectrum p{font-size:12px;text-align:center;margin-top:16px}
-.ct-ramp{min-height:180px;margin-bottom:12px}
-.ct-ramp .ct-chip:nth-child(2){flex:2}
-.ct-context,.ct-area{aspect-ratio:1.6;display:flex;align-items:center;justify-content:space-around;position:relative}
-.ct-context i,.ct-joined:after{background:#a69b89;width:17%;aspect-ratio:1}
-.ct-joined:after{content:"";position:absolute;left:25%;width:50%;aspect-ratio:50/17}
-.ct-area i{width:53%;aspect-ratio:1;border:clamp(10px,2vw,36px) solid var(--paper);border-radius:50%}
-#ct-posters{max-width:420px;margin:auto}
+#ct-context svg{display:block;width:100%}
+.ct-reveal{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ct-reveal button{background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
+.ct-reveal button:hover{background:#34563d}
+.ct-reveal .ct-caption{flex:1 1 128px;margin:0;min-height:3em;font-size:12px}
+.ct-area{aspect-ratio:.68;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;position:relative;color:var(--paper);font:clamp(10px,3cqw,16px) var(--mono)}
+.ct-area b{font:900 13cqw/1 var(--sans);letter-spacing:-.09em}
+.ct-area i{width:79%;aspect-ratio:1;border:3cqw solid var(--paper);border-radius:50%}
+.ct-area+.ct-area{box-shadow:-3px 0 var(--paper)}
+.ct-stub{display:grid;grid-template-columns:auto 1fr;gap:6px;font:12px var(--mono);padding:8%;margin-top:12px;align-items:center}
+.ct-stub span{grid-column:1/-1}
+.ct-stub i,.ct-proof i{height:14px;width:14px;border-radius:50%;justify-self:end;display:inline-block}
+.ct-memory{min-height:42vh;display:grid;place-content:center;text-align:center;padding:3vw}
+.ct-memory b{font-size:clamp(25px,4vw,50px);letter-spacing:-.05em}
+.ct-memory p{font-size:18px;line-height:1.5;margin:20px auto;max-width:32ch}
+.ct #ct-review .ct-identity{max-width:min(100%,101vh);margin:auto}
+.ct #ct-dialog .ct-ticket{font-size:clamp(10px,min(2.8vw,2.8vh),17px)}
+.ct #ct-dialog .ct-ticket b{font-size:clamp(20px,min(7vw,7vh),48px)}
 
 .ct-sleeve{box-shadow:0 0 0 1px #0002}
 .ct-identity{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;align-items:stretch}
@@ -177,8 +207,20 @@
 #ct-checks p{display:grid;grid-template-columns:1fr .8fr 1fr;gap:6px;align-items:center;border-bottom:1px solid #adb4a8;padding:12px 0;margin:0}
 .ct-paper .ct-ticket{font-size:clamp(10px,3cqw,17px)}
 .ct-paper .ct-ticket b{font-size:clamp(22px,7.7cqw,48px)}
-.ct-paper .ct-main-color{aspect-ratio:1.12;display:flex;flex-direction:column;justify-content:end;align-items:start;gap:16px;margin:0}
-.ct-paper .ct-main-color b{font-size:clamp(28px,11cqw,62px)}
+.ct-proof{font-size:clamp(14px,4cqw,18px);line-height:1.35}
+.ct-paper .ct-proof span{overflow-wrap:anywhere}
+.ct-paper .ct-proof span:last-child{padding:9px}
+.ct-paper #ct-checks p{grid-template-columns:1.3fr 1fr .95fr}
+.ct-paper #ct-checks b{white-space:nowrap}
+.ct-paper .ct-proof i{vertical-align:middle}
+.ct .ct-tools .ct-caption{margin-bottom:12px}
+.ct .ct-tools .ct-note textarea{color:#deecde}
+@container (max-width:340px){
+ .ct-labels,.ct-stub,.ct-paper #ct-checks{font-size:11px}
+ .ct-labels{letter-spacing:-.02em}
+ .ct-gap,.ct-compare{gap:8px}
+ .ct-paper .ct-chip{font-size:11px}
+}
 .ct-paper .ct-proof b{font-size:clamp(22px,7.5cqw,42px)}
 .ct-tools .ct-chip{font-size:12px}
 .ct-wheel{gap:15px}
@@ -1081,23 +1123,25 @@ const ColorChapter=(()=>{
   [
     "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
     "W3C · Use of color ↗"
-  ]
-];
+  ],
+  ["https://persci.mit.edu/gallery/checkershadow/", "MIT · Checker shadow illusion ↗"],
+  ["https://web.stanford.edu/~wandell/data/papers/Wandell-CVSS-2015.pdf#page=22", "Stanford · Metamerism ↗"]
+ ];
  function study(chapter,id,record){
   const [ref,refName]=references[record.reference];
   addLesson('color',chapter,'color-'+id,{mode:'color',files:[],ref,refName,short:record.intro,...record});
  }
  study(1,'dials',{
   title:"One color, three dials",
-  intro:"Mix a screen color with hue, saturation and lightness.",
+  intro:"Can you mix the violet on the right? Start with just one dial.",
   minutes:5,
-  explain:"A hue is a color family, like orange or violet. Picture those families around a circle. A full trip is 360 degrees. Saturation controls how colorful the sample looks at a given hue and lightness. Lightness runs from black to white. These three controls form the HSL model.",
-  task:"Pull saturation to zero. Move hue. Bring saturation back. Why did the hue change seem to disappear?",
-  predict:"Which dial can make every hue look gray?",
-  hint:"Try setting saturation to zero before moving hue.",
-  expected:"At zero saturation the swatch is gray. Restore saturation to see the new hue.",
-  notice:"What changed in the RGB recipe as you turned each dial?",
-  more:"The six characters after # describe a screen color. Each pair encodes red, green or blue, in that order. In this numbering system A through F follow 9. The pair 00 means zero and FF means 255. The same swatch has both a hex code and an RGB recipe.",
+  explain:"Hue chooses a color family. Slide through red, green and blue and you’ll come back to red after 360°. Saturation takes you from gray to vivid color. Lightness runs from black through the color to white. Together they’re called HSL.",
+  task:"Choose Remove the color. Move Hue toward violet, then bring Saturation back. Adjust Lightness until the seam between your mix and the target disappears.",
+  predict:"If you turn saturation all the way down, will moving hue still change the patch?",
+  hint:"For an exact match, try 270°, 80%, 50%. Use the arrow keys for small steps.",
+  expected:"At 0% saturation, the hue dial still moves but the patch stays gray. With saturation back up, the two patches can meet without a visible edge.",
+  notice:"Keep the hue fixed. Can you make the same violet look like lilac and then like dark ink?",
+  more:"A screen builds a color from red, green and blue light. RGB gives each one a number from 0 to 255. A hex code is a shorter way to write those same numbers. Each pair after # describes a channel in order. A through F come after 9, so 00 means zero and FF means 255.",
   reference:0,
   panel:"Color mixer",
   label:"Remove the color",
@@ -1106,14 +1150,14 @@ const ColorChapter=(()=>{
  });
  study(1,'value',{
   title:"Paint a value scale",
-  intro:"Mix a tint and a shade from one starting color.",
+  intro:"Find two versions of your color that can carry a concert poster.",
   minutes:5,
-  explain:"Artists use value to talk about how light or dark something looks. Adding white makes a tint. Adding black makes a shade. Mixing with gray makes a tone. Here the left side mixes your color toward black and the right side toward white. The center keeps the original.",
-  task:"Choose a pale background for a poster. Now push it into shadow. Which step still looks related to the original?",
-  predict:"Which end of the scale will make a tint?",
-  hint:"Start at Pure, then slide toward white.",
-  expected:"The scale keeps the base color in the center. The new swatch mixes it with white or black.",
-  notice:"Which shade would you use for a line of text?",
+  explain:"Value is how light or dark a color looks. A tint mixes a color with white. A shade mixes it with black. The middle swatch is your original color. Each step away from it adds another 20% white or black.",
+  task:"Pick 60% white on the strip. Read both lines on the poster. Now pick 60% black. Find a mix where the two lines compete for attention.",
+  predict:"Would a white headline be easier to spot on a tint or a shade?",
+  hint:"The strip jumps in big steps. Drag the slider to explore the colors in between. If your starting color is black or white, try a vivid color in 01.",
+  expected:"The two lines keep their own colors. The darker the poster gets, the more the white letters stand out. On pale paper, the black letters stand out.",
+  notice:"Which mix would you print if the headliner had to be readable from the back of the room?",
   more:"This scale blends the stored sRGB numbers. Equal numerical steps can look uneven. Real pigments also scatter and absorb light differently, so a tube of paint will give you its own scale.",
   reference:0,
   panel:"Value scale",
@@ -1123,31 +1167,31 @@ const ColorChapter=(()=>{
  });
  study(1,'wheel',{
   title:"Pick your neighbors",
-  intro:"Build a color family by changing the distance between hues.",
+  intro:"Use one starting hue to make four different palettes.",
   minutes:6,
-  explain:"A color wheel orders hues around a circle. Analogous colors sit close together. Complementary hues sit opposite each other on this wheel. A triad spaces three hues evenly. A monochrome scheme varies one hue.",
-  task:"Compare Neighbors with Opposites. Keep your favorite arrangement for the brand brief. If all three look gray, bring saturation back up in Exercise 01.",
-  predict:"How far apart will two opposite hues be?",
-  hint:"Follow the dots. Gray swatches need more saturation.",
-  expected:"Opposite hues are 180° apart. A triad uses three equal steps of 120°.",
-  notice:"Which relationship would you try for a quiet brand?",
+  explain:"Imagine the wheel as a clock. Neighbors sit one hour to either side of your starting hue. These are analogous colors. Opposites sit six hours apart and are called complementary. For a triad, take three equal steps around the dial. One hue uses light and dark versions of a single color.",
+  task:"Try Neighbors, then Opposites. Turn Hue and watch the line swing with it. Switch to Triad. Keep a combination to try on your record sleeve in 10.",
+  predict:"As you move Hue, will the angle between the dots change?",
+  hint:"Choose Show vivid colors if everything looks gray. The wheel marks hue positions. The swatches show the colors you’ll take with you.",
+  expected:"The distance stays fixed as you rotate. Neighbors sit 30° to either side. Opposites span 180°. The triangle has three 120° steps.",
+  notice:"If one color had to interrupt the others, which would you choose and why?",
   more:"The wheel here uses HSL angles. Other wheels, including painters’ wheels, put different colors opposite each other. A geometric relationship gives you a starting point. It cannot tell you whether a line of type is readable.",
   reference:0,
   panel:"Color wheel",
   label:"Make a triad",
   preset:{"relation":3},
-  fields:["relation"]
+  fields:["relation","h","s","l"]
  });
  study(2,'mix',{
   title:"Light adds. Ink absorbs",
-  intro:"Compare overlapping light with overlapping ink.",
+  intro:"Turn on a light and add the ink that absorbs it.",
   minutes:6,
-  explain:"On a screen, red, green and blue light add together. With no light you see black. All three channels at full strength give the display’s white. On white paper, light passes through ink and reflects back. Cyan absorbs mostly red, magenta mostly green, and yellow mostly blue. Each layer takes some light away.",
-  task:"Switch off the third channel. Compare the overlap of two lights with the overlap of two inks. Now turn everything off.",
-  predict:"What happens where red and green light meet?",
-  hint:"In Screen mode, leave red and green on. Switch blue off.",
-  expected:"Red and green light make yellow. In Paper mode, cyan and magenta overlap to make blue in this model.",
-  notice:"What color is the surface when all three channels are off?",
+  explain:"A dark screen gets brighter when you add red, green or blue light. White paper gets darker as ink absorbs some of the light that would bounce back. Cyan ink absorbs mostly red, magenta absorbs mostly green, and yellow absorbs mostly blue.",
+  task:"Start with No channels. Turn on Red, then Green. Find the overlap in each diagram. Add Blue and watch the center of each change again.",
+  predict:"With everything switched off, which surface will stay white?",
+  hint:"Choose Screen · RGB to use the light names. Each switch also controls the ink that absorbs that light. Red and cyan share a switch.",
+  expected:"Red and green light meet in yellow. Cyan and magenta inks leave blue. With all three on, the screen center is white and the ideal ink center is black.",
+  notice:"If you want white lettering, what should happen at those letters on a screen? What should happen on white paper?",
   more:"The ink diagram uses ideal filters. Real inks rarely make a rich neutral black together. Process printing adds a black plate, K, for density and detail. A device’s range of reproducible colors is its gamut. A vivid screen green can fall outside a printer’s gamut. Ask for a proof on the intended paper before committing to a print run.",
   reference:1,
   panel:"Mixing desk",
@@ -1157,100 +1201,100 @@ const ColorChapter=(()=>{
  });
  study(2,'vision',{
   title:"Two routes to yellow",
-  intro:"See how different mixtures of light can look alike.",
+  intro:"Can you tell what made a yellow just by looking at it?",
   minutes:5,
-  explain:"Light can contain many wavelengths. In daylight, most people use three types of cone cells in the retina. Their sensitivities overlap, with peaks in the short, medium and long wavelength ranges. The brain compares their signals. A narrow band near yellow and a carefully adjusted mixture of red and green light can produce a similar response. We call different spectra that match for an observer metamers.",
-  task:"Switch between the two light recipes. Count the bands. What information about the light is missing from a hex code?",
-  predict:"Must two matching yellows contain the same wavelengths?",
-  hint:"Watch the lines above the spectrum while switching recipes.",
-  expected:"The diagram changes from one band to two. The screen sample stays the same yellow.",
-  notice:"Why could two fabrics match inside a store and differ outdoors?",
-  more:"The diagram is conceptual. Your screen uses the same RGB yellow for both swatches. It cannot emit a single yellow wavelength using just its red and green primaries. Two printed samples can also match in one light and separate under another. Check a label in daylight and under the shop’s lamps.",
-  reference:2,
+  explain:"Light can contain many wavelengths. In daylight most people use three types of cone cells in the eye. Each responds to a broad range of wavelengths. Different mixtures can give the same three responses and look alike to one observer. Those matches are called metamers.",
+  task:"Compare the yellow samples. Reveal the light recipes and count the peaks. Then switch to Fabric test. Choose Daylight to see what can happen to a match made in the shop.",
+  predict:"If two yellow samples look identical, must their light contain the same wavelengths?",
+  hint:"A peak marks a band of light. Look at where the peaks sit, then look back at the yellow samples.",
+  expected:"The drawings show two possible recipes for a similar yellow. Your screen uses one identical yellow for both. The fabric example shows a different kind of match that can break when the lamp changes.",
+  notice:"You’re ordering matching fabric and paper labels. Where would you compare the samples before approving them?",
+  more:"A narrow band near yellow can look similar to a carefully balanced mix of red and green light. These diagrams illustrate the idea. Your screen can’t reproduce both spectra. Fabrics reflect different fractions of each wavelength. Changing the lamp changes the light available to reflect, so a match under one lamp can disappear under another.",
+  reference:7,
   panel:"Light recipes",
-  label:"Show two bands",
-  preset:{"joined":1},
-  fields:["joined"]
+  label:"Show both spectra",
+  preset:{"joined":1,"fabric":0},
+  fields:["joined","fabric","day"]
  });
  study(2,'light',{
   title:"Halfway to white",
-  intro:"Compare a digital midpoint with a midpoint in light.",
+  intro:"Find the gray that gives off half as much light as screen white.",
   minutes:6,
-  explain:"A screen value of 128 sits near the middle of 0 to 255. It produces only about 22% of white’s relative luminance in sRGB. The numbers are encoded with a curve. Relative luminance measures light weighted for human vision, with black at 0 and white at 1. Green contributes much more than blue in sRGB.",
-  task:"Switch from a midpoint in code to a midpoint in light. Compare the two grays. Then compare yellow and blue, both at 50% HSL lightness.",
-  predict:"Which gray do you expect to be lighter?",
-  hint:"Read the channel number and the light percentage together.",
-  expected:"128 gives about 22% light. A value near 188 gives about 50%.",
-  notice:"Which of the two saturated colors looks brighter to you?",
+  explain:"Gray uses equal amounts of red, green and blue. Each channel has a number from 0 to 255. Halfway up that scale is about 128. A screen color system called sRGB uses a curve to turn those numbers into light. The meter measures relative luminance, a measure of light weighted for human vision.",
+  task:"Choose Half the code. Move the slider until the light meter reaches 50%. Check with Half the light. Then turn the yellow and blue patches gray.",
+  predict:"If the channel number doubles, does the amount of light double too?",
+  hint:"Watch the meter, not just the color. Use the right arrow key when you get close to the center mark.",
+  expected:"128 gives about 22% of white’s luminance. 188 gives about 50%. Even though yellow and blue both have 50% HSL lightness, yellow becomes a much lighter gray.",
+  notice:"What could go wrong if you picked a background and text color using only the HSL lightness number?",
   more:"First undo the sRGB curve to recover linear red, green and blue values between 0 and 1. Multiply each by its weight and add them. Y = 0.2126 R + 0.7152 G + 0.0722 B. This is the luminance used for web contrast. Perceived brightness also depends on adaptation and surroundings.",
   reference:4,
   panel:"Luminance",
   label:"Show half the light",
-  preset:{"mid":1},
-  fields:["mid"]
+  preset:{"level":188},
+  fields:["level","desat"]
  });
  study(3,'context',{
   title:"One color, two appearances",
-  intro:"Test how the surroundings change a color’s appearance.",
+  intro:"Which tile is lighter, A or B? Make a call before you reveal the answer.",
   minutes:5,
-  explain:"Look at the small squares, first on the left and then on the right. Does one look lighter or warmer? Surrounding colors change how we perceive a patch. This is simultaneous contrast. Artist and teacher Josef Albers explored this effect with colored paper.",
-  task:"Decide which square seems lighter. Join the squares to check. Switch surrounds and compare again.",
-  predict:"Which of the two center squares looks darker?",
-  hint:"Join the squares and follow the strip from end to end.",
-  expected:"One unbroken color connects the squares. The surrounds change how they look.",
-  notice:"Which pair of backgrounds made the illusion stronger?",
-  more:"Cut two small squares from one piece of colored paper. Place each on a different magazine page. Ask a friend to match the squares using other scraps. Which surrounds produce the biggest disagreement?",
-  reference:3,
+  explain:"Your eyes use nearby edges and clues about the lighting to judge a surface. On this floor a shadow falls across the right side. Try seeing A as a dark tile in light and B as a pale tile in shadow. Now check the two patches on their own.",
+  task:"Compare A and B. Choose Hide surroundings, then bring them back. Try Gray strip and follow it from left to right. Does it seem to change along the way?",
+  predict:"If you cut out the two tiles and put them next to each other, would you change your answer?",
+  hint:"Step back a little or use Focus preview. Toggle the surroundings a few times. If the tiles look alike, try the strip or the warm and cool backgrounds.",
+  expected:"A and B are filled with exactly the same gray. The reveal keeps both in place and connects them. In Gray strip, the background changes continuously while the strip stays uniform.",
+  notice:"Imagine one logo printed on a pale bag and a dark bag. Which comparison would you show your client?",
+  more:"The floor is an original variation on Edward Adelson’s checker shadow illusion. A shadow can make us interpret equal light from two tiles as different surface colors. The strip and the warm and cool studies explore simultaneous contrast. Try this with paper too. Cut two squares from one sheet and move them across different magazine pages.",
+  reference:6,
   panel:"Surrounds",
-  label:"Join the squares",
+  label:"Reveal the match",
   preset:{"link":1},
   fields:["field","link"]
  });
  study(3,'area',{
   title:"How loud is a color?",
-  intro:"Change the visual weight of a color by changing its area.",
+  intro:"Can an accent become the background without changing color?",
   minutes:5,
-  explain:"A small accent can draw the eye first. Spread it across the whole surface and it becomes the atmosphere. The other color may start to feel like the accent. Designers use proportion to give colors jobs. Dominant colors occupy the field. Supporting colors organize it. Accents interrupt it.",
-  task:"Start at 10% and move past 70%. When does the orange stop feeling like a signal?",
-  predict:"Can a small patch attract attention first?",
-  hint:"Keep an eye on the white ring as you move the boundary.",
-  expected:"The colors stay fixed as their shares of the background change.",
-  notice:"When did the orange feel like a background instead of an accent?",
+  explain:"A small patch of orange can interrupt a large blue field. Give orange more space and blue may become the interruption. Designers use the word proportion for this relationship between areas. The color that covers the most space can be different from the one you notice first.",
+  task:"Set the right poster to 10% to match the left. Drag it to 50%, then 80%. Look away and glance back. Which color did you see first each time?",
+  predict:"Which poster will catch your eye first from a distance?",
+  hint:"Hide the print to compare the color fields alone. Put the print back and check whether the ring changes where you look.",
+  expected:"The left poster stays fixed. The right uses exactly the same two colors and print, but the roles of orange and blue can switch as the boundary moves.",
+  notice:"Where would you stop the slider for a quiet listening session? What about a one-night sale?",
   more:"Cut three sheets of colored paper into strips. Make three arrangements without adding new colors. Try one that whispers, one that shouts and one that feels undecided. There is no required ratio.",
   reference:3,
   panel:"Proportion",
   label:"Make orange dominant",
   preset:{"amount":80},
-  fields:["amount"]
+  fields:["amount","bare"]
  });
  study(3,'mood',{
   title:"Give a sound a color",
-  intro:"Art direct a record sleeve using color alone.",
+  intro:"Design two different sounds with one drawing.",
   minutes:6,
-  explain:"What would a bass line look like? Think about the color of the room, the time of day and the people in it. A warm red might suggest a familiar kitchen to one person and a warning to someone else. Keep the composition fixed. Change the palette, then exchange the background and lettering. Notice when your interpretation changes.",
-  task:"Choose a pairing for a quiet acoustic set. Ask a friend which genre they expect before you say yours. Compare the details that led you there.",
-  predict:"Which pairing suggests a late-night show?",
-  hint:"Choose one pair, then swap the ink and the paper.",
-  expected:"The artwork stays fixed while the visual hierarchy shifts.",
-  notice:"Which part of your interpretation comes from a personal memory?",
+  explain:"A record sleeve sets expectations before anyone hears a note. Color can remind us of a room, an hour or a particular show. The same red might feel like a familiar kitchen to one listener and a warning to another. Here the drawing and type stay fixed.",
+  task:"Pick a palette for a quiet set and pin it as A. Change B for a midnight dance set. Swap the background and type. Ask a friend to match the two sleeves to the two shows without giving away your choices.",
+  predict:"Which sleeve belongs to a quiet acoustic set? What detail made you decide?",
+  hint:"Try the same palette on both sides. Exchange the background and type on B so you can judge the effect of that one change.",
+  expected:"A holds your first idea. B changes as you work. The accent stays put when paper and ink trade roles. You can bring B into the next exercise.",
+  notice:"Did you and your friend hear the same music in these colors? Which memory shaped your choice?",
   more:"Write down a personal color memory. Pick a hue from that scene, a dark color from a shadow and a light one from a reflection. Use them for the next brief.",
   reference:3,
   panel:"Art direction",
-  label:"Try the midnight pairing",
+  label:"Try the midnight palette",
   preset:{"story":1,"swap":0},
-  fields:["story","swap"]
+  fields:["story","swap","pinned","pinSwap"]
  });
  study(4,'palette',{
   title:"Give each color a job",
-  intro:"Design a three-color identity for Side B, an independent record shop.",
+  intro:"Give Side B, an independent record shop, a color identity.",
   minutes:12,
-  explain:"Start with a brief. Choose paper for the main surface, ink for text, and an accent for a recognizable detail. Use the swatches or type six hex digits. The sleeve and ticket update together.",
-  task:"Make a first version. Put it aside with Save A. Change just one role to make version B, then compare from across the room.",
-  predict:"Which color should people recognize from across the room?",
-  hint:"Select an audience, then use its starting colors or bring in your wheel from Exercise 03.",
-  expected:"The same three colors appear on a sleeve and a ticket. Save A keeps a copy while you edit B.",
-  notice:"Where does the smallest amount of color have the biggest effect?",
-  more:"Use my wheel transfers Exercise 03’s colors, in order, into paper, ink and accent. Treat them as raw material. Similar lightness often needs correcting before a palette works for type.",
+  explain:"Pick a brief, a short description of the visitor and what the shop wants them to do. Paper covers the main surface. Ink carries words and lines. Accent marks a detail that repeats on the record sleeve and the ticket. The three jobs link the two pieces.",
+  task:"Choose an audience and a starting palette. Save A. Change just the accent in B by clicking its swatch or typing a hex code. Compare the sleeve and ticket at both sizes. Keep your preferred version as B.",
+  predict:"Should someone notice the name, the door time or the edition number first?",
+  hint:"Use my sleeve brings in B from 09. Use my wheel brings in 03. If you prefer the saved one, choose Swap A and B. The next exercise uses B.",
+  expected:"The comparison names which roles changed. Changing only the accent updates the record, dot and ticket stamp while the lettering stays fixed.",
+  notice:"What makes these pieces look like they came from the same shop when the name is too small to read?",
+  more:"Choosing another brief changes the audience and the ticket time. Your colors stay yours until you pick a starting palette. Save A stores colors so you can compare both versions on the same brief.",
   reference:0,
   panel:"Brand palette",
   label:"Try the archive brief",
@@ -1259,37 +1303,37 @@ const ColorChapter=(()=>{
  });
  study(4,'contrast',{
   title:"Read the fine print",
-  intro:"Check your brand colors on a small event listing.",
+  intro:"Can a visitor read the sold-out date at a glance?",
   minutes:8,
-  explain:"For normal text, WCAG 2.2 level AA calls for at least 4.5 to 1 against its background. Large text needs 3 to 1. Use the normal threshold for ticket information. Keep words or symbols alongside color cues. A visitor should still know which date is sold out if the colors are hard to tell apart.",
-  task:"Try the grayscale proof. Can you read the date? Check each pair for its intended use. If the ink fails on paper, test black or white. Recheck the accent afterward.",
-  predict:"Which line will be hardest to read?",
-  hint:"Look for Normal + large beside each pair you want to use for fine print.",
-  expected:"The grayscale proof keeps differences in luminance. The scores reflect your original colors.",
-  notice:"Where would a label or symbol help a reader?",
+  explain:"Contrast tells you how far apart two colors are in relative luminance. For ordinary text, the WCAG AA minimum is 4.5 to 1. Large text needs 3 to 1. Treat every line of the listing as ordinary text. Look for the same line number in the results below.",
+  task:"Choose Faded example. Find the missing date on line 2. Try Use ink for dates, then turn on grayscale. Return to your palette and make the same checks on your own ticket.",
+  predict:"Which line would be hardest to read if the room were dim?",
+  hint:"The example is a practice copy. On your palette, Use clearer ink picks black or white for paper. If line 3 still fails, adjust the accent or move the text off it.",
+  expected:"In the example, the accent nearly disappears on paper. Writing the date in ink makes it readable while the accent can still decorate the line. The words “Sold out” keep the meaning in grayscale.",
+  notice:"Which part of your design could lose all its color and still make sense?",
   more:"For opaque sRGB colors, add 0.05 to each relative luminance, then divide the lighter result by the darker one. Decisions here use the unrounded ratio. Large means at least 18 pt regular or 14 pt bold. Decorative shapes need no text score. Grayscale helps check value, but does not simulate every kind of color vision.",
   reference:4,
   panel:"Text contrast",
-  label:"Proof in grayscale",
-  preset:{"gray":1},
-  fields:["gray","palette"]
+  label:"Faded example",
+  preset:{"practice":1,"inkDate":0,"plainDoors":0,"gray":0},
+  fields:["gray","palette","practice","inkDate","plainDoors"]
  });
  study(4,'critique',{
   title:"Test the promise",
-  intro:"Test your design with someone who has not seen the brief.",
+  intro:"Find out what a visitor remembers after five seconds.",
   minutes:10,
-  explain:"Show the design without the brief. Ask someone to name the place, its audience and the first thing they noticed. Compare those words with your intention. For three people, take turns as designer, visitor and observer. The visitor gets five seconds. The observer writes down the first three words. The designer listens before explaining.",
-  task:"Change one color in Exercise 10 based on the feedback. Download your final palette and keep the reason behind it.",
-  predict:"What three words would you like a visitor to use?",
-  hint:"Show design only hides your notes and brief. Give your visitor five seconds to look.",
-  expected:"You can compare their reaction with your intention and export the final design and notes.",
-  notice:"Which single change made the biggest difference?",
+  explain:"Write down the impression you want before you show the design. In a group of three, one person designs, one visits and one listens. The designer stays quiet. The visitor names the first three things they remember. The listener writes those words down.",
+  task:"Start the five-second test. When the design disappears, ask who the shop is for and what stood out. Record the words before explaining. Change one color in 10 and run the test again.",
+  predict:"What should someone remember first about this shop?",
+  hint:"Working alone? Take a short break, then test yourself. Choose Show design only for an untimed look. Your notes stay hidden during either review.",
+  expected:"Compare the visitor’s words with your intention. Save the palette as an SVG and the brief, impressions and changes as a text file.",
+  notice:"Which piece of feedback changed your mind, and which design choice would you defend?",
   more:"Review the palette without your notes first. If working alone, take a short break and return to the design. Write down the first thing you notice.",
   reference:5,
   panel:"Design review",
   label:"Show design only",
   preset:{},
-  fields:["reason","feedback"]
+  fields:["reason","feedback","words"]
  });
  const briefs=[
   ['Sunday morning','Neighbors who have never bought a record','Make a first visit feel easy. Invite someone to stay for a whole side.'],
@@ -1297,7 +1341,12 @@ const ColorChapter=(()=>{
   ['Archive sale','Collectors looking for rare recordings','Signal care and precision. Make a tiny edition number feel worth finding.']
  ];
  const sets=[['#f9e6bd','#252337','#e04b24'],['#231538','#eeff73','#fa61ae'],['#d4e0cb','#193d35','#856541']];
- const defaults={h:15,s:85,l:52,tint:36,relation:1,mode:0,channels:7,joined:0,mid:0,field:0,link:0,amount:18,story:0,swap:0,brief:0,palette:sets[0],alt:null,reason:'',feedback:'',gray:0,turn:0};
+ const defaults={
+  h:15,s:85,l:52,tint:36,relation:1,mode:0,channels:7,joined:0,fabric:0,day:0,
+  level:128,desat:0,field:0,link:0,amount:35,bare:0,story:2,swap:0,pinned:0,pinSwap:0,
+  brief:0,palette:sets[0],alt:null,reason:'',words:'',feedback:'',gray:0,turn:0,
+  practice:0,inkDate:0,plainDoors:0
+ };
  let state,canSave=true;
  const hexOK=c=>typeof c==='string'&&/^#[\da-f]{6}$/i.test(c);
  const paletteOK=a=>Array.isArray(a)&&a.length===3&&a.every(hexOK);
@@ -1305,8 +1354,10 @@ const ColorChapter=(()=>{
   state={...defaults,palette:[...defaults.palette]};
   try{
    const d=JSON.parse(localStorage.getItem(key)||'{}');
+   if(d.level==null&&d.mid===1)d.level=188;
+   const max={h:359,s:100,l:100,tint:200,relation:3,channels:7,amount:90,story:2,pinned:2,brief:2,turn:359,field:2,level:255};
    for(const k in defaults){
-    if(typeof defaults[k]==='number'&&Number.isInteger(d[k])&&d[k]>=0&&d[k]<=({h:359,s:100,l:100,tint:200,relation:3,channels:7,amount:90,story:2,brief:2,turn:359}[k]??1))state[k]=d[k];
+    if(typeof defaults[k]==='number'&&Number.isInteger(d[k])&&d[k]>=(k==='amount'?5:0)&&d[k]<=(max[k]??1))state[k]=d[k];
     if(typeof defaults[k]==='string'&&typeof d[k]==='string')state[k]=d[k].slice(0,500);
    }
    if(paletteOK(d.palette))state.palette=d.palette;
@@ -1343,6 +1394,10 @@ const ColorChapter=(()=>{
  const target=id=>`<div id="ct-${id}"></div>`;
  const sample=(c,name=c.toUpperCase())=>`<div class="ct-chip" style="background:${c};color:${readable(c)}">${name}</div>`;
  const row=colors=>`<div class="ct-row">${colors.map(c=>sample(c)).join('')}</div>`;
+ const caption=t=>'<small class="ct-caption">'+t+'</small>';
+ const buttons=(...items)=>'<div class="ct-buttons">'+items.join('')+'</div>';
+ const pairing=(story,swap)=>{const [a,b,c]=sets[story];return swap?[b,a,c]:[a,b,c];};
+ const currentSleeve=()=>pairing(state.story,state.swap);
  function flower(turn=0){
   return `<svg viewBox="-200 -200 400 400" aria-hidden="true" class="ct-flower"><g transform="rotate(${turn})">${Array.from({length:24},(_,i)=>`<ellipse cx="0" cy="-90" rx="45" ry="100" fill="${hsl(i*15,90,58)}" transform="rotate(${15*i})"/>`).join('')}</g><circle r="37" fill="#f6f2e7"/><circle r="8" fill="#1c211c"/></svg>`;
  }
@@ -1352,30 +1407,36 @@ const ColorChapter=(()=>{
  function layout(n){
   const hslControls=slider('h','Hue',359)+slider('s','Saturation')+slider('l','Lightness');
   switch(n){
-   case 1:return [hslControls+'<details open><summary>Spin the print</summary>'+target('plate')+slider('turn','Angle',359)+'</details>',target('sample')];
-   case 2:return [slider('tint','Black ↔ white',200)+target('recipe')+'<a href="#lesson/color-dials">Change the starting color ↗</a>',target('steps')+'<p class="ct-legend">Original / Mixed</p>'+target('mix')];
-   case 3:return [radios('relation',['One hue','Neighbors','Opposites','Triad'])+hslControls,target('wheel')];
-   case 4:return [radios('mode',['Screen · RGB','Paper · CMY'])+'<p>Toggle the channels</p>'+target('channels')+target('mixture'),target('lights')];
-   case 5:return [radios('joined',['One band','Two bands'])+target('bands')+'<p>The lines illustrate wavelengths. The yellow sample comes from your screen in both cases.</p>',target('spectrum')];
-   case 6:return [radios('mid',['Half the code','Half the light'])+target('graycode')+'<p>Y measures relative luminance. Both colors below the gray strip have 50% HSL lightness.</p>',target('lightness')];
-   case 7:return [radios('field',['Light & dark','Warm & cool'])+target('bridge'),target('context')];
-   case 8:return [slider('amount','Orange area',90,5)+target('shares')+'<p>Compare the two fields behind the white ring. Only the width of each field changes.</p>',target('area')];
-   case 9:return [radios('story',['Pair 01','Pair 02','Pair 03'])+target('flip')+target('pair'),target('posters')];
+   case 1:return [hslControls+target('clue')+'<details><summary>Spin the print</summary>'+target('plate')+slider('turn','Angle',359)+'</details>',target('sample')];
+   case 2:return [slider('tint','Black ↔ white',200)+target('recipe')+'<a href="#lesson/color-dials">Change the starting color ↗</a>',target('steps')+target('mix')];
+   case 3:return [radios('relation',['One hue','Neighbors','Opposites','Triad'])+hslControls+action('vivid','Show vivid colors'),target('wheel')];
+   case 4:return [radios('mode',['Screen · RGB','Paper · CMY'])+'<p>Choose which switches to name. Both diagrams change together.</p>'+target('channels')+buttons(action('none','No channels'),action('every','All three'))+target('mixture'),target('lights')];
+   case 5:return [radios('fabric',['Yellow samples','Fabric test'])+target('bands'),target('spectrum')];
+   case 6:return [slider('level','Gray channel',255)+buttons(action('half','Half the code'),action('linear','Half the light'))+target('graycode')+target('mono'),target('lightness')];
+   case 7:return [radios('field',['Checkered floor','Warm & cool','Gray strip'])+target('bridge'),target('context')];
+   case 8:return [slider('amount','Orange area',90,5)+buttons(...[10,50,80].map(n=>action('portion-'+n,n+'%')))+target('shares'),target('area')];
+   case 9:return [radios('story',['Pair 01','Pair 02','Pair 03'])+target('flip')+target('pair')+buttons(action('pin','Pin B as A'))+caption('Change B, then bring it into 10 with Use my sleeve.'),target('posters')];
    case 10:return [
     radios('brief',['Sunday','Midnight','Archive'])+target('briefcopy')+
-    '<div class="ct-buttons">'+action('starter','Use brief colors')+action('carry','Use my wheel')+action('exchange','Swap paper & ink')+'</div>'+
-    pickers()+'<div class="ct-buttons">'+action('keep','Save A')+action('recover','Swap A and B')+'</div>',
-    target('identity')+target('compare')];
-   case 11:return [pickers()+'<div class="ct-buttons">'+action('gray','Toggle grayscale')+action('fix','Use clearer ink')+'</div><p>Use clearer ink picks whichever of black or white gives stronger contrast on your paper.</p>',target('proof')+target('checks')];
+     buttons(action('starter','Use brief colors'),action('carry','Use my wheel'),action('sleeve','Use my sleeve'),action('exchange','Swap paper & ink'))+
+     pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B')),
+     target('identity')+target('compare')];
+   case 11:return [radios('practice',['My palette','Faded example'])+target('proofTools')+buttons(action('gray','Toggle grayscale'),action('inkDate','Use ink for dates'),action('plainDoors','Move doors to paper'))+target('proofHint'),target('proof')+target('checks')];
    case 12:return [target('briefcopy')+
-    '<label class="ct-note">What should a visitor expect, and why?<textarea data-ct-note="reason" rows="3" maxlength="500" placeholder="The pale paper reminds me of…">'+esc(state.reason)+'</textarea></label>'+
-    '<label class="ct-note">What did they see? What did you change?<textarea data-ct-note="feedback" rows="3" maxlength="500" placeholder="They noticed the date last, so…">'+esc(state.feedback)+'</textarea></label>'+
-    '<a href="#lesson/color-palette">Edit the palette ↗</a>',target('final')];
+     '<label class="ct-note">What should a visitor expect, and why?<textarea data-ct-note="reason" rows="2" maxlength="500" placeholder="The pale paper reminds me of…">'+esc(state.reason)+'</textarea></label>'+
+     buttons(action('timed','Start five-second test'))+
+     '<label class="ct-note">First three things they remember<textarea data-ct-note="words" rows="2" maxlength="500" placeholder="In their own words…">'+esc(state.words)+'</textarea></label>'+
+     '<label class="ct-note">What did you change after hearing them?<textarea data-ct-note="feedback" rows="2" maxlength="500" placeholder="They noticed the date last, so…">'+esc(state.feedback)+'</textarea></label>'+
+     '<a href="#lesson/color-palette">Edit the palette ↗</a>',target('final')];
   }
  }
  function workbench(l){
   if(!state)restore();
-  lesson=l;undo=null;
+   lesson=l;undo=null;
+   // Each visit starts with the puzzle concealed. Keep the visitor’s palette and notes.
+   if(l.order===6)Object.assign(state,{field:0,link:0});
+   if(l.order===4)Object.assign(state,{joined:0,fabric:0,day:0});
+   if(l.order===10&&state.practice)Object.assign(state,{practice:0,gray:0,inkDate:0,plainDoors:0});
   const [tools,art]=layout(l.order+1);
   return `<section class="workbench ct" aria-label="Color and result">
    <div class="bench-toolbar"><span class="bench-title">Color + result</span><div class="bench-actions">
@@ -1393,7 +1454,7 @@ const ColorChapter=(()=>{
     </section>
    </div>
    <div class="bench-status"><span id="ct-save"></span><span>Live preview</span></div>
-   <dialog id="ct-dialog" aria-label="Design review"><div id="ct-review"></div><form method="dialog"><button>Close review</button></form></dialog>
+   <dialog id="ct-dialog" aria-label="Design review"><div id="ct-review" aria-live="polite"></div><form method="dialog"><button>Close review</button></form></dialog>
   </section>`;
  }
  function refresh(){
@@ -1402,12 +1463,14 @@ const ColorChapter=(()=>{
   paint();save();
  }
  function example(){
-  if(lesson.order===11){put('review',identity(state.palette));$('#ct-dialog').showModal();return;}
+  if(lesson.order===11){reviewDesign(false);return;}
+  if(lesson.order===6){state.link=1-state.link;paint('link');save();return;}
   Object.assign(state,structuredClone(lesson.preset));refresh();
  }
  function reset(){
   undo={};
   for(const k of lesson.fields){
+   if(lesson.order===10&&k==='palette'&&state.practice)continue;
    undo[k]=structuredClone(state[k]);
    state[k]=structuredClone(defaults[k]);
   }
@@ -1421,16 +1484,141 @@ const ColorChapter=(()=>{
   return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>21 June · ${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
  }
  function wheel(){
-  const colors=family();
-  const dots=offsets[state.relation].map(n=>{const a=(n+state.h)*Math.PI/180;return [100+77*Math.sin(a),100-77*Math.cos(a)];});
-  return `<div class="ct-wheel"><svg viewBox="0 0 200 200" role="img" aria-label="Hue wheel showing the selected angles">${Array.from({length:72},(_,i)=>`<path transform="rotate(${5*i} 100 100)" d="M96 6H104L102.7 39H97.3Z" fill="${hsl(5*i,85,55)}"/>`).join('')}<polygon points="${dots.map(p=>p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5"/>${dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" stroke="#191c19" stroke-width="2" fill="white"/>`).join('')}</svg><div>${colors.map(c=>sample(c)).join('')}</div></div>`;
+  const colors=family(),r=state.relation,angles=offsets[r].map(n=>(n+state.h)%360);
+  const dots=[...new Set(angles)].map(n=>{const a=n*Math.PI/180;return [100+77*Math.sin(a),100-77*Math.cos(a)];});
+  const key=['One hue · 24%, 52%, 80% lightness','Neighbors · 30° on each side','Opposites · 180° apart, plus a pale version of the first hue','Triad · 120° between hues'][r];
+  const ring=Array.from({length:72},(_,i)=>`<path transform="rotate(${5*i} 100 100)" d="M96 6H104L102.7 39H97.3Z" fill="${hsl(5*i,85,55)}"/>`).join('');
+  return `<div class="ct-wheel"><svg viewBox="0 0 200 200" role="img" aria-label="Hue circle, ${key}">${ring}<polygon points="${dots.map(p=>p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5"/>${dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" stroke="#191c19" stroke-width="2" fill="white"/>`).join('')}</svg><div>${colors.map((c,i)=>sample(c,angles[i]+'°<br>'+c)).join('')}</div></div>`+caption(key)+
+   (state.s===0||(r!==0&&[0,100].includes(state.l))?caption('Hue can disappear in gray, black or white. Try Show vivid colors.'):'');
  }
- function lights(){
-  const ink=state.mode;
+ function lights(ink){
+  const names=ink?['Cyan','Magenta','Yellow']:['Red','Green','Blue'];
+  const result=(ink?['White','Cyan','Magenta','Blue','Yellow','Green','Red','Black']:['Black','Red','Green','Yellow','Blue','Magenta','Cyan','White'])[state.channels];
+  const overlap=hex([1,2,4].map(bit=>Boolean(bit&state.channels)!==ink?255:0));
   const colors=ink?['cyan','magenta','yellow']:['red','lime','blue'];
-  return `<div class="ct-lights" style="background:${ink?'white':'black'}"><svg viewBox="0 0 360 230" role="img" aria-label="Mix of ${colors.filter((c,i)=>state.channels&(1<<i)).join(', ').replace('lime','green')||'no channels'}">${[[143,87],[217,87],[180,148]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="74" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('')}</svg></div>`;
+  const on=names.filter((c,i)=>state.channels&(1<<i)).join(' + ')||'None';
+  const circles=[[115,95],[205,95],[160,167]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="85" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('');
+  return `<div class="ct-lights" style="background:${ink?'white':'black'};color:${ink?'black':'white'}"><b>${ink?'Paper':'Screen'}</b><svg viewBox="0 0 320 265" role="img" aria-label="${on} gives ${result}">${circles}</svg><div style="background:${overlap};color:${readable(overlap)}">${result}</div></div>`;
  }
  const put=(id,html)=>{const el=$('#ct-'+id);if(el&&el.innerHTML!==html)el.innerHTML=html;};
+ function mixer(s){
+  const c=base(),goal=hsl(270,80,50),matched=c===goal;
+  const tip=s.l===0||s.l===100?'Move lightness back toward the middle to see color.':
+    s.s===0?'Notice how the three RGB numbers match. Move Hue, then bring Saturation back.':
+    matched?'The two halves now have the same RGB values.':
+    s.h!==270?'Move Hue toward violet. Try 270°.':s.s!==80?'Hue matches. Try 80% saturation.':'Just lightness left. Try 50%.';
+  put('clue',caption(tip));
+  put('sample',`<div class="ct-labels"><span>Your mix</span><span>Target</span></div>
+   <div class="ct-match" style="background:linear-gradient(90deg,${c} 50%,${goal} 50%)"></div>
+   <div class="ct-labels"><span>${c}</span><span>${goal}</span></div>`+
+   caption('Your red, green, blue · '+rgb(c).join(' / '))+caption(matched?'Match · the seam is gone.':'Try to lose the seam down the middle.'));
+ }
+ function valueStudy(s){
+  const mixed=scale(s.tint-100),step=s.tint-100;
+  const stops=Array.from({length:11},(_,i)=>{
+   const v=(i-5)*20,label=v===0?'Original':Math.abs(v)+'% '+(v<0?'black':'white');
+   return `<button data-ct="step-${v+100}" title="${label}" aria-label="${label}" aria-pressed="${v===step}" style="background:${scale(v)};color:${readable(scale(v))}"></button>`;
+  });
+  put('steps','<div class="ct-steps">'+stops.join('')+'</div><div class="ct-labels"><span>Shade</span><span>Original</span><span>Tint</span></div>');
+  put('recipe',caption('Original / Your mix')+row([base(),mixed])+caption('Pick a step in the preview or drag the slider.'));
+  put('mix',`<div class="ct-gig" style="background:${mixed}"><span>Side B / Live</span><b>Midnight</b><b>Matinee</b></div>`+
+    caption(step===0?'Original · '+mixed:(step<0?'Shade':'Tint')+' · '+mixed));
+ }
+ function recipes(s){
+  if(s.fabric){
+   put('bands',radios('day',['Shop light','Daylight'])+'<p>Two fabrics matched in the shop. Would you approve them for a window display?</p>');
+   const colors=s.day?['#b1664a','#944767']:['#a15346','#a15346'];
+   put('spectrum','<div class="ct-labels"><span>Fabric A</span><span>Fabric B</span></div><div class="ct-cloth">'+colors.map(c=>`<i style="background-color:${c}"></i>`).join('')+'</div>'+
+    caption(s.day?'In daylight the match breaks. Check both fabrics where they’ll be used.':'Under the shop lamp these samples match.')+caption('Illustration only. These colors show a possible outcome under two lamps.'));
+   return;
+  }
+  put('bands',action('reveal',s.joined?'Hide light recipes':'Reveal light recipes')+'<p>Imagine two lamps behind a screen. Is the light coming from each one made the same way?</p>');
+  const chart=(peaks,label)=>`<div class="ct-spectrum"><div>${peaks.map(x=>`<i style="left:${x}%"></i>`).join('')}</div><p>${label}</p></div>`;
+  put('spectrum','<div class="ct-labels"><span>Lamp A</span><span>Lamp B</span></div><div class="ct-yellow"></div>'+
+   (s.joined?'<div class="ct-duo">'+chart([65],'Yellow')+chart([47,88],'Green + red')+'</div>'+caption('Each chart goes from shorter to longer wavelengths. The peaks are schematic. Both samples use the same screen yellow.') :caption('Two yellow patches meet at the center. Can you find the seam?')));
+ }
+ function grayStudy(s){
+  const c=hex(Array(3).fill(s.level)),y=luminance(c),light=(100*y).toFixed(1);
+  put('graycode',caption('Relative luminance · '+light+'% of white')+`<div class="ct-meter"><i style="width:${light}%"></i></div>`+
+   '<div class="ct-labels"><span>0</span><span>50%</span><span>100%</span></div>');
+  put('mono',action('desat',s.desat?'Restore yellow and blue':'Turn yellow and blue gray',s.desat));
+  put('lightness','<div class="ct-labels"><span>Half the code</span><span>Your gray</span></div><div class="ct-duo ct-grays">'+sample('#808080','128 · 21.6%')+sample(c,s.level+' · '+light+'%')+'</div>'+
+   caption('Both start at 50% HSL lightness')+'<div class="ct-duo">'+['#FFFF00','#0000FF'].map((col,i)=>sample(s.desat?neutral(col):col,(i?'Blue':'Yellow')+'<br>'+(luminance(col)*100).toFixed(1)+'% light')).join('')+'</div>');
+ }
+ // The foreground is drawn last, outside the shadow. The reveal changes only the surround and bridge.
+ function contextStudy(s){
+  const strip=s.field===2, floor=s.field===0;
+  const gray=floor?'#646464':strip?'#808080':'#a6a09c';
+  const pattern=Array.from({length:30},(_,i)=>`<rect x="${i%6*100}" y="${Math.floor(i/6)*100}" width="100" height="100" fill="${(i%6+Math.floor(i/6))%2?'#646464':'#fafafa'}"/>`).join('');
+  const scene=floor?`<defs><linearGradient id="ct-shade" x1="41%" y1="47%" x2="59%" y2="53%"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".6"/></linearGradient></defs><g shape-rendering="crispEdges">${pattern}</g><rect width="600" height="500" fill="url(#ct-shade)"/>`:
+   strip?'<defs><linearGradient id="ct-fade"><stop/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="600" height="500" fill="url(#ct-fade)"/>':
+   '<path fill="#fa6f20" d="M0 0H300V500H0Z"/><path fill="#1650bd" d="M300 0H600V500H300Z"/>';
+  const prompts=['Which tile looks lighter?','Which patch looks warmer?','Which end looks darker?'];
+  const toggle=s.link?'Show surroundings':'Hide surroundings';
+  const note=s.link?(strip?'Whole strip':'Both patches')+' · '+gray.toUpperCase():prompts[s.field];
+  const field=s.link?'<rect width="600" height="500" fill="#dadada"/>':scene;
+  const marks=strip?'<rect x="50" y="228" width="500" height="44"/>':
+    '<rect x="100" y="200" width="100" height="100"/><rect x="400" y="200" width="100" height="100"/>'+(s.link?'<rect x="150" y="200" width="300" height="100"/>':'');
+  const letters=strip?'':`<g font-family="Arial,sans-serif" font-size="36" text-anchor="middle" fill="${readable(gray)}"><text x="150" y="263">A</text><text x="450" y="263">B</text></g>`;
+  put('context',`<svg viewBox="0 0 600 500" role="img" aria-label="${['Two marked tiles on a floor with a shadow','Two patches on orange and blue','A horizontal strip across a gradient'][s.field]}. ${note}">${field}<g fill="${gray}">${marks}</g>${letters}</svg>`+
+    '<div class="ct-reveal">'+action('link',toggle)+caption(note)+'</div>');
+  put('bridge','<p>'+['Compare the tile on the lit side with the one inside the shadow.','Cover one side, then the other. Do either of the patches seem tinted?','Trace the thin band from the dark end to the light end.'][s.field]+'</p>'+caption('Try the reveal twice. Look at the patches as the background comes and goes.'));
+  $('[data-ct="example"]').textContent=s.link?'Restore the scene':'Reveal the match';
+ }
+ function areaStudy(s){
+  const poster=n=>`<div class="ct-area" style="background:linear-gradient(90deg,#ff5224 ${n}%,#303250 ${n}%)">${s.bare?'':'<b>Side B</b><i></i><span>33 ⅓ &nbsp; / &nbsp; LIVE</span>'}</div>`;
+  put('shares',row(['#ff5224','#303250'])+'<p>'+s.amount+'% orange / '+(100-s.amount)+'% blue</p>'+action('bare',s.bare?'Show the print':'Hide the print',s.bare));
+  put('area','<div class="ct-duo">'+poster(10)+poster(s.amount)+'</div><div class="ct-labels"><span>Fixed · 10%</span><span>Yours · '+s.amount+'%</span></div>'+caption('Look away for a moment. Which poster pulls you back first?'));
+ }
+ function soundStudy(s){
+  const p=currentSleeve(),pinned=pairing(s.pinned,s.pinSwap);
+  put('pair',row(p));
+  put('posters','<div class="ct-labels"><span>A · Pinned</span><span>B · Current</span></div><div class="ct-duo ct-gap">'+sleeve(pinned)+sleeve(p)+'</div>'+
+   caption(p.join()===pinned.join()?'The sleeves match. Change B to give it a different sound.':'Which one would you play at midnight?'));
+  put('flip',action('swap','Exchange background and type',s.swap));
+ }
+ function identityStudy(s){
+  const [name,who,goal]=briefs[s.brief],p=s.palette;
+  put('briefcopy',`<p><b>${name}</b> · ${who}</p><p>${goal}</p>`);
+  if(lesson.order===11){put('final',identity(p));return;}
+  put('identity',identity(p));
+  $('[data-ct="recover"]').disabled=!s.alt;
+  const changed=['Paper','Ink','Accent'].filter((_,i)=>s.alt&&s.alt[i].toLowerCase()!==p[i].toLowerCase());
+  put('compare',s.alt?'<div class="ct-compare"><div>A · Saved'+sleeve(s.alt)+'</div><div>B · Current'+sleeve(p)+'</div></div>'+
+    caption(changed.length?'Changed in B · '+changed.join(' / '):'Both versions match. Try changing just the accent.')+ticketPair(s.alt,p):caption('Save A to compare it with your next edit.'));
+ }
+ function ticketPair(...colors){
+  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>Side B</b><i style="background:${accent}"></i><span>21 JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
+ }
+ function checkProof(s){
+  const p=s.practice?['#faf4e9','#22202d','#efe6d8']:s.palette;
+  const [paper,ink,accent]=s.gray?p.map(neutral):p;
+  const date=s.inkDate?ink:accent,doors=s.plainDoors?paper:accent;
+  put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>Side B / Listening room</b>
+    <span>1 &nbsp; 21 June · Available</span>
+    <span style="color:${date}">2 &nbsp; 22 June · Sold out <i style="background:${accent}"></i></span>
+    <span style="background:${doors}">3 &nbsp; Doors open 15 minutes early</span></div>`);
+  const pairs=[[1,0],[s.inkDate?1:2,0],[1,s.plainDoors?0:2]];
+  const role=['paper','ink','accent'];
+  const scores=pairs.map(([a,b])=>ratio(p[a],p[b]));
+  put('checks',pairs.map(([a,b],i)=>{
+   const r=scores[i];return `<p><span>${i+1} · ${role[a]} on ${role[b]}</span><b>${(Math.floor(r*100)/100).toFixed(2)} ∶ 1</b><span>${r>=4.5?'Pass':r>=3?'Large only':'Too low'}</span></p>`;
+  }).join('')+caption('AA · '+scores.filter(r=>r>=4.5).length+' of 3 pass for ordinary text. Ratios use the original colors, displayed to two decimals rounded down.'));
+  put('proofHint',caption(s.practice?'Practice only. These switches leave your saved palette untouched.':'Edits to your swatches carry into the final review. The layout switches only affect this listing.'));
+  for(const k of ['gray','inkDate','plainDoors'])$('[data-ct="'+k+'"]').setAttribute('aria-pressed',!!s[k]);
+ }
+ let reviewTimer;
+ function reviewDesign(timed){
+  const dialog=$('#ct-dialog');
+  clearTimeout(reviewTimer);
+  put('review',identity(state.palette));
+  dialog.showModal();
+  if(timed)reviewTimer=setTimeout(()=>{
+   if(dialog.isConnected&&dialog.open){
+    put('review','<div class="ct-memory"><b>What do you remember?</b><p>Name the first three things that come to mind. Who would walk into this shop?</p></div>');
+   }
+  },5000);
+ }
  // The handle center travels between the two inset stops, even at min and max.
  function rail(key,s){
   const gradient=(...colors)=>{
@@ -1443,6 +1631,7 @@ const ColorChapter=(()=>{
    case 's':return gradient(hsl(s.h,0,s.l),hsl(s.h,100,s.l));
    case 'l':return gradient('#000000',hsl(s.h,s.s,50),'#ffffff');
    case 'tint':return gradient('#000000',base(),'#ffffff');
+   case 'level':return gradient('#000000','#ffffff');
    case 'turn':return 'repeating-linear-gradient(to right, #20362e 0 1px, transparent 1px 4.166667%), '+gradient('#82bfa3','#dfe99c','#82bfa3');
    case 'amount':{
     const t=(s.amount-5)/85;
@@ -1452,72 +1641,58 @@ const ColorChapter=(()=>{
   }
  }
  function paint(group='all'){
-  const s=state,all=group==='all';
-  for(const k of ['turn','h','s','l','tint','amount']){
+  const s=state,n=lesson.order+1;
+  for(const k of ['turn','h','s','l','tint','amount','level']){
    const el=$('#ct-value-'+k),input=$('[data-ct-range="'+k+'"]');
    if(!input||!el)continue;
-   const value=k==='tint'?(s.tint===100?'Pure':Math.abs(s.tint-100)+'% '+(s.tint<100?'black':'white')):s[k]+(k==='turn'||k==='h'?'°':'%');
+   const value=k==='tint'?(s.tint===100?'Pure':Math.abs(s.tint-100)+'% '+(s.tint<100?'black':'white')):k==='level'?s.level+' / 255':s[k]+(k==='turn'||k==='h'?'°':'%');
    el.textContent=value;input.value=s[k];input.style.backgroundImage=rail(k,s);input.setAttribute('aria-valuetext',value);
   }
-  if(all||group==='turn')put('plate',flower(s.turn));
-  if(all||['h','l','s','tint','relation'].includes(group)){
-   const c=base();
-   put('recipe','<p>Base color</p>'+sample(c)+'<p>RGB &nbsp; '+rgb(c).join(' / ')+'</p>');
-   put('sample',`<div class="ct-main-color" style="background:${c};color:${readable(c)}"><b>${c}</b><span>RGB &nbsp; ${rgb(c).join(' / ')}</span></div>`);
-   put('steps','<div class="ct-steps">'+[-90,-70,-50,-30,-10,0,10,30,50,70,90].map(n=>'<i style="background:'+scale(n)+'"></i>').join('')+'</div>');
-   put('mix',row([c,scale(s.tint-100)]));put('wheel',wheel());
+  switch(n){
+   case 1:
+    if(group==='all'||group==='turn')put('plate',flower(s.turn));
+    mixer(s);break;
+   case 2:valueStudy(s);break;
+   case 3:put('wheel',wheel());break;
+   case 4:{
+    const names=s.mode?['Cyan','Magenta','Yellow']:['Red','Green','Blue'];
+    put('channels',buttons(...names.map((c,i)=>action('channel-'+i,c,s.channels&(1<<i)))));
+    put('mixture',caption('Shared switches · Red / Cyan, Green / Magenta, Blue / Yellow'));
+    put('lights','<div class="ct-duo">'+lights(false)+lights(true)+'</div>'+caption('Read the overlap in each diagram. Paper uses ideal inks.'));
+    break;
+   }
+   case 5:recipes(s);break;
+   case 6:grayStudy(s);break;
+   case 7:contextStudy(s);break;
+   case 8:areaStudy(s);break;
+   case 9:soundStudy(s);break;
+   case 10:case 12:identityStudy(s);break;
+   case 11:
+    if(group==='all'||group==='practice'){
+     put('proofTools',s.practice?'<p>Practice copy · Find the date that disappears into the paper.</p>':pickers()+buttons(action('fix','Use clearer ink')));
+    }
+    checkProof(s);break;
   }
-  if(all||group==='mode'||group==='channels'){
-   put('lights',lights());
-   const overlap=hex([1,2,4].map(bit=>Boolean(bit&s.channels)!==Boolean(s.mode)?255:0));
-   put('mixture','<p>Combined result</p>'+sample(overlap));
-   put('channels','<div class="ct-buttons">'+(s.mode?['Cyan','Magenta','Yellow']:['Red','Green','Blue']).map((c,i)=>action('channel-'+i,c,s.channels&(1<<i))).join('')+'</div>');
-  }
-  if(all||group==='joined'){
-   put('bands','<p>'+(s.joined?'Two bands · green and red':'One band · yellow')+'</p>');put('spectrum',`<div class="ct-spectrum"><div>${(s.joined?[35,78]:[60]).map(n=>'<i style="left:'+n+'%"></i>').join('')}</div><p>Shorter ← Wavelength → Longer</p></div>${sample('#ffed00','Yellow · same screen sample')}<small>Illustration only · Band positions and heights are schematic.</small>`);
-  }
-  if(all||group==='mid'){
-   const c=s.mid?'#BCBCBC':'#808080';
-   put('graycode',sample(c)+'<p>Relative luminance · '+luminance(c).toFixed(3)+'</p>');put('lightness','<div class="ct-ramp">'+sample('#000000','0')+sample(c,(s.mid?'188':'128')+' · '+Math.round(luminance(c)*100)+'% light')+sample('#ffffff','255')+'</div><div class="ct-row">'+['#ffff00','#0000ff'].map(col=>sample(col,'Y = '+luminance(col).toFixed(3))).join('')+'</div>');
-  }
-  if(all||group==='link'||group==='field'){
-   put('context',`<div class="ct-context ${s.link?'ct-joined':''}" style="background:linear-gradient(90deg,${s.field?'#de4b2d 50%,#4052a7':'#21201c 50%,#fffef7'} 50%)"><i></i><i></i></div>`);
-   put('bridge',action('link',s.link?'Separate squares':'Join the squares')+(s.link?'<small>Both squares and the bridge are #A69B89.</small>':''));
-  }
-  if(all||group==='amount')put('shares',row(['#ff5224','#303250'])+'<p>'+s.amount+'% orange / '+(100-s.amount)+'% blue</p>');
-  if(all||group==='amount')put('area',`<div class="ct-area" style="background:linear-gradient(90deg,#ff5224 ${s.amount}%,#303250 ${s.amount}%)"><i></i></div>`);
-  if(all||group==='story'||group==='swap'){
-   const p=[...sets[s.story]];if(s.swap)[p[0],p[1]]=[p[1],p[0]];
-   put('pair',row(p));put('posters',sleeve(p));put('flip',action('swap','Exchange background and type',s.swap));
-  }
-  if(all||group==='palette'||group==='brief'||group==='gray'){
-   const p=s.palette;
-   const [name,who,goal]=briefs[s.brief];
-   put('briefcopy',`<p><b>${name}</b> · ${who}</p><p>${goal}</p>`);
-   p.forEach((c,i)=>{
+  if(n===10||(n===11&&!s.practice)){
+   s.palette.forEach((c,i)=>{
     const input=$('[data-ct-code="'+i+'"]');
     if(!input)return;
     if(document.activeElement!==input){input.value=c.toUpperCase();input.removeAttribute('aria-invalid');}
     $('[data-ct-color="'+i+'"]').value=c;
    });
-   put('identity',identity(p));put('final',identity(p));
-   const swapButton=$('[data-ct="recover"]');if(swapButton)swapButton.disabled=!s.alt;
-   put('compare',s.alt?'<div class="ct-compare"><div>A · Saved'+sleeve(s.alt)+'</div><div>B · Current'+sleeve(p)+'</div></div>':'<small>Save A to compare it with your next edit.</small>');
-   const [paper,ink,accent]=s.gray?p.map(neutral):p;
-   put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>Side B / Listening room</b><span>21 June &nbsp; ● &nbsp; Available</span><span style="color:${accent}">22 June &nbsp; × &nbsp; Sold out</span><span style="background:${accent}">Doors open 15 minutes early</span></div>`);
-   $('[data-ct="gray"]')?.setAttribute('aria-pressed',!!s.gray);
-   put('checks',[[1,0,'Ink on paper'],[2,0,'Accent on paper'],[1,2,'Ink on accent']].map(([a,b,label])=>{
-    const r=ratio(p[a],p[b]);return `<p><span>${label}</span><b>${(Math.floor(r*100)/100).toFixed(2)} ∶ 1</b><span>${r>=4.5?'Normal + large':r>=3?'Large only':'Too low'}</span></p>`;
-   }).join('')+'<small>AA text checks · Ratios shown to two decimals, rounded down. Use a weak accent for decoration or change it in Exercise 10.</small>');
   }
-  for(const k of ['relation','mode','mid','joined','field','story','brief'])document.querySelectorAll('[data-ct^="'+k+'-"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ct===k+'-'+s[k]));
+  for(const k of ['relation','mode','fabric','day','field','story','brief','practice'])document.querySelectorAll('[data-ct^="'+k+'-"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ct===k+'-'+s[k]));
+  if(n===6){
+   $('[data-ct="half"]').setAttribute('aria-pressed',s.level===128);
+   $('[data-ct="linear"]').setAttribute('aria-pressed',s.level===188);
+  }
  }
  function download(notes){
   const [paper,ink,accent]=state.palette;
   const roles=['Paper','Ink','Accent'];
   const brief=briefs[state.brief];
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><rect width="1200" height="720" fill="#f6f2e7"/><g transform="translate(60 60) scale(1.5)"><rect width="400" height="400" fill="${paper}"/>${sleeve(state.palette).replace('<svg ','<svg width="400" height="400" ')}</g><g font-family="Arial,sans-serif" fill="#20251f"><text x="720" y="114" font-size="42" font-weight="bold">Side B</text><text x="720" y="160" font-size="24">${brief[0]} / Color study</text>${state.palette.map((c,i)=>`<rect x="720" y="${210+i*132}" width="100" height="100" fill="${c}"/><text x="850" y="${245+i*132}" font-size="24">${roles[i]}</text><text x="850" y="${285+i*132}" font-family="monospace" font-size="32">${c.toUpperCase()}</text>`).join('')}<text x="720" y="650" font-size="20">Ink on paper · ${(Math.floor(ratio(paper,ink)*100)/100).toFixed(2)} to 1</text></g></svg>`;
-  const report=['Side B',...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','Feedback and changes',state.feedback].join('\n');
+  const report=['Side B',...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','First impressions',state.words,'','Feedback and changes',state.feedback].join('\n');
   const a=document.createElement('a');a.download=notes?'side-b-notes.txt':'side-b-palette.svg';
   const url=URL.createObjectURL(new Blob([notes?report:svg],{type:notes?'text/plain;charset=utf-8':'image/svg+xml;charset=utf-8'}));
   a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -1543,10 +1718,22 @@ const ColorChapter=(()=>{
   if(id==='reset'){reset();return;}
   if(id==='undo'&&undo){Object.assign(state,undo);undo=null;refresh();notify('Your changes are back.');return;}
   if(id==='example'){example();return;}
-  if(['relation','mode','joined','mid','field','story','brief'].includes(id)){s[id]=Number(n);group=id;}
+  if(['relation','mode','fabric','day','field','story','brief','practice'].includes(id)){
+   s[id]=Number(n);group=id;
+   if(id==='field')s.link=0;
+   if(id==='practice')Object.assign(s,{gray:0,inkDate:0,plainDoors:0});
+  }
   else if(id==='channel'){s.channels^=1<<Number(n);group='channels';}
-  else if(['link','swap','gray'].includes(id)){s[id]=1-s[id];group=id;}
-  
+  else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;}
+  else if(id==='none'||id==='every'){s.channels=id==='none'?0:7;group='channels';}
+  else if(id==='vivid'){s.s=85;s.l=52;group='s';}
+  else if(id==='step'){s.tint=Number(n);group='tint';}
+  else if(id==='reveal'){s.joined=1-s.joined;group='joined';}
+  else if(id==='half'||id==='linear'){s.level=id==='half'?128:188;group='level';}
+  else if(id==='portion'){s.amount=Number(n);group='amount';}
+  else if(id==='pin'){s.pinned=s.story;s.pinSwap=s.swap;group='pinned';}
+  else if(id==='sleeve')s.palette=currentSleeve();
+  else if(id==='timed'){reviewDesign(true);return;}
   else if(id==='starter')s.palette=[...sets[s.brief]];
   else if(id==='exchange')[s.palette[0],s.palette[1]]=[s.palette[1],s.palette[0]];
   else if(id==='carry')s.palette=family();
@@ -1561,6 +1748,7 @@ const ColorChapter=(()=>{
  }
  function mount(){
   const root=$('.ct');
+  $('#ct-dialog').addEventListener('close',()=>clearTimeout(reviewTimer));
   root.addEventListener('input',handleInput);
   root.addEventListener('click',handleClick);
   paint();save();
