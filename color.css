@@ -91,7 +91,7 @@
 .ct-steps button:hover,.ct-steps button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
 .ct-gig{margin-top:18px;padding:5%;display:grid;font:13px var(--mono);color:white}
 .ct-gig span{background:black;justify-self:start;padding:4px 7px;margin-bottom:9%}
-.ct-gig b{font:900 20cqw/.88 var(--sans);letter-spacing:-.085em}
+.ct-gig b{font:900 20cqw/.97 var(--sans);letter-spacing:-.085em}
 .ct-gig b:last-child{color:black}
 .ct-chip{display:grid;place-items:center;min-height:78px;text-align:center}
 .ct-wheel{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
@@ -99,20 +99,20 @@
 .ct-lights{isolation:isolate;padding:7% 5% 0;text-align:center;font:14px/1.5 var(--mono)}
 .ct-lights svg{margin:8% 0}
 .ct-lights div{padding:8px 0;margin:0 -5.55%}
-.ct-spectrum{background:var(--black);color:var(--paper);padding:8%}
-.ct-yellow{background:#ffed00;aspect-ratio:3}
+.ct-spectrum{background:var(--black);color:var(--paper);padding:6%}
+.ct-yellow{background:#ffed00;aspect-ratio:3;max-height:125px}
 .ct-cloth i{aspect-ratio:.72;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)}
 .ct-meter{height:16px;background:#536059;position:relative;margin:14px 0 0}
 .ct-meter i{display:block;height:100%;background:var(--mint)}
 .ct-meter:after{content:"";position:absolute;left:50%;top:-5px;height:26px;width:2px;background:var(--lime);box-shadow:0 0 0 1px #171a17}
 .ct-grays .ct-chip{min-height:clamp(100px,46cqw,220px)}
 .ct-paper .ct-caption+.ct-duo{margin-top:10px}
-.ct-spectrum>div{height:170px;border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
+.ct-spectrum>div{height:clamp(82px,15vh,150px);border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
 .ct-spectrum i{position:absolute;background:var(--paper);width:3px;height:86%;bottom:0}
-.ct-spectrum p{font-size:12px;text-align:center;margin-top:16px}
+.ct-spectrum p{font-size:12px;text-align:center;margin-top:10px}
 #ct-context svg{display:block;width:100%}
 .ct-reveal{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.ct-reveal button{background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
+.ct-reveal button{min-width:17ch;background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
 .ct-reveal button:hover{background:#34563d}
 .ct-reveal .ct-caption{flex:1 1 128px;margin:0;min-height:3em;font-size:12px}
 .ct-area{aspect-ratio:.68;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;position:relative;color:var(--paper);font:clamp(10px,3cqw,16px) var(--mono)}

@@ -102,11 +102,14 @@ visitColor('wheel');pressColor('relation-3');assert.match(rendered('wheel'),/120
 visitColor('mix');pressColor('none');pressColor('channel-0');pressColor('channel-1');
 assert.match(rendered('lights'),/Red \+ Green gives Yellow/);
 assert.match(rendered('lights'),/Cyan \+ Magenta gives Blue/);
+assert.match(rendered('lights'),/fill="#0000FF"/);
+pressColor('every');assert.match(rendered('lights'),/fill="#000000"/);
 visitColor('vision');pressColor('reveal');assert.equal(rendered('spectrum').match(/<i /g).length,3);
 pressColor('fabric-1');pressColor('day-1');assert.match(rendered('spectrum'),/match breaks/);
 visitColor('light');pressColor('linear');assert.match(rendered('graycode'),/50.3%/);
 pressColor('desat');assert.match(rendered('lightness'),/#F7F7F7/);
 visitColor('context');
+pressColor('guess-1');assert.match(rendered('bridge'),/Your call · B/);
 for(const field of [0,1,2]){
  pressColor('field-'+field);
  const original=rendered('context').match(/<g fill="(#[0-9a-f]{6})">/)[1];

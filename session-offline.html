@@ -136,7 +136,7 @@
 .ct-steps button:hover,.ct-steps button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
 .ct-gig{margin-top:18px;padding:5%;display:grid;font:13px var(--mono);color:white}
 .ct-gig span{background:black;justify-self:start;padding:4px 7px;margin-bottom:9%}
-.ct-gig b{font:900 20cqw/.88 var(--sans);letter-spacing:-.085em}
+.ct-gig b{font:900 20cqw/.97 var(--sans);letter-spacing:-.085em}
 .ct-gig b:last-child{color:black}
 .ct-chip{display:grid;place-items:center;min-height:78px;text-align:center}
 .ct-wheel{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
@@ -144,20 +144,20 @@
 .ct-lights{isolation:isolate;padding:7% 5% 0;text-align:center;font:14px/1.5 var(--mono)}
 .ct-lights svg{margin:8% 0}
 .ct-lights div{padding:8px 0;margin:0 -5.55%}
-.ct-spectrum{background:var(--black);color:var(--paper);padding:8%}
-.ct-yellow{background:#ffed00;aspect-ratio:3}
+.ct-spectrum{background:var(--black);color:var(--paper);padding:6%}
+.ct-yellow{background:#ffed00;aspect-ratio:3;max-height:125px}
 .ct-cloth i{aspect-ratio:.72;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)}
 .ct-meter{height:16px;background:#536059;position:relative;margin:14px 0 0}
 .ct-meter i{display:block;height:100%;background:var(--mint)}
 .ct-meter:after{content:"";position:absolute;left:50%;top:-5px;height:26px;width:2px;background:var(--lime);box-shadow:0 0 0 1px #171a17}
 .ct-grays .ct-chip{min-height:clamp(100px,46cqw,220px)}
 .ct-paper .ct-caption+.ct-duo{margin-top:10px}
-.ct-spectrum>div{height:170px;border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
+.ct-spectrum>div{height:clamp(82px,15vh,150px);border-bottom:9px solid;position:relative;border-image:linear-gradient(90deg,#8743dd,blue,cyan,lime,yellow,orange,red) 1}
 .ct-spectrum i{position:absolute;background:var(--paper);width:3px;height:86%;bottom:0}
-.ct-spectrum p{font-size:12px;text-align:center;margin-top:16px}
+.ct-spectrum p{font-size:12px;text-align:center;margin-top:10px}
 #ct-context svg{display:block;width:100%}
 .ct-reveal{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.ct-reveal button{background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
+.ct-reveal button{min-width:17ch;background:var(--black);color:var(--paper);font:12px/1.5 var(--mono);padding:10px;border:0}
 .ct-reveal button:hover{background:#34563d}
 .ct-reveal .ct-caption{flex:1 1 128px;margin:0;min-height:3em;font-size:12px}
 .ct-area{aspect-ratio:.68;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;position:relative;color:var(--paper);font:clamp(10px,3cqw,16px) var(--mono)}
@@ -1237,11 +1237,11 @@ const ColorChapter=(()=>{
   title:"One color, two appearances",
   intro:"Which tile is lighter, A or B? Make a call before you reveal the answer.",
   minutes:5,
-  explain:"Your eyes use nearby edges and clues about the lighting to judge a surface. On this floor a shadow falls across the right side. Try seeing A as a dark tile in light and B as a pale tile in shadow. Now check the two patches on their own.",
-  task:"Compare A and B. Choose Hide surroundings, then bring them back. Try Gray strip and follow it from left to right. Does it seem to change along the way?",
+  explain:"On this floor a shadow falls across the right side. When you judge a tile, your eyes use clues from its neighbors and the lighting around it. Look at the marked tiles before you isolate them.",
+  task:"Pick the tile that looks lighter. Bring back the surroundings and look again. Try Gray strip and follow it from left to right. Does it seem to change along the way?",
   predict:"If you cut out the two tiles and put them next to each other, would you change your answer?",
   hint:"Step back a little or use Focus preview. Toggle the surroundings a few times. If the tiles look alike, try the strip or the warm and cool backgrounds.",
-  expected:"A and B are filled with exactly the same gray. The reveal keeps both in place and connects them. In Gray strip, the background changes continuously while the strip stays uniform.",
+  expected:"A and B use the same gray. One reads as a dark tile in the light, the other as a light tile in shadow. The reveal keeps both in place and connects them. In Gray strip, the background changes continuously while the strip stays uniform.",
   notice:"Imagine one logo printed on a pale bag and a dark bag. Which comparison would you show your client?",
   more:"The floor is an original variation on Edward Adelson’s checker shadow illusion. A shadow can make us interpret equal light from two tiles as different surface colors. The strip and the warm and cool studies explore simultaneous contrast. Try this with paper too. Cut two squares from one sheet and move them across different magazine pages.",
   reference:6,
@@ -1314,7 +1314,7 @@ const ColorChapter=(()=>{
   more:"For opaque sRGB colors, add 0.05 to each relative luminance, then divide the lighter result by the darker one. Decisions here use the unrounded ratio. Large means at least 18 pt regular or 14 pt bold. Decorative shapes need no text score. Grayscale helps check value, but does not simulate every kind of color vision.",
   reference:4,
   panel:"Text contrast",
-  label:"Faded example",
+  label:"Find the missing date",
   preset:{"practice":1,"inkDate":0,"plainDoors":0,"gray":0},
   fields:["gray","palette","practice","inkDate","plainDoors"]
  });
@@ -1355,6 +1355,7 @@ const ColorChapter=(()=>{
   try{
    const d=JSON.parse(localStorage.getItem(key)||'{}');
    if(d.level==null&&d.mid===1)d.level=188;
+   if(d.pinned==null&&d.story===0)d.pinned=1;
    const max={h:359,s:100,l:100,tint:200,relation:3,channels:7,amount:90,story:2,pinned:2,brief:2,turn:359,field:2,level:255};
    for(const k in defaults){
     if(typeof defaults[k]==='number'&&Number.isInteger(d[k])&&d[k]>=(k==='amount'?5:0)&&d[k]<=(max[k]??1))state[k]=d[k];
@@ -1401,7 +1402,7 @@ const ColorChapter=(()=>{
  function flower(turn=0){
   return `<svg viewBox="-200 -200 400 400" aria-hidden="true" class="ct-flower"><g transform="rotate(${turn})">${Array.from({length:24},(_,i)=>`<ellipse cx="0" cy="-90" rx="45" ry="100" fill="${hsl(i*15,90,58)}" transform="rotate(${15*i})"/>`).join('')}</g><circle r="37" fill="#f6f2e7"/><circle r="8" fill="#1c211c"/></svg>`;
  }
- let lesson,undo;
+ let lesson,undo,guess=null;
  const pickers=()=>'<div class="ct-pickers">'+['Paper','Ink','Accent'].map((name,i)=>`<div><label>${name}<input type="color" data-ct-color="${i}" aria-label="${name} color"></label><input type="text" data-ct-code="${i}" maxlength="7" spellcheck="false" aria-label="${name} hex code"></div>`).join('')+'</div><small id="ct-invalid" role="status"></small>';
  const downloads=()=>'<div class="ct-buttons">'+action('download','Palette · SVG')+action('notes','Notes · TXT')+'</div>';
  function layout(n){
@@ -1432,7 +1433,7 @@ const ColorChapter=(()=>{
  }
  function workbench(l){
   if(!state)restore();
-   lesson=l;undo=null;
+   lesson=l;undo=null;guess=null;
    // Each visit starts with the puzzle concealed. Keep the visitor’s palette and notes.
    if(l.order===6)Object.assign(state,{field:0,link:0});
    if(l.order===4)Object.assign(state,{joined:0,fabric:0,day:0});
@@ -1464,11 +1465,11 @@ const ColorChapter=(()=>{
  }
  function example(){
   if(lesson.order===11){reviewDesign(false);return;}
-  if(lesson.order===6){state.link=1-state.link;paint('link');save();return;}
+  if(lesson.order===6){state.link=1-state.link;if(!state.link)guess=null;paint('link');save();return;}
   Object.assign(state,structuredClone(lesson.preset));refresh();
  }
  function reset(){
-  undo={};
+  undo={};guess=null;
   for(const k of lesson.fields){
    if(lesson.order===10&&k==='palette'&&state.practice)continue;
    undo[k]=structuredClone(state[k]);
@@ -1481,7 +1482,7 @@ const ColorChapter=(()=>{
   return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text><circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
  }
  function identity(p){
-  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>21 June · ${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
+  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>21 June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
  }
  function wheel(){
   const colors=family(),r=state.relation,angles=offsets[r].map(n=>(n+state.h)%360);
@@ -1494,11 +1495,19 @@ const ColorChapter=(()=>{
  function lights(ink){
   const names=ink?['Cyan','Magenta','Yellow']:['Red','Green','Blue'];
   const result=(ink?['White','Cyan','Magenta','Blue','Yellow','Green','Red','Black']:['Black','Red','Green','Yellow','Blue','Magenta','Cyan','White'])[state.channels];
-  const overlap=hex([1,2,4].map(bit=>Boolean(bit&state.channels)!==ink?255:0));
-  const colors=ink?['cyan','magenta','yellow']:['red','lime','blue'];
+  // Paint each intersection explicitly so wide-gamut displays and sRGB show the same result.
+  const mix=mask=>hex([1,2,4].map(bit=>Boolean(bit&mask)!==ink?255:0));
+  const overlap=mix(state.channels);
   const on=names.filter((c,i)=>state.channels&(1<<i)).join(' + ')||'None';
-  const circles=[[115,95],[205,95],[160,167]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="85" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('');
-  return `<div class="ct-lights" style="background:${ink?'white':'black'};color:${ink?'black':'white'}"><b>${ink?'Paper':'Screen'}</b><svg viewBox="0 0 320 265" role="img" aria-label="${on} gives ${result}">${circles}</svg><div style="background:${overlap};color:${readable(overlap)}">${result}</div></div>`;
+  const prefix=ink?'ct-ink-':'ct-rgb-';
+  const discs=[[115,95],[205,95],[160,167]];
+  const clips=discs.map(([x,y],i)=>`<clipPath id="${prefix}${i}"><circle cx="${x}" cy="${y}" r="85"/></clipPath>`).join('');
+  const regions=[1,2,4,3,5,6,7].filter(mask=>(mask&state.channels)===mask).map(mask=>{
+   let patch=`<rect width="320" height="265" fill="${mix(mask)}"/>`;
+   for(let i=0;i<3;i++)if(mask&(1<<i))patch=`<g clip-path="url(#${prefix}${i})">${patch}</g>`;
+   return patch;
+  }).join('');
+  return `<div class="ct-lights" style="background:${ink?'white':'black'};color:${ink?'black':'white'}"><b>${ink?'Paper':'Screen'}</b><svg viewBox="0 0 320 265" role="img" aria-label="${on} gives ${result}"><defs>${clips}</defs>${regions}</svg><div style="background:${overlap};color:${readable(overlap)}">${result}</div></div>`;
  }
  const put=(id,html)=>{const el=$('#ct-'+id);if(el&&el.innerHTML!==html)el.innerHTML=html;};
  function mixer(s){
@@ -1534,7 +1543,7 @@ const ColorChapter=(()=>{
   }
   put('bands',action('reveal',s.joined?'Hide light recipes':'Reveal light recipes')+'<p>Imagine two lamps behind a screen. Is the light coming from each one made the same way?</p>');
   const chart=(peaks,label)=>`<div class="ct-spectrum"><div>${peaks.map(x=>`<i style="left:${x}%"></i>`).join('')}</div><p>${label}</p></div>`;
-  put('spectrum','<div class="ct-labels"><span>Lamp A</span><span>Lamp B</span></div><div class="ct-yellow"></div>'+
+  put('spectrum','<div class="ct-labels"><span>Lamp A</span><span>Lamp B</span></div><div class="ct-yellow" role="img" aria-label="Two yellow patches touching at the center"></div>'+
    (s.joined?'<div class="ct-duo">'+chart([65],'Yellow')+chart([47,88],'Green + red')+'</div>'+caption('Each chart goes from shorter to longer wavelengths. The peaks are schematic. Both samples use the same screen yellow.') :caption('Two yellow patches meet at the center. Can you find the seam?')));
  }
  function grayStudy(s){
@@ -1562,7 +1571,10 @@ const ColorChapter=(()=>{
   const letters=strip?'':`<g font-family="Arial,sans-serif" font-size="36" text-anchor="middle" fill="${readable(gray)}"><text x="150" y="263">A</text><text x="450" y="263">B</text></g>`;
   put('context',`<svg viewBox="0 0 600 500" role="img" aria-label="${['Two marked tiles on a floor with a shadow','Two patches on orange and blue','A horizontal strip across a gradient'][s.field]}. ${note}">${field}<g fill="${gray}">${marks}</g>${letters}</svg>`+
     '<div class="ct-reveal">'+action('link',toggle)+caption(note)+'</div>');
-  put('bridge','<p>'+['Compare the tile on the lit side with the one inside the shadow.','Cover one side, then the other. Do either of the patches seem tinted?','Trace the thin band from the dark end to the light end.'][s.field]+'</p>'+caption('Try the reveal twice. Look at the patches as the background comes and goes.'));
+  const choices=strip?['Left end','Right end','They match']:['A','B','They match'];
+  const prompt=s.link?caption((guess===null?'':'Your call · '+choices[guess]+'. ')+(strip?'The whole strip is one gray.':floor?'The two tiles send the same gray to your eyes. The shadow changes how the floor reads.':'Both patches use one color. The orange and blue around them can change how warm they look.')):
+   '<p><b>'+prompts[s.field]+'</b></p>'+buttons(...choices.map((name,i)=>action('guess-'+i,name)))+caption('Pick what you see to reveal the match. There’s no score.');
+  put('bridge','<p>'+['Compare the tile on the lit side with the one inside the shadow.','Cover one side, then the other. Do either of the patches seem tinted?','Trace the thin band from the dark end to the light end.'][s.field]+'</p>'+prompt);
   $('[data-ct="example"]').textContent=s.link?'Restore the scene':'Reveal the match';
  }
  function areaStudy(s){
@@ -1720,11 +1732,12 @@ const ColorChapter=(()=>{
   if(id==='example'){example();return;}
   if(['relation','mode','fabric','day','field','story','brief','practice'].includes(id)){
    s[id]=Number(n);group=id;
-   if(id==='field')s.link=0;
+   if(id==='field'){s.link=0;guess=null;}
    if(id==='practice')Object.assign(s,{gray:0,inkDate:0,plainDoors:0});
   }
+  else if(id==='guess'){guess=Number(n);s.link=1;group='link';}
   else if(id==='channel'){s.channels^=1<<Number(n);group='channels';}
-  else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;}
+  else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;if(id==='link')guess=null;}
   else if(id==='none'||id==='every'){s.channels=id==='none'?0:7;group='channels';}
   else if(id==='vivid'){s.s=85;s.l=52;group='s';}
   else if(id==='step'){s.tint=Number(n);group='tint';}
@@ -1744,7 +1757,8 @@ const ColorChapter=(()=>{
   else if(id==='download'||id==='notes'){download(id==='notes');return;}
   if($('#ct-invalid')&&['palette','brief','gray'].includes(group))$('#ct-invalid').textContent='';
   paint(group);save();
-  if(!b.isConnected)$('[data-ct="'+b.dataset.ct+'"]')?.focus({preventScroll:true});
+  if(id==='guess')$('[data-ct="link"]')?.focus();
+  else if(!b.isConnected)$('[data-ct="'+b.dataset.ct+'"]')?.focus({preventScroll:true});
  }
  function mount(){
   const root=$('.ct');
