@@ -44,12 +44,40 @@
 .ct-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
 .ct-buttons:first-child{margin-top:0}
 .ct small{display:block;margin-top:12px;font-size:13px}
-.ct-slider{display:grid;grid-template-columns:minmax(86px,auto) minmax(70px,1fr) 50px;gap:14px;align-items:center;margin:9px 0}
-.ct-slider output{text-align:right}
-.ct-tint{grid-template-columns:auto 1fr 90px}
-.ct-slider input{min-width:0;width:100%;margin:0;height:36px;cursor:ew-resize;accent-color:var(--black)}
-.ct-h input{appearance:none;background:linear-gradient(to right,red,#ff0,lime,cyan,blue,#f0f,red) center/100% 9px no-repeat}
-.ct-h input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid}
+/* Keep the whole rail under the thumb, with a 44px touch target. */
+.ct-slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin:0 0 12px}
+.ct-slider output{grid-area:1/2;text-align:right;color:var(--lime);font-variant-numeric:tabular-nums}
+.ct-slider input{
+ --grip:18px;--height:32px;--stop:calc(var(--grip) / 2);
+ --rim:inset 0 0 0 2px #101813,0 1px 3px #0007;
+ appearance:none;-webkit-appearance:none;grid-column:1/-1;
+ display:block;box-sizing:border-box;width:100%;min-width:0;height:44px;
+ margin:0;padding:0;border:none;border-radius:0;cursor:ew-resize;
+ background:transparent center / 100% 22px no-repeat;
+}
+.ct-slider input::-webkit-slider-runnable-track{
+ box-sizing:border-box;width:100%;height:var(--height);padding:0;border:none;background:transparent
+}
+.ct-slider input::-webkit-slider-thumb{
+ -webkit-appearance:none;appearance:none;box-sizing:border-box;
+ width:var(--grip);height:var(--height);margin:0;border:2px solid #fffef3;
+ border-radius:3px;background:transparent;box-shadow:var(--rim)
+}
+.ct-slider input::-moz-range-track{
+ height:var(--height);padding:0;border:none;background:transparent
+}
+.ct-slider input::-moz-range-progress{height:0;border:0;background:transparent}
+.ct-slider input::-moz-range-thumb{
+ box-sizing:border-box;width:var(--grip);height:var(--height);margin:0;
+ border:2px solid #fffef3;border-radius:3px;background:transparent;box-shadow:var(--rim)
+}
+.ct-slider input:is(:hover,:active){--rim:inset 0 0 0 3px #101813,0 1px 4px #0009}
+.ct-slider input:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+@media(forced-colors:active){
+ .ct-slider input{forced-color-adjust:none;background-color:Canvas}
+ .ct-slider input::-webkit-slider-thumb{background:ButtonText;border-color:ButtonFace}
+ .ct-slider input::-moz-range-thumb{background:ButtonText;border-color:ButtonFace}
+}
 .ct-main-color{aspect-ratio:2;display:flex;justify-content:space-between;align-items:end;gap:6px;flex-wrap:wrap;padding:20px;margin-bottom:21px;font:14px var(--mono)}
 .ct-main-color b{font:500 clamp(28px,3vw,52px)/1 var(--mono);letter-spacing:-.075em}
 .ct-row,.ct-steps,.ct-ramp{display:flex;min-height:94px}
@@ -81,7 +109,11 @@
 .ct-compare svg{margin-top:8px}
 .ct-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ct-pickers input,.ct-note textarea{width:100%;color:var(--black);background:transparent;border:1px solid var(--rule);font:15px var(--mono);padding:10px 6px;border-radius:0}
-.ct-pickers input[type=color]{height:65px;padding:0;display:block;border:0;cursor:pointer}
+.ct-pickers input[type=color]{height:64px;padding:0;margin:6px 0 0;display:block;border:0;cursor:pointer}
+.ct-pickers input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.ct-pickers input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
+.ct-pickers input[type=color]::-moz-color-swatch{border:0;border-radius:0}
+.ct-pickers input[type=text]{display:block;margin:0}
 .ct-pickers input[aria-invalid=true]{border-color:#b42314}
 #ct-invalid{color:#8b2118;margin:5px 0 16px}
 .ct-proof{padding:6%;display:grid;gap:16px}
@@ -94,9 +126,6 @@
 #ct-dialog form{text-align:center;margin-top:20px}
 #ct-dialog::backdrop{background:#171a17ef}
 
-.ct-slider input{accent-color:var(--mint)}
-.ct-slider{grid-template-columns:78px 1fr 45px;gap:8px}
-.ct-tint,.ct-turn,.ct-amount{grid-template-columns:auto 1fr auto}
 .ct-pickers input,.ct-note textarea{color:var(--ink);border-color:#688c79}
 .ct-pickers input[aria-invalid=true]{border-color:var(--salmon)}
 #ct-invalid{color:var(--salmon)}

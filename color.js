@@ -388,13 +388,33 @@ const ColorChapter=(()=>{
   return `<div class="ct-lights" style="background:${ink?'white':'black'}"><svg viewBox="0 0 360 230" role="img" aria-label="Mix of ${colors.filter((c,i)=>state.channels&(1<<i)).join(', ').replace('lime','green')||'no channels'}">${[[143,87],[217,87],[180,148]].map(([x,y],i)=>state.channels&(1<<i)?`<circle cx="${x}" cy="${y}" r="74" fill="${colors[i]}" style="mix-blend-mode:${ink?'multiply':'screen'}"/>`:'').join('')}</svg></div>`;
  }
  const put=(id,html)=>{const el=$('#ct-'+id);if(el&&el.innerHTML!==html)el.innerHTML=html;};
+ // The handle center travels between the two inset stops, even at min and max.
+ function rail(key,s){
+  const gradient=(...colors)=>{
+   colors[0]+=' var(--stop)';
+   colors[colors.length-1]+=' calc(100% - var(--stop))';
+   return 'linear-gradient(to right, '+colors.join(', ')+')';
+  };
+  switch(key){
+   case 'h':return gradient('#ff3030','#ffff30','#30ff30','#30ffff','#3030ff','#ff30ff','#ff3030');
+   case 's':return gradient(hsl(s.h,0,s.l),hsl(s.h,100,s.l));
+   case 'l':return gradient('#000000',hsl(s.h,s.s,50),'#ffffff');
+   case 'tint':return gradient('#000000',base(),'#ffffff');
+   case 'turn':return 'repeating-linear-gradient(to right, #20362e 0 1px, transparent 1px 4.166667%), '+gradient('#82bfa3','#dfe99c','#82bfa3');
+   case 'amount':{
+    const t=(s.amount-5)/85;
+    const split='calc('+t*100+'% + '+(1-2*t)+' * var(--stop))';
+    return 'linear-gradient(to right, #ff5224 '+split+', #303250 '+split+')';
+   }
+  }
+ }
  function paint(group='all'){
   const s=state,all=group==='all';
   for(const k of ['turn','h','s','l','tint','amount']){
    const el=$('#ct-value-'+k),input=$('[data-ct-range="'+k+'"]');
    if(!input||!el)continue;
    const value=k==='tint'?(s.tint===100?'Pure':Math.abs(s.tint-100)+'% '+(s.tint<100?'black':'white')):s[k]+(k==='turn'||k==='h'?'°':'%');
-   el.textContent=value;input.value=s[k];input.setAttribute('aria-valuetext',value);
+   el.textContent=value;input.value=s[k];input.style.backgroundImage=rail(k,s);input.setAttribute('aria-valuetext',value);
   }
   if(all||group==='turn')put('plate',flower(s.turn));
   if(all||['h','l','s','tint','relation'].includes(group)){
