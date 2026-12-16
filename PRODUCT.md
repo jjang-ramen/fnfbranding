@@ -4,6 +4,10 @@
 
 A self-guided design playground for complete beginners. Web design is split into five books covering HTML, CSS, JavaScript, p5.js and Three.js. A person can learn alone or take turns with friends. Preserve FNF's name, domain, and compact, dark coding-desk design.
 
+## Branding
+
+The first chapter, Color Theory, works without coding. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
+
 ## Learning contract
 
 Start from the super-fundamentals. HTML begins with one p element and no styling or script. CSS begins with one selector and one color declaration. JavaScript begins with one printed message, no HTML, no CSS and no DOM helpers. Each starter may use concepts introduced earlier in its learning path plus concepts explained in that exact exercise. Do not add visual polish or convenience code at the expense of this rule.

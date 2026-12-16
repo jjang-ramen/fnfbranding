@@ -1,6 +1,8 @@
 # FNF Branding / five beginner books
 
-The course has 101 exercises in 25 chapters across HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6), p5.js (16 / 4) and Three.js (16 / 4). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
+Branding starts at #branding/color. The chapter has 12 interactive studies, a Side B record shop brief, contrast proofs, a blind critique view, and SVG and text exports. The standalone color.js and color.css also ship in the offline edition. Color controls, notes and one alternate palette use fnf-color-v1 in this browser.
+
+The coding course has 101 exercises in 25 chapters across HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6), p5.js (16 / 4) and Three.js (16 / 4). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
 
 Each exercise includes an explanation, a new-code guide, a prediction prompt, a specific edit, a hint, an expected result, a reflection, and an optional suggested edit. Starter files contain only concepts introduced earlier or explained in that exercise. Early HTML has no CSS or JavaScript. CSS uses previously taught HTML. JavaScript begins with console output; webpage access starts at exercise 19, and events come after named functions. There are no arrow functions, CSS resets, imported fonts, framework APIs, or unexplained convenience helpers in the starters.
 

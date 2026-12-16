@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-const css=readFileSync('styles.css','utf8').replace(/@import[^;]+;/g,'');
+const css=['styles.css','color.css'].map(p=>readFileSync(p,'utf8')).join('\n').replace(/@import[^;]+;/g,'');
 const libs={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
-const scripts=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','app.js'].map(p=>readFileSync(p,'utf8').replace('const libraryCode={},',()=>`const libraryCode=${JSON.stringify(libs)},`).replace(/<\/script/gi,'<\\/script')).join('\n');
-let html=readFileSync('index.html','utf8').replace(/<link rel="stylesheet"[^>]+>/,'<style>'+css+'</style>').replace(/<script src=[^>]+><\/script>\s*/g,'');
+const scripts=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','color.js','app.js'].map(p=>readFileSync(p,'utf8').replace('const libraryCode={},',()=>`const libraryCode=${JSON.stringify(libs)},`).replace(/<\/script/gi,'<\\/script')).join('\n');
+let html=readFileSync('index.html','utf8').replace(/<link rel="stylesheet"[^>]+>/g,'').replace('</head>',()=>'<style>'+css+'</style></head>').replace(/<script src=[^>]+><\/script>\s*/g,'');
 html=html.replace('</body>',()=>'<script>'+scripts+'</script></body>');
 writeFileSync('session-offline.html',html);
 console.log('Built self-contained chapter website: session-offline.html.');

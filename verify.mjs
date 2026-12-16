@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','color.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
@@ -62,7 +62,22 @@ function harness(seed={},blocked=false){
 }
 const h=harness();
 h.c.vendor={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
-h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Five books/);
+h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Explore color/);
+assert.equal(h.run("ColorChapter.ratio('#000000','#ffffff')"),21);
+assert.equal(h.run("ColorChapter.ratio('#ff0000','#ff0000')"),1);
+assert.ok(h.run("ColorChapter.ratio('#777777','#ffffff')")<4.5);
+assert.ok(h.run("ColorChapter.ratio('#767676','#ffffff')")>4.5);
+assert.equal(h.run("ColorChapter.hsl(120,100,50)"),'#00FF00');
+assert.equal(h.run("ColorChapter.hsl(240,0,50)"),'#808080');
+assert.equal(h.run("ColorChapter.neutral('#00ff00')"),'#DCDCDC');
+const testColor=harness({'fnf-color-v1':JSON.stringify({palette:['bad','bad','bad'],reason:'</textarea><script>bad</script>',h:900,brief:55})});
+testColor.run("location.hash='#branding/color/brief';render()");
+assert.equal(testColor.get('#main').innerHTML.match(/class="ct-study"/g).length,12);
+assert.ok(!testColor.get('#main').innerHTML.includes('<script>bad'));
+assert.ok(testColor.get('#ct-identity').innerHTML.includes('#f9e6bd'));
+assert.ok(!testColor.get('#ct-identity').innerHTML.includes('undefined'));
+testColor.run("location.hash='#books';render()");
+assert.ok(testColor.get('#main').innerHTML.includes('Creative coding'));
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
 for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
@@ -79,7 +94,7 @@ const blocked=harness({},true);blocked.run(`active=byId('html-words');draft().ht
 h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.events.message({source:h.get('#preview').contentWindow,data:{run:'old-run',type:'fnf-log',data:'stale'}});assert.equal(h.get('#console-lines').children.length,0);h.events.message({source:h.get('#preview').contentWindow,data:{run:token,type:'fnf-log',data:'<script>plain text</script>'}});assert.equal(h.get('#console-lines').children[0].textContent,'<script>plain text</script>');
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
-const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=/.test(offline));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
+const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('ColorChapter.mount')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
 // Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
 const threeEnv=vm.createContext({console:{warn(){}}});
 vm.runInContext(h.c.vendor.three,threeEnv);
