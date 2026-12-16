@@ -2,9 +2,8 @@
 .ct-home-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px;font:14px var(--mono)}
 .portal-intro .ct-home-links .button{margin:0}
 
-.ct-shelves{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
-.ct-shelves>section:first-child{margin-right:8px}
-.ct-shelves>section:last-child{margin-left:-8px}
+.ct-shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ct-shelves>section:first-child{grid-column:span 2}
 .ct-shelves .book{height:100%}
 .branding-shelf{grid-template-columns:minmax(0,1fr)}
 .ct-flower{width:100%;display:block;isolation:isolate}
@@ -22,7 +21,10 @@
 .ct-tools p,.ct-tools summary,.ct-tools a{font-size:15px;margin:16px 0}
 .ct-tools summary{cursor:pointer;color:var(--lime);font:13px var(--mono);text-decoration:underline}
 .ct-tools details{border-top:1px solid #507066;margin-top:22px}
-#ct-plate{max-width:250px;margin:auto;background:var(--paper)}
+#ct-plate{max-width:205px;margin:14px auto}
+.ct-tools .ct-flower{isolation:isolate}
+.ct-tools .ct-flower g{isolation:isolate}
+.ct-legend{color:inherit}
 .ct-paper{background:var(--paper);color:#1c211c;display:flex;flex-direction:column;container-type:inline-size}
 .ct-paper>div{width:100%;max-width:620px;margin:auto;flex-shrink:0}
 .ct .preview-toolbar button{margin-left:auto}
@@ -111,8 +113,6 @@
 .book-color .ct-tools summary:focus-visible,.ct-tools:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 @media(max-width:1050px){
  .ct-shelves{gap:16px}
- .ct-shelves>section:first-child{margin-right:5.333px}
- .ct-shelves>section:last-child{margin-left:-5.333px}
  .ct-shelves .book-three.book h3,.books-shelf .book-color.book h3{font-size:33px}
  .ct-shelves .book-three.book:after{width:10%;top:35%;right:10%}
  .book-color.book .ct-flower{top:18%;width:17%}
@@ -125,7 +125,6 @@
 }
 @media(max-width:800px){
  .ct-shelves{display:block}
- .ct-shelves>section:first-child,.ct-shelves>section:last-child{margin:0}
  .books-shelf .book-color.book h3,.ct-shelves .book-three.book h3{font-size:clamp(40px,8vw,56px)}
  .book-color.book .ct-flower{top:27%;width:22%;max-width:115px;right:9%}
  .site-header nav{font-size:12px;gap:10px}

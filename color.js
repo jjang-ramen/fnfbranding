@@ -309,7 +309,7 @@ const ColorChapter=(()=>{
  function layout(n){
   const hslControls=slider('h','Hue',359)+slider('s','Saturation')+slider('l','Lightness');
   switch(n){
-   case 1:return [hslControls+target('recipe')+'<details><summary>Spin the print</summary>'+target('plate')+slider('turn','Angle',359)+'</details>',target('sample')];
+   case 1:return [hslControls+'<details open><summary>Spin the print</summary>'+target('plate')+slider('turn','Angle',359)+'</details>',target('sample')];
    case 2:return [slider('tint','Black ↔ white',200)+target('recipe')+'<a href="#lesson/color-dials">Change the starting color ↗</a>',target('steps')+'<p class="ct-legend">Original / Mixed</p>'+target('mix')];
    case 3:return [radios('relation',['One hue','Neighbors','Opposites','Triad'])+hslControls,target('wheel')];
    case 4:return [radios('mode',['Screen · RGB','Paper · CMY'])+'<p>Toggle the channels</p>'+target('channels')+target('mixture'),target('lights')];
