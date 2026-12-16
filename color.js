@@ -161,7 +161,7 @@ const ColorChapter=(()=>{
   more:"The floor is an original variation on Edward Adelson’s checker shadow illusion. A shadow can make us interpret equal light from two tiles as different surface colors. The strip and the warm and cool studies explore simultaneous contrast. Try this with paper too. Cut two squares from one sheet and move them across different magazine pages.",
   reference:6,
   panel:"Surrounds",
-  label:"Reveal the match",
+  label:"Check the colors",
   preset:{"link":1},
   fields:["field","link"]
  });
@@ -487,10 +487,10 @@ const ColorChapter=(()=>{
   put('context',`<svg viewBox="0 0 600 500" role="img" aria-label="${['Two marked tiles on a floor with a shadow','Two patches on orange and blue','A horizontal strip across a gradient'][s.field]}. ${note}">${field}<g fill="${gray}">${marks}</g>${letters}</svg>`+
     '<div class="ct-reveal">'+action('link',toggle)+caption(note)+'</div>');
   const choices=strip?['Left end','Right end','They match']:['A','B','They match'];
-  const prompt=s.link?caption((guess===null?'':'Your call · '+choices[guess]+'. ')+(strip?'The whole strip is one gray.':floor?'The two tiles send the same gray to your eyes. The shadow changes how the floor reads.':'Both patches use one color. The orange and blue around them can change how warm they look.')):
-   '<p><b>'+prompts[s.field]+'</b></p>'+buttons(...choices.map((name,i)=>action('guess-'+i,name)))+caption('Pick what you see to reveal the match. There’s no score.');
+  const prompt=s.link?caption((guess===null?'':'Your call · '+choices[guess]+'. ')+(strip?'The whole strip is one gray.':floor?'Both tiles use the same gray. The shadow changes how the floor looks.':'Both patches use one color. The orange and blue around them can change how warm they look.')):
+   '<p><b>'+prompts[s.field]+'</b></p>'+buttons(...choices.map((name,i)=>action('guess-'+i,name)))+caption('Pick what you see, then compare. There’s no score.');
   put('bridge','<p>'+['Compare the tile on the lit side with the one inside the shadow.','Cover one side, then the other. Do either of the patches seem tinted?','Trace the thin band from the dark end to the light end.'][s.field]+'</p>'+prompt);
-  $('[data-ct="example"]').textContent=s.link?'Restore the scene':'Reveal the match';
+  $('[data-ct="example"]').textContent=s.link?'Restore the scene':'Check the colors';
  }
  function areaStudy(s){
   const poster=n=>`<div class="ct-area" style="background:linear-gradient(90deg,#ff5224 ${n}%,#303250 ${n}%)">${s.bare?'':'<b>Side B</b><i></i><span>33 ⅓ &nbsp; / &nbsp; LIVE</span>'}</div>`;

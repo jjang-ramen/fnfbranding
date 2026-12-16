@@ -100,7 +100,7 @@
 .ct-lights svg{margin:8% 0}
 .ct-lights div{padding:8px 0;margin:0 -5.55%}
 .ct-spectrum{background:var(--black);color:var(--paper);padding:6%}
-.ct-yellow{background:#ffed00;aspect-ratio:3;max-height:125px}
+.ct-yellow{background:#ffed00;width:100%;height:min(33cqw,125px)}
 .ct-cloth i{aspect-ratio:.72;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)}
 .ct-meter{height:16px;background:#536059;position:relative;margin:14px 0 0}
 .ct-meter i{display:block;height:100%;background:var(--mint)}
