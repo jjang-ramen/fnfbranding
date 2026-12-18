@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','strategy.js','strategy-lessons.js','color.js','typography.js','type-lessons.js','naming.js','naming-lessons.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','strategy.js','strategy-lessons.js','color.js','typography.js','type-lessons.js','naming.js','naming-lessons.js','routes.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
@@ -58,24 +58,78 @@ assert.equal(runs['js-change-text'].document.querySelector('p').textContent,'Aft
 const clickRun=runs['js-click'];assert.equal(clickRun.document.querySelector('#message').textContent,'Waiting for a hello.');clickRun.document.querySelector('button').handlers.click();assert.equal(clickRun.document.querySelector('#message').textContent,'Hello, everyone.');
 const inputRun=runs['js-input'];inputRun.document.querySelector('#name').value='Jun';inputRun.document.querySelector('#name').handlers.input();assert.equal(inputRun.document.querySelector('#message').textContent,'Hello, Jun');
 const counter=runs['js-project'];for(let i=0;i<3;i++)counter.document.querySelector('button').handlers.click();assert.equal(counter.document.querySelector('#message').textContent,'You clicked 3 times.');
-function harness(seed={},blocked=false){
+function harness(seed={},blocked=false,url='/#books',offline=false){
+ const location=new URL(url,'https://fnfbranding.com');
+ function changeUrl(state,title,next){location.href=new URL(next,location.href).href;}
+ const history={pushState:changeUrl,replaceState:changeUrl};
  const nodes=new Map(),events={},storage=new Map(Object.entries(seed));
  const node=()=>({innerHTML:'',textContent:'',value:'',style:{},dataset:{},hidden:false,open:false,children:[],scrollTop:0,scrollLeft:0,classList:{add(){},remove(){},toggle(){}},setAttribute(){},getAttribute(){return null;},removeAttribute(){},addEventListener(){},focus(){},scrollIntoView(){},getBoundingClientRect(){return{width:800};},click(){},showModal(){this.open=true;},close(){this.open=false;},replaceChildren(){this.children=[];},append(n){this.children.push(n);},contentWindow:{}});
  const get=s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s);};
- const c=vm.createContext({console,structuredClone,Blob,URL,setTimeout:()=>1,clearTimeout(){},location:{hash:'#books'},localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
+ const c=vm.createContext({console,structuredClone,Blob,URL,setTimeout:()=>1,clearTimeout(){},location,history,localStorage:{getItem:k=>{if(blocked)throw Error();return storage.get(k)||null;},setItem:(k,v)=>{if(blocked)throw Error();storage.set(k,v);}},window:{scrollTo(){},addEventListener:(n,f)=>events[n]=f},document:{title:'',documentElement:{hasAttribute:name=>offline&&name==='data-offline'},body:node(),querySelector:get,querySelectorAll:()=>[],addEventListener:(n,f)=>events[n]=f,createElement:node}});
  for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),c);vm.runInContext(readFileSync('app.js','utf8'),c);
  return{run:s=>vm.runInContext(s,c),get,c,events,storage};
 }
 const h=harness();
 h.c.vendor={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
 h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Start with strategy/);
-assert.ok(h.get('#main').innerHTML.includes('href="#book/typography"'));
+assert.ok(h.get('#main').innerHTML.includes('href="/typography/"'));
+// Every old route must land on a real static page with working lesson links.
+const pages=h.run('[...siteRoutes.byPath.values()]');
+assert.equal(pages.length,6+books.length+41+lessons.length);
+const web=harness({},false,'/?revision=3a089a4b#book/naming');
+assert.equal(web.c.location.href,'https://fnfbranding.com/naming/');
+web.c.vendor=h.c.vendor;
+web.run('Object.assign(libraryCode,vendor)');
+for(const {key,path} of pages){
+ const entry=readFileSync('.'+path+'index.html','utf8');
+ assert.ok(entry.includes('rel="canonical" href="https://fnfbranding.com'+path+'"'),path);
+ if(path!=='/')assert.doesNotMatch(entry,/(?:src|href)="[\w-]+\.(?:css|js)\?/);
+ web.c.location.href='https://fnfbranding.com/?revision=old#'+key;
+ web.run('render()');
+ assert.equal(web.c.location.href,'https://fnfbranding.com'+path,key);
+ assert.equal(web.run('currentPage().key'),key);
+ assert.equal(web.get('link[rel="canonical"]').href,web.c.location.href);
+ const markup=web.get('#main').innerHTML;
+ for(const [,dest] of markup.matchAll(/<a [^>]*?href="([^"]+)"/g)){
+  if(/^https?:/.test(dest))continue;
+  assert.ok(pages.some(p=>p.path===dest),key+' links to '+dest);
+ }
+}
+assert.equal(harness({},false,'/?revision=123&from=class#lesson/hello').c.location.href,'https://fnfbranding.com/html/words/?from=class');
+assert.equal(harness({},false,'/strategy/brief/index.html').run('active.id'),'strategy-brief');
+assert.equal(harness({},false,'/strategy/chapter/brief/').run('active'),null);
+assert.equal(harness({},false,'/naming/recall/#main').run('active.id'),'naming-recall');
+const historyTest=harness({},false,'/naming/');
+function follow(path,extra={}){
+ let prevented=false;
+ const anchor={getAttribute:()=>path,hasAttribute:()=>false};
+ historyTest.events.click({target:{closest:q=>q==='a[href]'?anchor:null},button:0,preventDefault(){prevented=true;},...extra});
+ return prevented;
+}
+for(const extra of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1},{defaultPrevented:true}])assert.equal(follow('/naming/recall/',extra),false);
+for(const href of ['#main','https://example.com/','/vendor/p5-LICENSE.txt','blob:download'])assert.equal(follow(href),false);
+assert.ok(follow('/naming/recall/'));
+assert.equal(historyTest.c.location.pathname,'/naming/recall/');
+assert.equal(historyTest.run('active.id'),'naming-recall');
+historyTest.c.location.pathname='/naming/';
+historyTest.events.popstate();
+assert.equal(historyTest.run('active'),null);
+assert.equal(historyTest.c.document.title,'Naming & Voice / FNF');
+for(const url of ['file:///session-offline.html#book/naming','/session-offline.html#book/naming']){
+ const single=harness({},false,url,true);
+ assert.ok(single.get('#main').innerHTML.includes('href="#lesson/naming-recall"'));
+ single.c.location.hash='#lesson/naming-recall';
+ single.events.hashchange();
+ assert.equal(single.run('active.id'),'naming-recall');
+ assert.equal(single.c.location.pathname,'/session-offline.html');
+}
+console.log('Verified '+pages.length+' direct paths, bookmark migration, history, and offline navigation.');
 const branding=harness();
 branding.run("location.hash='#branding';render()");
-for(const id of ['strategy','color','typography','naming'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
+for(const id of ['strategy','color','typography','naming'])assert.ok(branding.get('#main').innerHTML.includes('href="/'+id+'/"'),id);
 branding.run("location.hash='#branding/typography/brief';render()");
-assert.ok(branding.get('#main').innerHTML.includes('href="#lesson/type-poster"'));
-assert.ok(!branding.get('#main').innerHTML.includes('href="#lesson/type-kerning"'));
+assert.ok(branding.get('#main').innerHTML.includes('href="/typography/poster/"'));
+assert.ok(!branding.get('#main').innerHTML.includes('href="/typography/kerning/"'));
 assert.equal(h.run("ColorChapter.ratio('#000000','#ffffff')"),21);
 assert.equal(h.run("ColorChapter.ratio('#ff0000','#ff0000')"),1);
 assert.ok(h.run("ColorChapter.ratio('#777777','#ffffff')")<4.5);
@@ -184,7 +238,7 @@ visitStrategy('brief');writeBrief('cue','<b>Show the headphones</b>');
 assert.match(previewBrief(),/Audition a track/);assert.match(previewBrief(),/&lt;b&gt;Show the headphones/);
 choose('selected-0');assert.equal(getBrief().promise,'Play your first side.');
 choose('selected-1');assert.equal(getBrief().promise,'Hear both sides on headphones.');
-let briefFile;bs.c.URL={createObjectURL:f=>{briefFile=f;return 'blob:test';},revokeObjectURL(){}};
+let briefFile;bs.c.URL=class extends URL{static createObjectURL(f){briefFile=f;return 'blob:test';}static revokeObjectURL(){}};
 choose('example');const downloaded=await briefFile.text();
 assert.match(downloaded,/Midnight/);assert.match(downloaded,/They expected a live set/);
 assert.match(downloaded,/Hear both sides on headphones/);assert.doesNotMatch(downloaded,/Play your first side/);
@@ -316,7 +370,7 @@ h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
 const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('designDesk(active).mount()')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
-for(const f of ['naming.js','naming-lessons.js','naming.css','strategy.js','strategy-lessons.js','strategy.css','typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
+for(const f of ['routes.js','naming.js','naming-lessons.js','naming.css','strategy.js','strategy-lessons.js','strategy.css','typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
 // Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
 const threeEnv=vm.createContext({console:{warn(){}}});
 vm.runInContext(h.c.vendor.three,threeEnv);

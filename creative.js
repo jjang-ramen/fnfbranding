@@ -26,7 +26,7 @@ books.push({
 });
 
 // The same drawing instructions go into the preview and the downloaded page.
-const libraryPaths={p5:'vendor/p5-1.11.10.min.js',three:'vendor/three-r160.min.js'};
+const libraryPaths={p5:'/vendor/p5-1.11.10.min.js',three:'/vendor/three-r160.min.js'};
 const libraryCode={},pendingLibraries={};
 function loadLibrary(id){
  if(!pendingLibraries[id]){

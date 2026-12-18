@@ -16,9 +16,9 @@ const ShopName=(()=>{
  }
  function controls(action,current){
   const fromBook=read();
-  if(!fromBook&&!current)return '<small class="ct-handoff"><a href="#lesson/naming-choice">Choose a shop name ↗</a></small>';
+  if(!fromBook&&!current)return '<small class="ct-handoff"><a href="'+lessonLink('naming-choice')+'">Choose a shop name ↗</a></small>';
   const name=fromBook||current;
-  return '<div class="ct-handoff"><small><a href="#lesson/naming-choice">Shop name ↗</a> · '+esc(name)+'</small>'+
+  return '<div class="ct-handoff"><small><a href="'+lessonLink('naming-choice')+'">Shop name ↗</a> · '+esc(name)+'</small>'+
    '<div class="ct-buttons">'+(fromBook?action('name','Use my name',current===fromBook):'')+action('sideb','Use Side B',!current)+'</div></div>';
  }
  return {clean,read,width,controls};
@@ -31,12 +31,12 @@ const SideBGuide=(()=>{
  }
  function controls(action){
   const b=read();
-  if(!b)return '<small class="ct-handoff"><a href="#lesson/strategy-brief">Build a Side B brief ↗</a></small>';
+  if(!b)return '<small class="ct-handoff"><a href="'+lessonLink('strategy-brief')+'">Build a Side B brief ↗</a></small>';
   const name=b.brief?'Midnight':'Sunday';
   return `<div class="ct-handoff">
    <small><b>${name}</b> · ${esc(b.audience)}</small>
    ${[b.promise,b.cue].filter(Boolean).map(line=>'<p>'+esc(line)+'</p>').join('')}
-   <div class="ct-buttons">${action('strategy','Use my audience')}<a href="#lesson/strategy-brief">My brief ↗</a></div>
+   <div class="ct-buttons">${action('strategy','Use my audience')}<a href="${lessonLink('strategy-brief')}">My brief ↗</a></div>
   </div>`;
  }
  function apply(state){
@@ -373,7 +373,7 @@ const ColorChapter=(()=>{
   const hslControls=slider('h','Hue',359)+slider('s','Saturation')+slider('l','Lightness');
   switch(n){
    case 1:return [hslControls+target('clue')+'<details><summary>Spin the print</summary>'+target('plate')+slider('turn','Angle',359)+'</details>',target('sample')];
-   case 2:return [slider('tint','Black ↔ white',200)+target('recipe')+'<a href="#lesson/color-dials">Change the starting color ↗</a>',target('steps')+target('mix')];
+   case 2:return [slider('tint','Black ↔ white',200)+target('recipe')+'<a href="'+lessonLink('color-dials')+'">Change the starting color ↗</a>',target('steps')+target('mix')];
    case 3:return [radios('relation',['One hue','Neighbors','Opposites','Triad'])+hslControls+action('vivid','Show vivid colors'),target('wheel')];
    case 4:return [radios('mode',['Screen · RGB','Paper · CMY'])+'<p>Choose which switches to name. Both diagrams change together.</p>'+target('channels')+buttons(action('none','No channels'),action('every','All three'))+target('mixture'),target('lights')];
    case 5:return [radios('fabric',['Yellow samples','Fabric test'])+target('bands'),target('spectrum')];
@@ -392,7 +392,7 @@ const ColorChapter=(()=>{
      buttons(action('timed','Start five-second test'))+
      '<label class="ct-note">First three things they remember<textarea data-ct-note="words" rows="2" maxlength="500" placeholder="In their own words…">'+esc(state.words)+'</textarea></label>'+
      '<label class="ct-note">What did you change after hearing them?<textarea data-ct-note="feedback" rows="2" maxlength="500" placeholder="They noticed the date last, so…">'+esc(state.feedback)+'</textarea></label>'+
-     '<a href="#lesson/color-palette">Edit the palette ↗</a>',target('final')];
+     '<a href="'+lessonLink('color-palette')+'">Edit the palette ↗</a>',target('final')];
   }
  }
  function workbench(l){

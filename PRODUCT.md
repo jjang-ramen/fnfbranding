@@ -10,7 +10,7 @@ Book 06, Brand Strategy, starts the four-book Side B project with four chapters 
 
 Book 07, Color Theory, works without coding. Its four chapters and twelve exercises use the book index, lesson controls and progress system. Color controls replace the source editor and artwork replaces the iframe. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
 
-Book 08, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to all four books at #branding.
+Book 08, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to all four books at /branding/.
 
 Book 09, Naming & Voice, brings an optional strategy brief into a name workshop. The two visits have separate shortlists, test responses and writing guides. The name chosen in exercise 06 is a snapshot. A learner can explicitly apply it in the palette or wordmark exercise, which copies the text while preserving other design decisions. Name testing here is feedback from the learner or reader, with no automated grading or name availability checks.
 
@@ -30,7 +30,7 @@ Each exercise needs an explanation, code guide, prediction, concrete task, hint,
 
 ## Implementation
 
-Buildless HTML/CSS/JavaScript on GitHub Pages, publishing main at the root. curriculum.js contains books and chapters; five lessons-*.js files contain authored exercises. app.js supplies book/chapter/lesson routes, relevant file tabs only, syntax coloring, sandboxed preview and printed output, reset with undo, progress, reflections and downloads. Regenerate session-offline.html after every source change.
+Static HTML/CSS/JavaScript on GitHub Pages, publishing main at the root. routes.js supplies clean paths and preserves legacy bookmarks. Regenerate nested index.html files with node build-pages.mjs after editing routes, the curriculum or the root template. curriculum.js contains books and chapters; five lessons-*.js files contain authored exercises. app.js supplies book/chapter/lesson routes, relevant file tabs only, syntax coloring, sandboxed preview and printed output, reset with undo, progress, reflections and downloads. Regenerate session-offline.html after every source change.
 
 Use fnf-books-v1 for the new course. Leave previous storage keys untouched. Older valid drafts can be copied into Free play from About. Use distinct lesson IDs so previous advanced code cannot appear in a new elementary starter. No server, account, sync, analytics or simulated grading.
 

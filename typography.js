@@ -111,11 +111,11 @@ const TypographyBook=(()=>{
    case 'type-measure':return slider('measure','Line length')+row(action('short','Short'),action('long','Long'))+choice('align','Alignment',['Left','Center'])+note('One ch is the width of the digit 0 in this font. The column stops at the edge of the paper. Choose Focus preview for extra room.');
    case 'type-hierarchy':return choice('order','What stands out?',['All equal','Title first','Time first'])+note('Ask someone to glance at the notice. Which line can they repeat without looking back?');
    case 'type-pairing':return pairedFaces()+row(action('one','Match the title'))+note('The wording, sizes and positions stay fixed. Keep an eye on the time and place as you change the details.');
-   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+ShopName.controls(action,s.shopName)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
+   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+ShopName.controls(action,s.shopName)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="'+lessonLink('type-poster')+'">See it on the poster ↗</a>';
    case 'type-poster':return choice('format','View',['Poster','Ticket'])+choice('priority','Reading order',['Title first','Time first'])+slider('detail','Detail size')+pairedFaces()+
     row(action('palette','Use my colors',!!s.palette),action('house','House colors',!s.palette))+
-    '<small id="ty-color-status" role="status"></small><p><a href="#lesson/type-wordmark">Edit audience and wordmark ↗</a></p><a href="#lesson/color-palette">Make a palette in Color Theory ↗</a>';
-   case 'type-proof':return audienceText()+row(action('look','Show without timer'))+comment('memory','What, when and where did the visitor remember?')+comment('revision','What did you change on the second pass?')+comment('again','What did the visitor recall this time?')+'<a href="#lesson/type-poster">Revise one decision ↗</a>'+row(action('notes','Notes · TXT'));
+    '<small id="ty-color-status" role="status"></small><p><a href="'+lessonLink('type-wordmark')+'">Edit audience and wordmark ↗</a></p><a href="'+lessonLink('color-palette')+'">Make a palette in Color Theory ↗</a>';
+   case 'type-proof':return audienceText()+row(action('look','Show without timer'))+comment('memory','What, when and where did the visitor remember?')+comment('revision','What did you change on the second pass?')+comment('again','What did the visitor recall this time?')+'<a href="'+lessonLink('type-poster')+'">Revise one decision ↗</a>'+row(action('notes','Notes · TXT'));
   }
  }
  function workbench(l){

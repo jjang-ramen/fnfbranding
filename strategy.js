@@ -125,14 +125,14 @@ const StrategyBook=(()=>{
  const help=text=>`<small class="bs-help">${esc(text)}</small>`;
  const group=(title,k,names,n=draft()[k])=>`<div class="bs-choices" role="group" aria-label="${esc(title)}">${label(title)}${row(...names.map((v,i)=>button(k+'-'+i,v,n===i)))}</div>`;
  const field=(k,title,placeholder)=>`<label class="bs-field">${label(title)}<textarea data-bs-field="${k}" rows="3" maxlength="${limits[k]}" placeholder="${esc(placeholder)}">${esc(draft()[k])}</textarea></label>`;
- const link=(id,text)=>`<a class="bs-link" href="#lesson/${id}">${text} ↗</a>`;
+ const link=(id,text)=>`<a class="bs-link" href="${lessonLink(id)}">${text} ↗</a>`;
  function picker(){
   return group('Which visit are you designing for?','selected',['Sunday','Midnight'],state.selected)+
    help(state.selected<0?'You’re previewing Sunday. Pick an audience to use your brief in other books.':'Each audience has its own saved draft. Switch back any time.');
  }
  function controls(){
   const p=project(),s=draft(),d=decisions();
-  const intro=lesson.order>2&&which()!=='brief'?`<div class="bs-context"><a href="#lesson/strategy-audience">${p.name}${state.selected<0?' example':''} ↗</a> · ${p.audience}</div>`:'';
+  const intro=lesson.order>2&&which()!=='brief'?`<div class="bs-context"><a href="${lessonLink('strategy-audience')}">${p.name}${state.selected<0?' example':''} ↗</a> · ${p.audience}</div>`:'';
   return intro+panel();
   function panel(){
    switch(which()){

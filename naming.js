@@ -122,7 +122,7 @@ const NamingBook=(()=>{
  const button=(k,text,on)=>`<button type="button" data-nv="${k}"${on===undefined?'':' aria-pressed="'+!!on+'"'}>${esc(text)}</button>`;
  const row=(...items)=>'<div class="ct-buttons">'+items.join('')+'</div>';
  const hint=t=>`<small class="nv-hint">${esc(t)}</small>`;
- const link=(id,text)=>`<a class="nv-link" href="#lesson/${id}">${esc(text)} ↗</a>`;
+ const link=(id,text)=>`<a class="nv-link" href="${lessonLink(id)}">${esc(text)} ↗</a>`;
  const pick=(k,title,options,selected=draft()[k])=>`<div class="nv-pick" role="group" aria-label="${esc(title)}"><span>${esc(title)}</span>${row(...options.map((text,i)=>button(k+'-'+i,text,selected===i)))}</div>`;
  const abc=()=>pick('slot','Name to try',letters);
  const field=(k,title,placeholder='',value=draft()[k])=>{
