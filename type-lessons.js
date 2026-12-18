@@ -16,7 +16,7 @@ typeStudy(1,'anatomy',{
   intro:"Follow four letters above and below an invisible line.",
   minutes:5,
   explain:"Most letters rest on a baseline. The height of a lowercase x above it is called the x-height. The top of a capital H shows the cap height. A stroke that reaches above the x-height in a b is an ascender. The part of a p below the baseline is a descender.",
-  task:"Find the baseline with your finger before choosing Baseline. Compare X-height with Cap height. Then choose Ascender and Descender to see where b and p reach.",
+  task:"Trace the orange baseline with your finger. Compare X-height with Cap height. Then choose Ascender and Descender to see where b and p reach.",
   predict:"Which of the four letters dips below the line where the others sit?",
   hint:"Follow the straight side of the p all the way down.",
   expected:"The x and the round parts of b and p occupy the same band. The b reaches above it and the p drops below it.",
@@ -34,7 +34,7 @@ typeStudy(1,'styles',{
   hint:"Use the top row as your reference. Look at the thickness of one stroke, then its angle.",
   expected:"The upper row stays regular and upright. Below it, you can change the weight, the style or both while keeping the same words.",
   notice:"Which version sounds most like the title of a live album when you say it?",
-  more:"An italic can be a separate drawing. Look for a change in the shape of a lowercase a or g when you see italic type in a book. Some screens also produce a slant by tilting upright letters."
+  more:"An italic can be a separate drawing. In the serif version of Big Band, watch the a and g as you turn Italic on and off. Some screens also produce a slant by tilting upright letters."
 });
 
 typeStudy(2,'kerning',{
@@ -138,7 +138,7 @@ typeStudy(4,'poster',{
   hint:"Keep the type choices steady while you check both sizes. If you made a palette in Color Theory, try Use my colors last.",
   expected:"The two pieces share a name and type choices. Moving between them reveals where small details lose impact or larger ones compete for space.",
   notice:"What connects these pieces even if you cover the shop name?",
-  more:"Make a quick paper test. Hold an imaginary poster at arm’s length, then bring a ticket close. Say which question each piece should answer first. Use those questions to decide where to put the emphasis."
+  more:"Sketch the design on paper. Hold the poster at arm’s length, then fold the paper down to ticket size and draw the smaller version on the back. Say which question each piece should answer first. Use those questions to decide where to put the emphasis."
 });
 
 typeStudy(4,'proof',{
@@ -146,7 +146,7 @@ typeStudy(4,'proof',{
   intro:"See what a visitor remembers after one glance at your poster.",
   minutes:8,
   explain:"A quick reading test lets you compare the order you intended with what a visitor actually took in. In a group of three, one person designs, one looks and one takes notes. Let the visitor speak before the designer explains.",
-  task:"Run the five-second test. Ask what’s happening, when and where. Write down the answers. Change one decision in 11 and test again. Save the poster as an SVG and your notes as a TXT file.",
+  task:"Start the test when your visitor is ready. Once the poster disappears, ask what’s happening, when and where. Write down the answers. Change one decision in 11 and test again. Save the poster as an SVG and your notes as a TXT file.",
   predict:"Which answer do you expect a visitor to remember first?",
   hint:"Working alone? Take a short break before the test. Write what you remember before you look back at the poster.",
   expected:"You’ll have two sets of observations and one change to compare. The SVG is a graphic you can enlarge. The TXT file keeps your notes as plain text.",

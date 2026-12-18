@@ -42,7 +42,7 @@ const TypographyBook=(()=>{
  }
  const storage='fnf-type-v1';
  const initial={sample:'Rag',guide:0,face:0,bold:0,italic:0,pair:0,gap:8,tracking:0,lower:0,leading:95,measure:28,align:0,order:0,
-  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:16,palette:null,format:0,memory:'',revision:'',again:''};
+  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
  const bounds={guide:[0,4],gap:[-48,24],tracking:[-10,22],leading:[85,205],measure:[12,44],order:[0,2],title:[0,2],body:[0,2],mark:[0,2],spacing:[-8,16],detail:[12,22]};
  const validPalette=p=>Array.isArray(p)&&p.length===3&&p.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c));
  let s,lesson,undo,clock,fromColor;
@@ -159,14 +159,14 @@ const TypographyBook=(()=>{
   </svg>`+note(tips[g]);
  }
  function specimens(){
-  const value=s.sample||'Rag',size=Math.min(22,90/Math.max(1,Array.from(value).length));
+  const value=s.sample||'Rag',size=Math.min(20,90/Math.max(1,Array.from(value).length));
   return families.map((family,i)=>tag(family)+`<div class="ty-specimen" dir="auto" style="font:normal ${size}cqw/1.12 ${font(i)}">${esc(value)}</div>`).join('');
  }
  function compare(label,reference,attempt){
   return '<div class="ty-example">'+tag('Original')+reference+tag(label)+attempt+'</div>';
  }
  function styles(){
-  const text=(bold,italic)=>`<div class="ty-title" style="font-family:${font(s.face)};font-weight:${bold?700:400};font-style:${italic?'italic':'normal'}">Blue Note</div>`;
+  const text=(bold,italic)=>`<div class="ty-title" style="font-family:${font(s.face)};font-weight:${bold?700:400};font-style:${italic?'italic':'normal'}">Big Band</div>`;
   return compare((s.bold?'Bold':'Regular')+(s.italic?' italic':' upright'),text(0,0),text(s.bold,s.italic));
  }
  function pair(){
@@ -238,7 +238,11 @@ const TypographyBook=(()=>{
    case 'type-pairing':return notice(true);
    case 'type-wordmark':return markStudy();
    case 'type-poster':return print(!!s.format);
-   case 'type-proof':return print();
+   case 'type-proof':return `<div class="ty-ready">
+    <strong aria-hidden="true">05</strong><b>Ready for a first look?</b>
+    <p>Ask a visitor to look at the screen. Start when they’re ready. The poster will disappear after five seconds.</p>
+    ${action('start','Start the test')}
+   </div>`;
   }
  }
  function paint(){
@@ -292,7 +296,7 @@ const TypographyBook=(()=>{
   const b=e.target.closest('button[data-ty]');if(!b)return;
   const key=b.dataset.ty,[k,i]=key.split('-');
   if(k==='example'){example();return;}
-  if(k==='look'){test(false);return;}
+  if(k==='start'||k==='look'){test(k==='start');return;}
   if(['poster','ticket','notes'].includes(k)){download(k);return;}
   const presets={rag:{sample:'Rag'},widths:{sample:'iiiWWW'},shape:{sample:'aegR'},zero:{gap:0},open:{tracking:20},close:{tracking:-8},room:{leading:160},tight:{leading:90},short:{measure:14},long:{measure:44},one:{body:s.title},house:{palette:null}};
   if(k==='reset'){

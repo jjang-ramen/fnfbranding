@@ -278,10 +278,9 @@
 .branding-shelf .book{container-type:inline-size;grid-template-columns:34px minmax(0,1fr)}
 .branding-shelf .book-cover{padding:20px 6cqw}
 .branding-shelf .book-top,.branding-shelf .book-spine{border-color:#20251f66}
-.branding-shelf .book h3{font-size:clamp(27px,11.7cqw,63px);letter-spacing:-.056em;min-height:2.35em;line-height:.93}
-.branding-shelf .book-typography h3{font-size:clamp(24px,10.9cqw,59px);min-height:2.52em}
+.branding-shelf.books-shelf .book h3{font-size:clamp(23px,10.55cqw,59px);letter-spacing:-.056em;min-height:2.52em;line-height:.93}
 .branding-shelf .book .ct-flower,.ty-cover{position:absolute;width:24%;right:6%;top:25%;pointer-events:none}
-.ty-cover{width:27%;top:20%}
+.ty-cover{width:23%;top:22%}
 .ty-index .book h3{margin-top:26px}
 .ty-index .ty-cover{top:20%;width:24%}
 .ct-shelves .creative-shelf .book h3{font-size:clamp(30px,3.1vw,46px)}
@@ -302,7 +301,7 @@
  .branding-shelf{grid-template-columns:minmax(0,1fr)}
  .ct-shelves .creative-shelf .book h3{font-size:clamp(30px,10vw,60px)}
  .ct-shelves .creative-shelf .book:after{top:28%;width:min(15%,60px)}
- .branding-shelf .book h3{min-height:0;font-size:clamp(27px,10.8cqw,53px)}
+ .branding-shelf.books-shelf .book h3{min-height:0;font-size:clamp(25px,10.55cqw,53px)}
  .branding-shelf .book .ct-flower,.ty-cover{width:23%;top:25%;max-width:125px}
  .book-page.book-typography .chapter-intro h1{font-size:clamp(38px,13vw,72px)}
  .ty-index .chapter-intro h1{font-size:clamp(42px,13vw,72px)}
@@ -321,18 +320,19 @@
 .ty .ct-tools .ct-note{margin:12px 0}
 .ty .ct-paper{background:#f6f1e6;color:#201f1c}
 .ty .ct-paper #ty-art{position:relative;container-type:inline-size}
+.ty .ct-paper #ty-art:has(.ty-print){margin-block:auto}
 .ty-tag{border-top:1px solid #211e1e;padding:8px 0 4px;color:#842e17;font:12px/1.3 var(--mono)}
 .ty-tag:not(:first-child){margin-top:18px}
-.ty .ct-paper .ty-note{margin-top:22px;line-height:1.55}
+.ty .ct-paper .ty-note{display:block;margin-top:16px;line-height:1.55}
 .ty-specimen{overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.12em}
 .ty-anatomy{display:block;width:100%;margin:16px auto}
 .ty-title{font-size:19cqw;line-height:1.25;white-space:nowrap;letter-spacing:-.045em}
 .ty-track{font:700 16cqw/1.35 var(--sans);white-space:nowrap}
-.ty-pair{font:clamp(78px,33cqw,126px)/1.05 Georgia,"Times New Roman",serif;font-kerning:none;display:flex;justify-content:center}
+.ty-pair{font:clamp(78px,33cqw,126px)/1.12 Georgia,"Times New Roman",serif;font-kerning:none;display:flex;justify-content:center}
 .ty-example>.ty-tag:not(:first-child){margin-top:32px}
 .ty-reading{padding:18px 0 10px}
 .ty-reading p{font:clamp(16px,4.2cqw,22px)/1.4 Georgia,"Times New Roman",serif;text-wrap:wrap;margin:auto;max-width:100%;overflow-wrap:break-word}
-.ty-notice{padding:6%;background:#ffad91;display:flex;flex-direction:column;justify-content:space-between;gap:6cqw;aspect-ratio:1.04}
+.ty-notice{padding:6%;background:#ffad91;display:flex;flex-direction:column;justify-content:space-between;gap:5cqw;aspect-ratio:1.16}
 .ty-disc{width:28%;aspect-ratio:1;border-radius:50%;align-self:end;background:radial-gradient(circle,#ffad91 4%,#211e1e 4% 26%,transparent 26%),repeating-radial-gradient(circle,#211e1e 0 1.5px,transparent 2px 4px)}
 .ty-notice>div:last-child{font-size:6.8cqw;line-height:1.1}
 .ty-notice .ty-loud{font-size:14.5cqw;letter-spacing:-.045em;font-weight:700;line-height:1.04}
@@ -341,7 +341,12 @@
 .ty-spine{padding:2.5% 4%;font-size:clamp(13px,4.5cqw,21px);gap:12px}
 .ty-spine i{width:.7em;aspect-ratio:1;border-radius:50%;margin-left:auto}
 .ty-spine b{font:12px var(--mono)}
-.ty-print{display:block;width:100%;max-height:58dvh;height:auto;margin:auto}
+.ty-ready{display:grid;place-items:center;background:#20251f;color:#f6f1e6;padding:8% 5%;gap:18px;text-align:center}
+.ty-ready strong{display:grid;place-items:center;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffad91 0 48%,transparent 49%),repeating-radial-gradient(circle,#f6f1e6 0 1px,transparent 1px 5px);color:#20251f;font:700 12cqw/1 var(--sans);letter-spacing:-.06em}
+.ty-ready b{font:700 clamp(22px,7cqw,40px)/1 var(--sans);letter-spacing:-.04em}
+.ty-ready p{max-width:29ch;font:14px/1.5 var(--mono)}
+.ty-ready button{font:14px var(--mono);color:#20251f;background:var(--mint);border:none;padding:12px 18px}
+.ty-print{display:block;width:100%;max-height:56dvh;height:auto;margin:auto}
 .ty #ty-dialog{width:min(88vw,65vh,640px);max-height:95dvh;border:0;background:var(--paper);color:var(--black);padding:14px}
 .ty #ty-dialog::backdrop{background:#141712fa}
 .ty #ty-dialog .ty-print{max-height:77dvh}
@@ -1905,7 +1910,7 @@ const TypographyBook=(()=>{
  }
  const storage='fnf-type-v1';
  const initial={sample:'Rag',guide:0,face:0,bold:0,italic:0,pair:0,gap:8,tracking:0,lower:0,leading:95,measure:28,align:0,order:0,
-  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:16,palette:null,format:0,memory:'',revision:'',again:''};
+  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
  const bounds={guide:[0,4],gap:[-48,24],tracking:[-10,22],leading:[85,205],measure:[12,44],order:[0,2],title:[0,2],body:[0,2],mark:[0,2],spacing:[-8,16],detail:[12,22]};
  const validPalette=p=>Array.isArray(p)&&p.length===3&&p.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c));
  let s,lesson,undo,clock,fromColor;
@@ -2022,14 +2027,14 @@ const TypographyBook=(()=>{
   </svg>`+note(tips[g]);
  }
  function specimens(){
-  const value=s.sample||'Rag',size=Math.min(22,90/Math.max(1,Array.from(value).length));
+  const value=s.sample||'Rag',size=Math.min(20,90/Math.max(1,Array.from(value).length));
   return families.map((family,i)=>tag(family)+`<div class="ty-specimen" dir="auto" style="font:normal ${size}cqw/1.12 ${font(i)}">${esc(value)}</div>`).join('');
  }
  function compare(label,reference,attempt){
   return '<div class="ty-example">'+tag('Original')+reference+tag(label)+attempt+'</div>';
  }
  function styles(){
-  const text=(bold,italic)=>`<div class="ty-title" style="font-family:${font(s.face)};font-weight:${bold?700:400};font-style:${italic?'italic':'normal'}">Blue Note</div>`;
+  const text=(bold,italic)=>`<div class="ty-title" style="font-family:${font(s.face)};font-weight:${bold?700:400};font-style:${italic?'italic':'normal'}">Big Band</div>`;
   return compare((s.bold?'Bold':'Regular')+(s.italic?' italic':' upright'),text(0,0),text(s.bold,s.italic));
  }
  function pair(){
@@ -2101,7 +2106,11 @@ const TypographyBook=(()=>{
    case 'type-pairing':return notice(true);
    case 'type-wordmark':return markStudy();
    case 'type-poster':return print(!!s.format);
-   case 'type-proof':return print();
+   case 'type-proof':return `<div class="ty-ready">
+    <strong aria-hidden="true">05</strong><b>Ready for a first look?</b>
+    <p>Ask a visitor to look at the screen. Start when they’re ready. The poster will disappear after five seconds.</p>
+    ${action('start','Start the test')}
+   </div>`;
   }
  }
  function paint(){
@@ -2155,7 +2164,7 @@ const TypographyBook=(()=>{
   const b=e.target.closest('button[data-ty]');if(!b)return;
   const key=b.dataset.ty,[k,i]=key.split('-');
   if(k==='example'){example();return;}
-  if(k==='look'){test(false);return;}
+  if(k==='start'||k==='look'){test(k==='start');return;}
   if(['poster','ticket','notes'].includes(k)){download(k);return;}
   const presets={rag:{sample:'Rag'},widths:{sample:'iiiWWW'},shape:{sample:'aegR'},zero:{gap:0},open:{tracking:20},close:{tracking:-8},room:{leading:160},tight:{leading:90},short:{measure:14},long:{measure:44},one:{body:s.title},house:{palette:null}};
   if(k==='reset'){
@@ -2204,7 +2213,7 @@ typeStudy(1,'anatomy',{
   intro:"Follow four letters above and below an invisible line.",
   minutes:5,
   explain:"Most letters rest on a baseline. The height of a lowercase x above it is called the x-height. The top of a capital H shows the cap height. A stroke that reaches above the x-height in a b is an ascender. The part of a p below the baseline is a descender.",
-  task:"Find the baseline with your finger before choosing Baseline. Compare X-height with Cap height. Then choose Ascender and Descender to see where b and p reach.",
+  task:"Trace the orange baseline with your finger. Compare X-height with Cap height. Then choose Ascender and Descender to see where b and p reach.",
   predict:"Which of the four letters dips below the line where the others sit?",
   hint:"Follow the straight side of the p all the way down.",
   expected:"The x and the round parts of b and p occupy the same band. The b reaches above it and the p drops below it.",
@@ -2222,7 +2231,7 @@ typeStudy(1,'styles',{
   hint:"Use the top row as your reference. Look at the thickness of one stroke, then its angle.",
   expected:"The upper row stays regular and upright. Below it, you can change the weight, the style or both while keeping the same words.",
   notice:"Which version sounds most like the title of a live album when you say it?",
-  more:"An italic can be a separate drawing. Look for a change in the shape of a lowercase a or g when you see italic type in a book. Some screens also produce a slant by tilting upright letters."
+  more:"An italic can be a separate drawing. In the serif version of Big Band, watch the a and g as you turn Italic on and off. Some screens also produce a slant by tilting upright letters."
 });
 
 typeStudy(2,'kerning',{
@@ -2326,7 +2335,7 @@ typeStudy(4,'poster',{
   hint:"Keep the type choices steady while you check both sizes. If you made a palette in Color Theory, try Use my colors last.",
   expected:"The two pieces share a name and type choices. Moving between them reveals where small details lose impact or larger ones compete for space.",
   notice:"What connects these pieces even if you cover the shop name?",
-  more:"Make a quick paper test. Hold an imaginary poster at arm’s length, then bring a ticket close. Say which question each piece should answer first. Use those questions to decide where to put the emphasis."
+  more:"Sketch the design on paper. Hold the poster at arm’s length, then fold the paper down to ticket size and draw the smaller version on the back. Say which question each piece should answer first. Use those questions to decide where to put the emphasis."
 });
 
 typeStudy(4,'proof',{
@@ -2334,7 +2343,7 @@ typeStudy(4,'proof',{
   intro:"See what a visitor remembers after one glance at your poster.",
   minutes:8,
   explain:"A quick reading test lets you compare the order you intended with what a visitor actually took in. In a group of three, one person designs, one looks and one takes notes. Let the visitor speak before the designer explains.",
-  task:"Run the five-second test. Ask what’s happening, when and where. Write down the answers. Change one decision in 11 and test again. Save the poster as an SVG and your notes as a TXT file.",
+  task:"Start the test when your visitor is ready. Once the poster disappears, ask what’s happening, when and where. Write down the answers. Change one decision in 11 and test again. Save the poster as an SVG and your notes as a TXT file.",
   predict:"Which answer do you expect a visitor to remember first?",
   hint:"Working alone? Take a short break before the test. Write what you remember before you look back at the poster.",
   expected:"You’ll have two sets of observations and one change to compare. The SVG is a graphic you can enlarge. The TXT file keeps your notes as plain text.",
