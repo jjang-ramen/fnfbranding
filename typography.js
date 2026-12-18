@@ -1,8 +1,8 @@
 'use strict';
-// Book 07 shares the lesson desk, progress and navigation with the rest of FNF.
+// Book 08 shares the lesson desk, progress and navigation with the rest of FNF.
 const TypographyBook=(()=>{
  const book={
-  id:'typography',number:'07',name:'Typography',file:'',tagline:'Give a record shop a voice in type.',
+  id:'typography',number:'08',name:'Typography',file:'',tagline:'Give a record shop a voice in type.',
   description:'Look closely at letters, tune the gaps between them and decide what someone should read first. Finish with a poster and ticket for Side B, a neighborhood record shop.',
   prerequisite:'Start here with no design or coding experience. You can bring a palette from Color Theory or use the colors in this book.',
   outcome:'Take home a poster, a ticket and notes from a five-second reading test.',
@@ -104,7 +104,7 @@ const TypographyBook=(()=>{
    case 'type-measure':return slider('measure','Line length')+row(action('short','Short'),action('long','Long'))+choice('align','Alignment',['Left','Center'])+note('One ch is the width of the digit 0 in this font. The column stops at the edge of the paper. Choose Focus preview for extra room.');
    case 'type-hierarchy':return choice('order','What stands out?',['All equal','Title first','Time first'])+note('Ask someone to glance at the notice. Which line can they repeat without looking back?');
    case 'type-pairing':return pairedFaces()+row(action('one','Match the title'))+note('The wording, sizes and positions stay fixed. Keep an eye on the time and place as you change the details.');
-   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
+   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
    case 'type-poster':return choice('format','View',['Poster','Ticket'])+choice('priority','Reading order',['Title first','Time first'])+slider('detail','Detail size')+pairedFaces()+
     row(action('palette','Use my colors',!!s.palette),action('house','House colors',!s.palette))+
     '<small id="ty-color-status" role="status"></small><p><a href="#lesson/type-wordmark">Edit audience and wordmark ↗</a></p><a href="#lesson/color-palette">Make a palette in Color Theory ↗</a>';
@@ -303,6 +303,7 @@ const TypographyBook=(()=>{
    undo={};for(const field of lesson.fields){undo[field]=s[field];s[field]=initial[field];}
    notify('Starter restored. Undo reset is below the controls.');
   }else if(k==='undo'&&undo){Object.assign(s,undo);undo=null;}
+  else if(k==='strategy')SideBGuide.apply(s);
   else if(k==='palette'){
    const incoming=read('fnf-color-v1').palette;
    if(!validPalette(incoming)){

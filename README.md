@@ -1,8 +1,10 @@
-# FNF Branding / seven beginner books
+# FNF Branding / eight beginner books
 
-The Branding shelf at #branding links to Color Theory and Typography. Book 06 shares the shelf, chapter filters, progress, notes and exercise desk with the coding books. Legacy #branding/color links open the matching overview or chapter. Four chapters contain 12 interactive exercises, a Side B record shop brief, contrast proofs, a blind critique view, and SVG and text exports. The book files color.js and color.css also ship in the offline edition. Color controls, notes and one alternate palette use fnf-color-v1 in this browser.
+The Branding shelf at #branding links to Brand Strategy, Color Theory and Typography. Book 06 at #book/strategy has four chapters with 12 exercises on audience discovery, positioning, personality and testing. Side B’s Sunday and Midnight drafts, including the chosen promise and the reader’s response, live in fnf-strategy-v1. Exercise 12 prepares a printable brief and a plain text download. Color Theory and Typography can read the brief and adopt the audience on request without replacing the current design. All three books also work independently.
 
-Book 07 at #book/typography introduces letterforms, spacing and reading order in four chapters of three exercises each. Side B's wordmark travels to a poster and a ticket. Exercise 11 can copy the three swatches from Color Theory. It never writes to that book. Exercise 12 includes a timed or untimed review, two sets of notes, SVG artwork and text export. The desk saves these choices in fnf-type-v1. System serif, sans serif and monospace fonts keep the book available offline. SVG text stays editable and can vary by device.
+Book 07, Color Theory, shares the shelf, chapter filters, progress, notes and exercise desk with the coding books. Legacy #branding/color links open the matching overview or chapter. Four chapters contain 12 interactive exercises, a Side B record shop brief, contrast proofs, a blind critique view, and SVG and text exports. The book files color.js and color.css also ship in the offline edition. Color controls, notes and one alternate palette use fnf-color-v1 in this browser.
+
+Book 08 at #book/typography introduces letterforms, spacing and reading order in four chapters of three exercises each. Side B's wordmark travels to a poster and a ticket. Exercise 11 can copy the three swatches from Color Theory. It never writes to that book. Exercise 12 includes a timed or untimed review, two sets of notes, SVG artwork and text export. The desk saves these choices in fnf-type-v1. System serif, sans serif and monospace fonts keep the book available offline. SVG text stays editable and can vary by device.
 
 The coding course has 101 exercises in 25 chapters across HTML (20 / 5), CSS (25 / 6), JavaScript (24 / 6), p5.js (16 / 4) and Three.js (16 / 4). Each book starts at its fundamentals and builds a sequence of prerequisites. All exercises remain open for revisiting.
 
@@ -13,6 +15,7 @@ Each exercise includes an explanation, a new-code guide, a prediction prompt, a 
 - curriculum.js: book/chapter metadata, lesson helper, two original image fixtures.
 - lessons-html.js, lessons-css.js, lessons-js.js: authored exercise data and code.
 - creative.js, lessons-p5.js and lessons-three.js supply the creative books and their runtime. The desk gradually hands setup code to Three.js learners.
+- strategy.js, strategy-lessons.js and strategy.css provide the project data, controls, live brief, print styling and handoff.
 - typography.js, type-lessons.js and typography.css supply the type studio, its lesson records and the accompanying visual studies.
 - app.js: routes, book navigation, editor, sandbox, console output, drafts, export.
 - styles.css: the existing coding-desk design with book and output views.

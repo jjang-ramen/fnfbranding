@@ -6,9 +6,11 @@ A self-guided design playground for complete beginners. Web design is split into
 
 ## Branding
 
-Book 06, Color Theory, works without coding. Its four chapters and twelve exercises use the book index, lesson controls and progress system. Color controls replace the source editor and artwork replaces the iframe. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
+Book 06, Brand Strategy, starts the three-book Side B project with four chapters and twelve exercises. Two audiences keep independent drafts. The learner chooses a visitor, compares alternatives, tests a promise and hands off a design brief. Keep visitor replies labeled as fictional or supplied by a reader. Preserve user-authored text as plain text, and keep the handoff to either design book optional.
 
-Book 07, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to both books at #branding.
+Book 07, Color Theory, works without coding. Its four chapters and twelve exercises use the book index, lesson controls and progress system. Color controls replace the source editor and artwork replaces the iframe. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
+
+Book 08, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to all three books at #branding.
 
 ## Learning contract
 

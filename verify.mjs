@@ -1,14 +1,14 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','color.js','typography.js','type-lessons.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','strategy.js','strategy-lessons.js','color.js','typography.js','type-lessons.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
-assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','color','typography']);
-assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12,12]);
-assert.equal(books.reduce((count,b)=>count+b.chapters.length,0),33);
-assert.equal(new Set(lessons.map(l=>l.id)).size,125);
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','strategy','color','typography']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12,12,12]);
+assert.equal(books.reduce((count,b)=>count+b.chapters.length,0),37);
+assert.equal(new Set(lessons.map(l=>l.id)).size,137);
 const typeLessons=lessons.filter(l=>l.book==='typography');
 assert.deepEqual(typeLessons.map(l=>l.id),['families','anatomy','styles','kerning','tracking','leading','measure','hierarchy','pairing','wordmark','poster','proof'].map(id=>'type-'+id));
 assert.ok(typeLessons.every(l=>l.mode==='typography'));
@@ -17,7 +17,7 @@ for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.bo
  l.introduces.forEach(c=>seen.add(c));
  for(const key of ['title','intro','explain','task','hint','predict','expected','notice'])assert.ok(typeof l[key]==='string'&&l[key].trim().length>0,`${l.id}: ${key}`);
  assert.ok(b.chapters.some(c=>c.id===l.chapter),l.id);
- if(l.mode==='color'||l.mode==='typography'){assert.ok(l.more&&l.panel&&l.label,l.id);assert.deepEqual(l.files,[]);continue;}
+ if(['strategy','color','typography'].includes(l.mode)){assert.ok(l.more&&l.panel&&l.label,l.id);assert.deepEqual(l.files,[]);continue;}
  assert.ok(l.guide.length>0);
  for(const[from]of l.change.replacements||[[l.change.from,l.change.to]])assert.ok(l[l.change.file].includes(from),`${l.id}: suggested edit not found`);
  assert.doesNotThrow(()=>new vm.Script(l.js),l.id);
@@ -68,11 +68,11 @@ function harness(seed={},blocked=false){
 }
 const h=harness();
 h.c.vendor={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
-h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Explore color/);
+h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Start with strategy/);
 assert.ok(h.get('#main').innerHTML.includes('href="#book/typography"'));
 const branding=harness();
 branding.run("location.hash='#branding';render()");
-for(const id of ['color','typography'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
+for(const id of ['strategy','color','typography'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
 branding.run("location.hash='#branding/typography/brief';render()");
 assert.ok(branding.get('#main').innerHTML.includes('href="#lesson/type-poster"'));
 assert.ok(!branding.get('#main').innerHTML.includes('href="#lesson/type-kerning"'));
@@ -144,6 +144,60 @@ assert.equal(savedColor().words,'Bright, busy, bold');
 testColor.run("location.hash='#books';render()");
 assert.ok(testColor.get('#main').innerHTML.includes('Creative coding'));
 // Exercise the type desk through the same delegated events used by the controls.
+// Exercise the two audience drafts, anonymous test card, export and both optional handoffs.
+const bs=harness({'fnf-strategy-v1':'{"selected":9,"drafts":[{"feature":8},null]}'});
+const eventsFor=(selector)=>{
+ const e={};bs.get(selector).addEventListener=(name,fn)=>{e[name]=fn;};return e;
+};
+const strategyEvents=eventsFor('.bs'),paletteEvents=eventsFor('.ct'),markEvents=eventsFor('.ty');
+const visitDesk=id=>bs.run("location.hash='#lesson/"+id+"';render()");
+const visitStrategy=id=>visitDesk('strategy-'+id);
+const push=(events,dataset)=>events.click({target:{closest:()=>({dataset,isConnected:true})}});
+const choose=value=>push(strategyEvents,{bs:value});
+const writeBrief=(field,value)=>strategyEvents.input({target:{dataset:{bsField:field},value}});
+const getBrief=()=>bs.run('StrategyBook.getBrief()');
+const previewBrief=()=>bs.get('#bs-result').innerHTML;
+const savedDesk=key=>JSON.parse(bs.storage.get(key));
+assert.equal(getBrief(),null);
+visitStrategy('reputation');choose('example');assert.match(previewBrief(),/pass a test/);
+choose('reply-1');assert.doesNotMatch(previewBrief(),/pass a test/);choose('example');assert.match(previewBrief(),/go back together/);
+visitStrategy('listening');choose('note-1');assert.match(previewBrief(),/camera could/);choose('example');assert.match(previewBrief(),/phone/);
+visitStrategy('audience');choose('selected-0');
+visitStrategy('promise');writeBrief('custom','Play your first side.');assert.equal(getBrief().promise,'Play your first side.');
+visitStrategy('audience');choose('selected-1');assert.equal(getBrief().brief,1);
+visitStrategy('alternatives');choose('alt-1');assert.equal(getBrief().alternative,'Ask another DJ');
+visitStrategy('difference');choose('feature-1');choose('example');assert.match(previewBrief(),/fits tonight/);
+writeBrief('reason','Audition a track before the set.');
+visitStrategy('promise');writeBrief('custom','Play two tracks <here> & go');assert.match(previewBrief(),/&lt;here&gt; &amp; go/);
+choose('reset');assert.doesNotMatch(previewBrief(),/Play two tracks/);choose('undo');assert.match(previewBrief(),/Play two tracks/);
+visitStrategy('personality');choose('trait-2');assert.equal(getBrief().trait,'Playful');
+visitStrategy('voice');writeBrief('message','Last one left the building.');assert.match(previewBrief(),/Last one/);
+visitStrategy('journey');choose('stop-2');choose('fix-0');assert.match(previewBrief(),/lost time/);choose('fix-1');assert.match(previewBrief(),/in time/);
+visitStrategy('test');choose('example');assert.ok(bs.get('#bs-dialog').open);
+assert.doesNotMatch(bs.get('#bs-card').innerHTML,/Side B|Midnight|DJs looking/);
+assert.match(bs.get('#bs-card').innerHTML,/Play two tracks/);writeBrief('recall','They expected a live set.');
+visitStrategy('revision');writeBrief('revision','Hear both sides on headphones.');choose('keep-1');
+assert.equal(getBrief().promise,'Hear both sides on headphones.');
+visitStrategy('brief');writeBrief('cue','<b>Show the headphones</b>');
+assert.match(previewBrief(),/Audition a track/);assert.match(previewBrief(),/&lt;b&gt;Show the headphones/);
+choose('selected-0');assert.equal(getBrief().promise,'Play your first side.');
+choose('selected-1');assert.equal(getBrief().promise,'Hear both sides on headphones.');
+let briefFile;bs.c.URL={createObjectURL:f=>{briefFile=f;return 'blob:test';},revokeObjectURL(){}};
+choose('example');const downloaded=await briefFile.text();
+assert.match(downloaded,/Midnight/);assert.match(downloaded,/They expected a live set/);
+assert.match(downloaded,/Hear both sides on headphones/);assert.doesNotMatch(downloaded,/Play your first side/);
+const afterReload=harness(Object.fromEntries(bs.storage));
+assert.equal(afterReload.run('StrategyBook.getBrief().cue'),'<b>Show the headphones</b>');
+const blockedBrief=harness({},true);blockedBrief.run("location.hash='#lesson/strategy-brief';render()");
+assert.match(blockedBrief.get('#bs-save').textContent,/In memory/);
+visitDesk('color-palette');assert.match(bs.get('#main').innerHTML,/&lt;b&gt;Show the headphones/);
+const priorPalette=savedDesk('fnf-color-v1');assert.equal(priorPalette.brief,0);
+push(paletteEvents,{ct:'strategy'});
+assert.deepEqual(savedDesk('fnf-color-v1'),{...priorPalette,brief:1});
+visitDesk('type-wordmark');push(markEvents,{ty:'caps'});
+const priorType=savedDesk('fnf-type-v1');assert.equal(priorType.brief,0);push(markEvents,{ty:'strategy'});
+assert.deepEqual(savedDesk('fnf-type-v1'),{...priorType,brief:1});
+assert.equal(getBrief().promise,'Hear both sides on headphones.');
 const typeLab=harness({'fnf-type-v1':'{malformed'}),typeEvents={};
 typeLab.get('.ty').addEventListener=(name,fn)=>{typeEvents[name]=fn;};
 const visitType=id=>typeLab.run("location.hash='#lesson/type-"+id+"';render()");
@@ -182,15 +236,16 @@ const noTypeStorage=harness({},true);
 noTypeStorage.run("location.hash='#lesson/type-poster';render()");
 assert.match(noTypeStorage.get('#ty-art').innerHTML,/<svg\b/);
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
-for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(l.mode==='color'||l.mode==='typography'){
- const typography=l.mode==='typography';
- assert.ok(html.includes(typography?'Type controls':'Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
+for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(['strategy','color','typography'].includes(l.mode)){
+ const typography=l.mode==='typography',strategy=l.mode==='strategy';
+ assert.ok(html.includes(strategy?'Strategy controls':typography?'Type controls':'Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
  assert.ok(html.includes('Mark as tried')&&html.includes('Your turn'));
  if(typography){
   assert.ok(h.get('#ty-art').innerHTML.length>0,l.id);
   assert.doesNotMatch(h.get('#ty-art').innerHTML,/\b(?:NaN|undefined)\b/,l.id);
  }
- h.run(typography?'TypographyBook.example()':'ColorChapter.example()');
+ if(strategy){assert.ok(h.get('#bs-result').innerHTML.length>0);assert.doesNotMatch(h.get('#bs-result').innerHTML,/\b(?:NaN|undefined)\b/,l.id);}
+ if(l.id!=='strategy-brief')h.run(strategy?'StrategyBook.example()':typography?'TypographyBook.example()':'ColorChapter.example()');
  continue;
 }assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
@@ -208,7 +263,7 @@ h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
 const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('designDesk(active).mount()')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
-for(const f of ['typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
+for(const f of ['strategy.js','strategy-lessons.js','strategy.css','typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
 // Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
 const threeEnv=vm.createContext({console:{warn(){}}});
 vm.runInContext(h.c.vendor.three,threeEnv);
@@ -247,4 +302,4 @@ for(const lesson of lessons.filter(l=>['p5','three'].includes(l.book))){
  }
 }
 assert.ok(offline.includes('p5.js v1.11.10')&&offline.includes('Three.js Authors'));
-console.log('Passed: 7 books / 33 chapters / 125 exercises; color and typography interactions; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
+console.log('Passed: 8 books / 37 chapters / 137 exercises; strategy, color and typography interactions; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');

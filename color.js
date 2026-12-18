@@ -1,8 +1,32 @@
 'use strict';
+// Both design desks can borrow a Side B audience without changing the strategy.
+const SideBGuide=(()=>{
+ function read(){
+  const b=typeof StrategyBook==='undefined'?null:StrategyBook.getBrief();
+  return b&&(b.brief===0||b.brief===1)?b:null;
+ }
+ function controls(action){
+  const b=read();
+  if(!b)return '<small class="ct-handoff"><a href="#lesson/strategy-brief">Build a Side B brief ↗</a></small>';
+  const name=b.brief?'Midnight':'Sunday';
+  return `<div class="ct-handoff">
+   <small><b>${name}</b> · ${esc(b.audience)}</small>
+   ${[b.promise,b.cue].filter(Boolean).map(line=>'<p>'+esc(line)+'</p>').join('')}
+   <div class="ct-buttons">${action('strategy','Use my audience')}<a href="#lesson/strategy-brief">My brief ↗</a></div>
+  </div>`;
+ }
+ function apply(state){
+  const b=read();
+  if(!b)return;
+  state.brief=b.brief;
+  notify((b.brief?'Midnight':'Sunday')+' audience selected.');
+ }
+ return {controls,apply};
+})();
 const ColorChapter=(()=>{
  const key='fnf-color-v1';
  const book={
-  id:'color',name:'Color Theory',number:'06',file:'',tagline:'Build a palette for a record shop.',
+  id:'color',name:'Color Theory',number:'07',file:'',tagline:'Build a palette for a record shop.',
   description:'Explore how color works, how we see it and how artists use it. Then give Side B, an independent record shop, a visual identity of its own.',
   prerequisite:'No coding or design experience needed. Use the color controls to experiment. Bring a friend for the last exercise, or try it on your own.',
   outcome:'A record sleeve, a ticket and a palette you can explain and download.',
@@ -333,7 +357,7 @@ const ColorChapter=(()=>{
    case 8:return [slider('amount','Orange area',90,5)+buttons(...[10,50,80].map(n=>action('portion-'+n,n+'%')))+target('shares'),target('area')];
    case 9:return [radios('story',['Pair 01','Pair 02','Pair 03'])+target('flip')+target('pair')+buttons(action('pin','Pin B as A'))+caption('Change B, then bring it into 10 with Use my sleeve.'),target('posters')];
    case 10:return [
-    radios('brief',['Sunday','Midnight','Archive'])+target('briefcopy')+
+    radios('brief',['Sunday','Midnight','Archive'])+target('briefcopy')+SideBGuide.controls(action)+
      buttons(action('starter','Use brief colors'),action('carry','Use my wheel'),action('sleeve','Use my sleeve'),action('exchange','Swap paper & ink'))+
      pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B')),
      target('identity')+target('compare')];
@@ -396,8 +420,9 @@ const ColorChapter=(()=>{
   const [paper,ink,accent]=p;
   return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text><circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
  }
+ const eventDay=()=>state.brief===1?20:21;
  function identity(p){
-  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>21 June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
+  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>${eventDay()} June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
  }
  function wheel(){
   const colors=family(),r=state.relation,angles=offsets[r].map(n=>(n+state.h)%360);
@@ -515,15 +540,15 @@ const ColorChapter=(()=>{
     caption(changed.length?'Changed in B · '+changed.join(' / '):'Both versions match. Try changing just the accent.')+ticketPair(s.alt,p):caption('Save A to compare it with your next edit.'));
  }
  function ticketPair(...colors){
-  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>Side B</b><i style="background:${accent}"></i><span>21 JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
+  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>Side B</b><i style="background:${accent}"></i><span>${eventDay()} JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
  }
  function checkProof(s){
   const p=s.practice?['#faf4e9','#22202d','#efe6d8']:s.palette;
   const [paper,ink,accent]=s.gray?p.map(neutral):p;
   const date=s.inkDate?ink:accent,doors=s.plainDoors?paper:accent;
   put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>Side B / Listening room</b>
-    <span>1 &nbsp; 21 June · Available</span>
-    <span style="color:${date}">2 &nbsp; 22 June · Sold out <i style="background:${accent}"></i></span>
+    <span>1 &nbsp; ${eventDay()} June · Available</span>
+    <span style="color:${date}">2 &nbsp; ${eventDay()+1} June · Sold out <i style="background:${accent}"></i></span>
     <span style="background:${doors}">3 &nbsp; Doors open 15 minutes early</span></div>`);
   const pairs=[[1,0],[s.inkDate?1:2,0],[1,s.plainDoors?0:2]];
   const role=['paper','ink','accent'];
@@ -650,6 +675,7 @@ const ColorChapter=(()=>{
    if(id==='field'){s.link=0;guess=null;}
    if(id==='practice')Object.assign(s,{gray:0,inkDate:0,plainDoors:0});
   }
+  else if(id==='strategy'){SideBGuide.apply(s);group='brief';}
   else if(id==='guess'){guess=Number(n);s.link=1;group='link';}
   else if(id==='channel'){s.channels^=1<<Number(n);group='channels';}
   else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;if(id==='link')guess=null;}

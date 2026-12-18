@@ -21,6 +21,12 @@
 .ct-tools p,.ct-tools summary,.ct-tools a{font-size:15px;margin:16px 0}
 .ct-tools summary{cursor:pointer;color:var(--lime);font:13px var(--mono);text-decoration:underline}
 .ct-tools details{border-top:1px solid #507066;margin-top:22px}
+.ct-tools .ct-handoff{margin:12px 0 20px;overflow-wrap:anywhere}
+.ct-tools div.ct-handoff{padding-left:13px;border-left:2px solid var(--mint)}
+.ct-tools .ct-handoff small{color:var(--lime)}
+.ct-tools .ct-handoff p{font-size:14px;margin:6px 0}
+.ct-tools .ct-handoff .ct-buttons{align-items:center;gap:12px;margin:10px 0 0}
+.ct-tools .ct-handoff a{font:13px var(--mono);margin:0;color:var(--mint)}
 #ct-plate{max-width:205px;margin:14px auto}
 .ct-tools .ct-flower{isolation:isolate}
 .ct-tools .ct-flower g{isolation:isolate}
