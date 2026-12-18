@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#25382c">
-<meta name="description" content="Explore Brand Strategy, Color Theory, Typography and five coding books. Learn HTML, CSS, JavaScript, p5.js and Three.js from the very beginning with explained code, live previews, and printed output.">
+<meta name="description" content="Explore Brand Strategy, Color Theory, Typography, Naming &amp; Voice and five coding books. Learn HTML, CSS, JavaScript, p5.js and Three.js from the very beginning with explained code, live previews, and printed output.">
 <title>FNF — A little room to experiment</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2325382c'/%3E%3Ctext x='7' y='43' font-family='Arial' font-weight='bold' font-size='35' fill='%23d8e69b'%3Efnf%3C/text%3E%3C/svg%3E">
 
@@ -184,6 +184,12 @@
 .ct-identity{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;align-items:stretch}
 .ct-ticket{border:1px solid;padding:10%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font:clamp(10px,1vw,17px)/1.2 var(--mono)}
 .ct-ticket b{font:800 clamp(24px,3.1vw,56px)/1 var(--sans);letter-spacing:-.085em}
+.ct-ticket.ct-named{container-type:inline-size;min-width:0;gap:4px}
+.ct .ct-identity .ct-ticket.ct-named b,.ct #ct-dialog .ct-ticket.ct-named b{
+ font-size:clamp(11px,calc(192cqw / var(--ct-units)),30cqw);
+ letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere
+}
+.ct-stub b,.ct-proof b{overflow-wrap:anywhere}
 .ct-ticket i{height:24%;border-radius:50%}
 .ct-ticket strong{padding-top:10%;border-top:1px dashed}
 .ct-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -345,6 +351,8 @@
 .ty-sign,.ty-spine{display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .ty-sign{font-size:20cqw;min-height:42cqw}
 .ty-spine{padding:2.5% 4%;font-size:clamp(13px,4.5cqw,21px);gap:12px}
+.ty-sign span{font-size:min(1em,90cqw / var(--mark-width))}
+.ty-spine span{font-size:min(1em,(90cqw - 84px) / var(--mark-width))}
 .ty-spine i{width:.7em;aspect-ratio:1;border-radius:50%;margin-left:auto}
 .ty-spine b{font:12px var(--mono)}
 .ty-ready{display:grid;place-items:center;background:#20251f;color:#f6f1e6;padding:8% 5%;gap:18px;text-align:center}
@@ -467,12 +475,114 @@
  .bs .bs-brief .bs-kicker{font-size:10pt}
  .bs .bs-brief .bs-line p{font-size:11pt}
 }
+
+/* Book 09 and a four-volume branding shelf. */
+@media(min-width:801px){
+ .books-shelf.branding-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1180px){
+ .books-shelf.branding-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.branding-shelf .book-naming.book{--voice-paper:#97e2c5;background:var(--voice-paper)}
+.branding-shelf .book-naming.book:hover{--voice-paper:#aff5da}
+.branding-shelf.books-shelf .book-naming h3{font-size:clamp(21px,10.2cqw,51px);min-height:2.6em}
+.nv-cover{position:absolute;top:calc(73px + 1cqw);right:5cqw;width:min(21cqw,110px);pointer-events:none}
+@container(max-width:320px){
+ .branding-shelf .book .nv-cover{width:17cqw}
+ .branding-shelf .book .ty-cover{width:19cqw}
+}
+@media(max-width:800px){
+ .branding-shelf.books-shelf .book-naming h3{min-height:0}
+}
+.book-page.book-naming .chapter-intro h1{font-size:clamp(53px,7vw,94px);text-wrap:balance}
+.book-naming .code-guide p{font:15px/1.65 var(--sans);margin-top:12px}
+.nv{--navy:#233377;--cream:#ffefbb;--cyan:#97e2c5;--red:#ff936f;--sheet:#f7f2e7}
+.nv .ct-tools,.nv .ct-paper,#nv-card{overflow-wrap:anywhere}
+.nv .ct-paper{background:var(--sheet);color:var(--black)}
+.nv .ct-tools .nv-hint{color:#c5d8c7;font:13px/1.55 var(--mono);max-width:48ch;margin-block:12px}
+.nv .nv-context{color:var(--mint);font:13px/1.5 var(--mono);margin:0 0 18px;padding:0 0 15px;border-bottom:1px solid #507066}
+.nv .ct-tools a{font:13px/1.5 var(--mono);color:var(--lime);display:inline-block;margin:7px 0}
+.nv .nv-context a{margin:0}
+.nv .nv-links{display:grid;justify-items:start}
+.nv-pick>span,.nv-field>span{font:13px/1.5 var(--mono);color:var(--lime);display:block;margin-bottom:8px}
+.nv .nv-pick .ct-buttons{margin:0 0 16px}
+.nv .nv-pick button{min-width:43px}
+.nv .bench-actions button:first-child{background:var(--mint);color:var(--code)}
+.nv .bench-actions button:first-child:hover{background:#e2ffeb}
+.nv .nv-field{display:block;margin:15px 0}
+.nv-field :is(input,textarea){display:block;resize:vertical;border-radius:0;border:1px solid #74947f;background:transparent;padding:10px 12px;color:var(--ink);width:100%;font:17px/1.4 var(--sans)}
+.nv-field input{font-size:21px}
+.nv-field :is(input,textarea)::placeholder{opacity:1;color:#a9beaf}
+.nv-field :is(input,textarea):focus-visible,.nv .ct-slider input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.nv .ct-slider{margin-block:28px 20px}
+.nv .ct-slider input{background-image:linear-gradient(to right,transparent 49.8%,var(--code) 49.8% 50.2%,transparent 50.2%),linear-gradient(to right,var(--cyan),var(--cream),var(--red))}
+.nv-choice{color:var(--mint);font:14px/1.5 var(--mono);border-block:1px solid #507066;padding:14px 0}
+.nv .nv-tag,.nv .nv-entry{font:clamp(12px,3cqw,15px)/1.4 var(--mono);letter-spacing:0}
+.nv .nv-line{padding:14px 0;border-top:1px solid}
+.nv .nv-line p{font:clamp(17px,4.6cqw,24px)/1.27 var(--sans);letter-spacing:-.018em;margin-top:7px}
+.nv .nv-print{background:var(--cyan);padding:clamp(15px,5cqw,29px);margin-block-end:14px}
+.nv .nv-print.nv-coral{background:#ffb69d}
+.nv .nv-print.nv-ink{background:var(--navy);color:var(--cream)}
+.nv .nv-print h2{font:700 clamp(21px,6.3cqw,34px)/1.08 var(--sans);letter-spacing:-.04em;margin-top:10px;text-wrap:pretty}
+.nv-sign{display:block;width:100%;height:auto;margin:0 auto 20px}
+.nv-mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--black);padding:3px;position:relative;margin:13px 0 18px}
+.nv-mix div{display:grid;background:#eee7d6;text-align:center}
+.nv-mix span{font:700 clamp(16px,5.1cqw,32px)/1.1 var(--sans);padding:.55em .1em;letter-spacing:-.04em;color:#736e68}
+.nv-mix span:nth-child(2){color:var(--black);background:var(--cyan);border-block:1px solid}
+.nv-mix span:first-child{box-shadow:inset 0 14px 18px #40301722}
+.nv-mix span:last-child{box-shadow:inset 0 -14px 18px #40301722}
+.nv-set{display:grid;gap:8px;margin-block:12px 20px}
+.nv-sleeve{display:grid;align-items:center;grid-template-columns:10% minmax(0,1fr) 19%;gap:3%;padding:3% 4%;min-height:24cqw;--stock:#acb8ff;background:var(--stock);border:1px solid}
+.nv-sleeve span{font:13px var(--mono);align-self:start}
+.nv-sleeve b{font-size:clamp(18px,6.7cqw,41px);line-height:1.02;letter-spacing:-.052em}
+.nv-sleeve:nth-child(2){--stock:var(--red)}
+.nv-sleeve:nth-child(3){--stock:var(--cyan)}
+.nv-sleeve i,.nv-record{border-radius:50%;aspect-ratio:1;background:radial-gradient(circle,var(--black) 0 5%,var(--stock) 5.5% 28%,transparent 29%),repeating-radial-gradient(circle,var(--black) 0 3px,#585e52 3px 4px)}
+.nv-sleeve.nv-current{box-shadow:inset 0 0 0 3px var(--black)}
+.nv-bubbles{display:grid;gap:10px;margin-bottom:20px}
+.nv-bubbles p{padding:15px 18px;background:#d5dccf;border-radius:23px 23px 23px 0;max-width:90%;width:fit-content;font:clamp(18px,4.8cqw,24px)/1.25 var(--sans);margin:0}
+.nv-bubbles p:nth-child(2){background:var(--navy);color:var(--sheet);justify-self:end;border-radius:23px 23px 0 23px}
+.nv-receipt{width:69%;margin:8px auto 22px;padding:13px 17px 15px;text-align:center;background:#fffefa;box-shadow:1px 2px 5px #2223;transform:rotate(-2deg)}
+.nv-receipt strong{display:block;font-size:clamp(15px,4cqw,22px);line-height:1.15;padding:1px 0 6px;margin-bottom:6px;border-bottom:1px dashed}
+.nv-receipt .nv-entry{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.nv-receipt i{display:block;height:18px;margin:7px 5% 0;background:repeating-linear-gradient(to right,#171819 0 1px,transparent 1px 3px,#171819 3px 6px,transparent 6px 7px,#171819 7px 9px,transparent 9px 12px)}
+.nv-counter,.nv-text,.nv-poster{padding:6%;background:var(--navy);color:var(--cream);margin-bottom:16px}
+.nv-counter i{display:block;font:700 36cqw/.7 Georgia,serif;color:var(--cyan);height:14cqw;margin-top:9cqw}
+.nv-counter h2,.nv-poster h2{font:700 clamp(23px,7.2cqw,42px)/1.06 var(--sans);letter-spacing:-.042em;text-wrap:pretty}
+.nv-counter b{display:block;font:13px var(--mono);border-top:1px solid;padding-top:10px;margin-top:19px}
+.nv-text{background:var(--black);color:var(--sheet)}
+.nv-wave{height:25cqw;display:flex;align-items:center;gap:1%;color:var(--cyan);margin:8px 0}
+.nv-wave i{flex:1;background:currentColor}
+.nv-text p{font-size:clamp(20px,6.5cqw,38px);line-height:1.15;letter-spacing:-.03em}
+.nv-poster{--stock:var(--cyan);color:var(--black);background:var(--stock)}
+.nv-late{--stock:var(--red)}
+.nv-record{width:27%;margin:0 0 5% auto}
+.nv-poster h2{margin-bottom:20px}
+.nv-poster .nv-tag:last-child{border-top:1px solid;padding-top:9px}
+.nv-guide{padding:5%;border:2px solid}
+.nv-guide>h2{font-size:clamp(28px,9cqw,48px);margin:12px 0}
+.nv-guide .nv-line p{font-size:clamp(16px,4cqw,20px)}
+.nv-guide .nv-line:nth-child(3){background:var(--cyan);padding:12px}
+#nv-dialog{background:var(--sheet);color:var(--black);container-type:inline-size;border:0;width:min(92vw,600px);max-height:94dvh;padding:clamp(14px,3vw,28px)}
+#nv-dialog::backdrop{background:#141712}
+#nv-dialog form{text-align:right;margin-top:14px}
+#nv-dialog button{background:var(--black);color:var(--sheet);border:none;font:14px/1.4 var(--mono);padding:10px 14px}
+#nv-dialog button:focus-visible,#nv-dialog input:focus-visible{outline-color:var(--navy)}
+#nv-dialog .nv-field span,#nv-dialog .nv-field input{color:var(--black);border-color:var(--black)}
+#nv-dialog .nv-field input::placeholder{color:#757369}
+#nv-dialog .nv-reveal{display:grid;align-items:center;text-align:center;font-weight:700;line-height:1;letter-spacing:-.04em;font-size:clamp(28px,11cqw,64px);min-height:230px;padding:10% 4%;color:var(--cream);background:var(--navy)}
+@media(max-width:720px){
+ .book-page.book-naming .chapter-intro h1{font-size:clamp(42px,12vw,70px)}
+ .book-naming .chapter-switch{gap:7px;min-width:0;padding-inline:9px}
+ .nv .ct-tools,.nv .ct-paper{overflow:visible}
+ .nv .bench-actions button{min-height:36px}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a href="#home" class="wordmark" aria-label="FNF Branding home">fnf<span class="wordmark-dot">.</span><span class="wordmark-label">A design<br>playground</span></a>
-<nav aria-label="Main navigation"><a href="#branding" data-nav="branding">Branding</a><a href="#books" data-nav="books">Books <span class="nav-count">8</span></a><a href="#playground" data-nav="playground">Free play</a><a href="#about" data-nav="about">About</a></nav>
+<nav aria-label="Main navigation"><a href="#branding" data-nav="branding">Branding</a><a href="#books" data-nav="books">Books <span class="nav-count">9</span></a><a href="#playground" data-nav="playground">Free play</a><a href="#about" data-nav="about">About</a></nav>
 <a href="#lesson/html-words" class="header-start">Start with HTML</a>
 </header>
 <main id="main" tabindex="-1"></main>
@@ -1446,8 +1556,8 @@ const StrategyBook=(()=>{
     case 'revision':return field('revision','Try one change',d.original)+row(button('keep-0','Keep original',!s.keep||!s.revision.trim()),button('keep-1','Use revision',s.keep&&!!s.revision.trim()))+
      help('Say each version out loud. Keep the one your shop can deliver. Your original stays here for comparison.')+link('strategy-test','Repeat the test');
     case 'brief':return picker()+field('cue','One instruction for a designer',d.cue)+
-     help('A blank instruction uses the example. In either design exercise choose Use my audience to bring in the selected visitor.')+
-     `<div class="bs-next">${link('color-palette','Try it in Color Theory')}${link('type-wordmark','Try it in Typography')}</div>`;
+     help('A blank instruction uses the example. In Naming & Voice, choose Use my brief. In Color Theory or Typography, choose Use my audience.')+
+     `<div class="bs-next">${link('naming-mixer','Find a name for this audience')}${link('color-palette','Try it in Color Theory')}${link('type-wordmark','Try it in Typography')}</div>`;
    }
   }
  }
@@ -1817,6 +1927,30 @@ strategyStudy(4,'brief',{
 });
 
 'use strict';
+// Color and type borrow a name only when the learner selects it.
+const ShopName=(()=>{
+ let pen;
+ function clean(v){
+  if(typeof v!=='string')return '';
+  const line=v.replace(/[\u0000-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff]/gu,' ').replace(/\s+/gu,' ').trim();
+  return Array.from(line).slice(0,24).join('').trim();
+ }
+ const read=()=>typeof NamingBook==='undefined'?'':clean(NamingBook.getName());
+ function width(text,family,weight){
+  if(pen===undefined)pen=document.createElement('canvas').getContext?.('2d')||null;
+  if(!pen)return Array.from(text).length;
+  pen.font=(weight||400)+' 100px '+family;
+  return pen.measureText(text).width/100;
+ }
+ function controls(action,current){
+  const fromBook=read();
+  if(!fromBook&&!current)return '<small class="ct-handoff"><a href="#lesson/naming-choice">Choose a shop name ↗</a></small>';
+  const name=fromBook||current;
+  return '<div class="ct-handoff"><small><a href="#lesson/naming-choice">Shop name ↗</a> · '+esc(name)+'</small>'+
+   '<div class="ct-buttons">'+(fromBook?action('name','Use my name',current===fromBook):'')+action('sideb','Use Side B',!current)+'</div></div>';
+ }
+ return {clean,read,width,controls};
+})();
 // Both design desks can borrow a Side B audience without changing the strategy.
 const SideBGuide=(()=>{
  function read(){
@@ -2048,7 +2182,7 @@ const ColorChapter=(()=>{
   explain:"Pick a brief, a short description of the visitor and what the shop wants them to do. Paper covers the main surface. Ink carries words and lines. Accent marks a detail that repeats on the record sleeve and the ticket. The three jobs link the two pieces.",
   task:"Choose an audience and a starting palette. Save A. Change just the accent in B by clicking its swatch or typing a hex code. Compare the sleeve and ticket at both sizes. Keep your preferred version as B.",
   predict:"Should someone notice the name, the door time or the edition number first?",
-  hint:"Use my sleeve brings in B from 09. Use my wheel brings in 03. If you prefer the saved one, choose Swap A and B. The next exercise uses B.",
+  hint:"Use my sleeve brings in B from 09. Use my wheel brings in 03. If you saved a name in Naming & Voice, try Use my name. The next exercise uses B.",
   expected:"The comparison names which roles changed. Changing only the accent updates the record, dot and ticket stamp while the lettering stays fixed.",
   notice:"What makes these pieces look like they came from the same shop when the name is too small to read?",
   more:"Choosing another brief changes the audience and the ticket time. Your colors stay yours until you pick a starting palette. Save A stores colors so you can compare both versions on the same brief.",
@@ -2056,7 +2190,7 @@ const ColorChapter=(()=>{
   panel:"Brand palette",
   label:"Try the archive brief",
   preset:{"brief":2,"palette":["#d4e0cb","#193d35","#856541"]},
-  fields:["brief","palette","alt"]
+  fields:["brief","palette","alt","shopName"]
  });
  study(4,'contrast',{
   title:"Read the fine print",
@@ -2101,7 +2235,7 @@ const ColorChapter=(()=>{
  const defaults={
   h:15,s:85,l:52,tint:36,relation:1,mode:0,channels:7,joined:0,fabric:0,day:0,
   level:128,desat:0,field:0,link:0,amount:35,bare:0,story:2,swap:0,pinned:0,pinSwap:0,
-  brief:0,palette:sets[0],alt:null,reason:'',words:'',feedback:'',gray:0,turn:0,
+  brief:0,palette:sets[0],alt:null,shopName:'',reason:'',words:'',feedback:'',gray:0,turn:0,
   practice:0,inkDate:0,plainDoors:0
  };
  let state,canSave=true;
@@ -2118,6 +2252,7 @@ const ColorChapter=(()=>{
     if(typeof defaults[k]==='number'&&Number.isInteger(d[k])&&d[k]>=(k==='amount'?5:0)&&d[k]<=(max[k]??1))state[k]=d[k];
     if(typeof defaults[k]==='string'&&typeof d[k]==='string')state[k]=d[k].slice(0,500);
    }
+   state.shopName=ShopName.clean(d.shopName);
    if(paletteOK(d.palette))state.palette=d.palette;
    if(paletteOK(d.alt))state.alt=d.alt;
   }catch{canSave=false;}
@@ -2177,7 +2312,7 @@ const ColorChapter=(()=>{
    case 10:return [
     radios('brief',['Sunday','Midnight','Archive'])+target('briefcopy')+SideBGuide.controls(action)+
      buttons(action('starter','Use brief colors'),action('carry','Use my wheel'),action('sleeve','Use my sleeve'),action('exchange','Swap paper & ink'))+
-     pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B')),
+     pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B'))+ShopName.controls(action,state.shopName),
      target('identity')+target('compare')];
    case 11:return [radios('practice',['My palette','Faded example'])+target('proofTools')+buttons(action('gray','Toggle grayscale'),action('inkDate','Use ink for dates'),action('plainDoors','Move doors to paper'))+target('proofHint'),target('proof')+target('checks')];
    case 12:return [target('briefcopy')+
@@ -2234,13 +2369,29 @@ const ColorChapter=(()=>{
   }
   refresh();notify('Starter restored. Undo reset is available below the controls.');
  }
- function sleeve(p){
+ const shop=()=>state.shopName||'Side B';
+ const markWidth=text=>Math.max(.1,ShopName.width(text,'Arial, sans-serif',900));
+ // Bound editable SVG text even if another machine substitutes a wider font.
+ function lettering(text,x,y,maxWidth,maxSize){
+  const width=markWidth(text),size=Math.min(maxSize,maxWidth/width);
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size.toFixed(2)+'" font-weight="900" textLength="'+(size*width).toFixed(2)+'" lengthAdjust="spacingAndGlyphs">'+esc(text)+'</text>';
+ }
+ function sleeveName(text){
+  if(text==='Side B')return '<text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text>';
+  if(markWidth(text)<11)return lettering(text,18,91,321,93);
+  const letters=Array.from(text),half=Math.ceil(letters.length/2);
+  const gap=letters.findIndex((c,i)=>c===' '&&Math.abs(i-half)<=3);
+  const cut=gap<0?half:gap;
+  return lettering(letters.slice(0,cut).join('').trim(),18,51,321,45)+
+   lettering(letters.slice(cut).join('').trim(),18,99,360,45);
+ }
+ function sleeve(p,name=shop()){
   const [paper,ink,accent]=p;
-  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text><circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
+  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="${esc(name)} record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif">${sleeveName(name)}<circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">${name==='Side B'?'SB—':''}001 / 33⅓</text></g></g></svg>`;
  }
  const eventDay=()=>state.brief===1?20:21;
  function identity(p){
-  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>${eventDay()} June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
+  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket${state.shopName?' ct-named':''}" style="background:${p[0]};color:${p[1]};border-color:${p[1]};--ct-units:${markWidth(shop())}"><b>${esc(shop())}</b><span>Listening room<br>${eventDay()} June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
  }
  function wheel(){
   const colors=family(),r=state.relation,angles=offsets[r].map(n=>(n+state.h)%360);
@@ -2343,7 +2494,7 @@ const ColorChapter=(()=>{
  function soundStudy(s){
   const p=currentSleeve(),pinned=pairing(s.pinned,s.pinSwap);
   put('pair',row(p));
-  put('posters','<div class="ct-labels"><span>A · Pinned</span><span>B · Current</span></div><div class="ct-duo ct-gap">'+sleeve(pinned)+sleeve(p)+'</div>'+
+  put('posters','<div class="ct-labels"><span>A · Pinned</span><span>B · Current</span></div><div class="ct-duo ct-gap">'+sleeve(pinned,'Side B')+sleeve(p,'Side B')+'</div>'+
    caption(p.join()===pinned.join()?'The sleeves match. Change B to give it a different sound.':'Which one would you play at midnight?'));
   put('flip',action('swap','Exchange background and type',s.swap));
  }
@@ -2358,13 +2509,13 @@ const ColorChapter=(()=>{
     caption(changed.length?'Changed in B · '+changed.join(' / '):'Both versions match. Try changing just the accent.')+ticketPair(s.alt,p):caption('Save A to compare it with your next edit.'));
  }
  function ticketPair(...colors){
-  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>Side B</b><i style="background:${accent}"></i><span>${eventDay()} JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
+  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>${esc(shop())}</b><i style="background:${accent}"></i><span>${eventDay()} JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
  }
  function checkProof(s){
   const p=s.practice?['#faf4e9','#22202d','#efe6d8']:s.palette;
   const [paper,ink,accent]=s.gray?p.map(neutral):p;
   const date=s.inkDate?ink:accent,doors=s.plainDoors?paper:accent;
-  put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>Side B / Listening room</b>
+  put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>${esc(shop())} / Listening room</b>
     <span>1 &nbsp; ${eventDay()} June · Available</span>
     <span style="color:${date}">2 &nbsp; ${eventDay()+1} June · Sold out <i style="background:${accent}"></i></span>
     <span style="background:${doors}">3 &nbsp; Doors open 15 minutes early</span></div>`);
@@ -2461,9 +2612,9 @@ const ColorChapter=(()=>{
   const [paper,ink,accent]=state.palette;
   const roles=['Paper','Ink','Accent'];
   const brief=briefs[state.brief];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><rect width="1200" height="720" fill="#f6f2e7"/><g transform="translate(60 60) scale(1.5)"><rect width="400" height="400" fill="${paper}"/>${sleeve(state.palette).replace('<svg ','<svg width="400" height="400" ')}</g><g font-family="Arial,sans-serif" fill="#20251f"><text x="720" y="114" font-size="42" font-weight="bold">Side B</text><text x="720" y="160" font-size="24">${brief[0]} / Color study</text>${state.palette.map((c,i)=>`<rect x="720" y="${210+i*132}" width="100" height="100" fill="${c}"/><text x="850" y="${245+i*132}" font-size="24">${roles[i]}</text><text x="850" y="${285+i*132}" font-family="monospace" font-size="32">${c.toUpperCase()}</text>`).join('')}<text x="720" y="650" font-size="20">Ink on paper · ${(Math.floor(ratio(paper,ink)*100)/100).toFixed(2)} to 1</text></g></svg>`;
-  const report=['Side B',...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','First impressions',state.words,'','Feedback and changes',state.feedback].join('\n');
-  const a=document.createElement('a');a.download=notes?'side-b-notes.txt':'side-b-palette.svg';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><rect width="1200" height="720" fill="#f6f2e7"/><g transform="translate(60 60) scale(1.5)"><rect width="400" height="400" fill="${paper}"/>${sleeve(state.palette).replace('<svg ','<svg width="400" height="400" ')}</g><g font-family="Arial,sans-serif" fill="#20251f">${lettering(shop(),720,114,420,42)}<text x="720" y="160" font-size="24">${brief[0]} / Color study</text>${state.palette.map((c,i)=>`<rect x="720" y="${210+i*132}" width="100" height="100" fill="${c}"/><text x="850" y="${245+i*132}" font-size="24">${roles[i]}</text><text x="850" y="${285+i*132}" font-family="monospace" font-size="32">${c.toUpperCase()}</text>`).join('')}<text x="720" y="650" font-size="20">Ink on paper · ${(Math.floor(ratio(paper,ink)*100)/100).toFixed(2)} to 1</text></g></svg>`;
+  const report=[shop(),...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','First impressions',state.words,'','Feedback and changes',state.feedback].join('\n');
+  const a=document.createElement('a');a.download=(state.shopName?'shop':'side-b')+(notes?'-notes.txt':'-palette.svg');
   const url=URL.createObjectURL(new Blob([notes?report:svg],{type:notes?'text/plain;charset=utf-8':'image/svg+xml;charset=utf-8'}));
   a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
@@ -2494,6 +2645,14 @@ const ColorChapter=(()=>{
    if(id==='practice')Object.assign(s,{gray:0,inkDate:0,plainDoors:0});
   }
   else if(id==='strategy'){SideBGuide.apply(s);group='brief';}
+  else if(id==='name'||id==='sideb'){
+   const candidate=id==='name'?ShopName.read():'';
+   if(id==='name'&&!candidate)return;
+   s.shopName=candidate;
+   refresh();
+   $('[data-ct="'+id+'"]')?.focus({preventScroll:true});
+   return;
+  }
   else if(id==='guess'){guess=Number(n);s.link=1;group='link';}
   else if(id==='channel'){s.channels^=1<<Number(n);group='channels';}
   else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;if(id==='link')guess=null;}
@@ -2563,7 +2722,7 @@ const TypographyBook=(()=>{
   measure:['Line length','Try short lines',{measure:15},'presentation',['measure','align']],
   hierarchy:['Reading order','Lead with the time',{order:2},'readers',['order']],
   pairing:['Type pairing','Try a serif title',{title:0,body:1},'basics',['title','body']],
-  wordmark:['Shop name','Try a bold wordmark',{mark:1,heavy:1,caps:1,spacing:-4},'basics',['brief','mark','heavy','caps','spacing']],
+  wordmark:['Shop name','Try a bold wordmark',{mark:1,heavy:1,caps:1,spacing:-4},'basics',['brief','shopName','mark','heavy','caps','spacing']],
   poster:['Event design','Try the ticket',{format:1},'readers',['priority','title','body','detail','palette','format']],
   proof:['Visitor test','Five-second test',{},'readers',['memory','revision','again']]
  };
@@ -2573,7 +2732,7 @@ const TypographyBook=(()=>{
  }
  const storage='fnf-type-v1';
  const initial={sample:'Rag',guide:0,face:0,bold:0,italic:0,pair:0,gap:8,tracking:0,lower:0,leading:95,measure:28,align:0,order:0,
-  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
+  title:1,body:1,brief:0,shopName:'',mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
  const bounds={guide:[0,4],gap:[-48,24],tracking:[-10,22],leading:[85,205],measure:[12,44],order:[0,2],title:[0,2],body:[0,2],mark:[0,2],spacing:[-8,16],detail:[12,22]};
  const validPalette=p=>Array.isArray(p)&&p.length===3&&p.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c));
  let s,lesson,undo,clock,fromColor;
@@ -2587,6 +2746,7 @@ const TypographyBook=(()=>{
    if(typeof initial[k]==='string'&&typeof v==='string')out[k]=v.slice(0,k==='sample'?12:600);
    if(typeof initial[k]==='number'&&Number.isInteger(v)&&v>=min&&v<=max)out[k]=v;
   }
+  out.shopName=ShopName.clean(data.shopName);
   if(validPalette(data.palette))out.palette=data.palette;
   return out;
  }
@@ -2602,7 +2762,13 @@ const TypographyBook=(()=>{
  const time=['10 AM','12 AM'];
  const day=['SUN 21 JUN','SAT 20 JUN'];
  const audience=['Sunday · Welcome someone buying a record for the first time.','Midnight · Help a DJ spot a limited release before the doors open.'];
- const word=()=>s.caps?'SIDE B':'Side B';
+ const shopName=()=>s.shopName||'Side B';
+ const word=()=>s.caps?shopName().toUpperCase():shopName();
+ // Reserve the widest setting so the size stays steady while learners adjust tracking.
+ function markWidth(){
+  const name=word();
+  return ShopName.width(name,faces[s.mark],s.heavy?700:400)+Array.from(name).length*bounds.spacing[1]/100+.2;
+ }
  const colors=()=>s.palette||(s.brief?['#251937','#fff2c8','#ff6747']:['#ffdb93','#24201f','#e7461c']);
  const action=(name,text,pressed)=>`<button type="button" data-ty="${name}"${pressed===undefined?'':' aria-pressed="'+!!pressed+'"'}>${text}</button>`;
  const row=(...items)=>'<div class="ct-buttons">'+items.join('')+'</div>';
@@ -2635,7 +2801,7 @@ const TypographyBook=(()=>{
    case 'type-measure':return slider('measure','Line length')+row(action('short','Short'),action('long','Long'))+choice('align','Alignment',['Left','Center'])+note('One ch is the width of the digit 0 in this font. The column stops at the edge of the paper. Choose Focus preview for extra room.');
    case 'type-hierarchy':return choice('order','What stands out?',['All equal','Title first','Time first'])+note('Ask someone to glance at the notice. Which line can they repeat without looking back?');
    case 'type-pairing':return pairedFaces()+row(action('one','Match the title'))+note('The wording, sizes and positions stay fixed. Keep an eye on the time and place as you change the details.');
-   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
+   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+ShopName.controls(action,s.shopName)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
    case 'type-poster':return choice('format','View',['Poster','Ticket'])+choice('priority','Reading order',['Title first','Time first'])+slider('detail','Detail size')+pairedFaces()+
     row(action('palette','Use my colors',!!s.palette),action('house','House colors',!s.palette))+
     '<small id="ty-color-status" role="status"></small><p><a href="#lesson/type-wordmark">Edit audience and wordmark ↗</a></p><a href="#lesson/color-palette">Make a palette in Color Theory ↗</a>';
@@ -2724,19 +2890,22 @@ const TypographyBook=(()=>{
   </div>`+note(pairing?families[title]+' title / '+families[details]+' details':['One size, one weight','Title first','Time first'][emphasis]);
  }
  function markStudy(){
-  const mark=`<span style="font-family:${font(s.mark)};font-weight:${s.heavy?700:400};letter-spacing:${s.spacing/100}em">${word()}</span>`;
+  const mark=`<span dir="auto" style="--mark-width:${markWidth()};font-family:${font(s.mark)};font-weight:${s.heavy?700:400};letter-spacing:${s.spacing/100}em">${esc(word())}</span>`;
   const [bg,ink,accent]=colors();
   return tag('Shop sign')+`<div class="ty-sign" style="background:${bg};color:${ink}">${mark}</div>`+
-   tag('Record spine')+`<div class="ty-spine" style="background:${ink};color:${bg}">${mark}<i style="background:${accent}"></i><b>SB—007</b></div>`+
+   tag('Record spine')+`<div class="ty-spine" style="background:${ink};color:${bg}">${mark}<i style="background:${accent}"></i><b>${s.shopName?'№ 007':'SB—007'}</b></div>`+
    note('Same name, same spacing. Read the spine from an arm’s length away.');
  }
  // Separate SVG layouts keep the ticket and the full-size poster usable away from the desk.
- function print(ticket=false){
+ function print(ticket=false,clipId='ty-window'){
   const [paper,ink,accent]=colors(),i=s.brief;
   const w=ticket?532:432,h=ticket?214:550;
-  const title=tone[i],when=time[i],date=day[i],venue='Side B / Room 2';
+  const title=tone[i],when=time[i],date=day[i],venue=shopName()+' / Room 2';
+  const location=s.shopName?'Listening room 2':venue;
   const type=(text,x,y,size,family,weight=400,extra='')=>`<text x="${x}" y="${y}" font-family="${font(family)}" font-size="${size}" font-weight="${weight}" fill="${ink}" ${extra}>${esc(text)}</text>`;
-  const shop=type(word(),20,ticket?35:47,ticket?25:36,s.mark,s.heavy?700:400,'letter-spacing="'+(s.spacing/100)+'em"');
+  const width=markWidth(),showLabel=!ticket&&width*36<=260;
+  const size=Math.min(ticket?25:36,(ticket?352:384)/width);
+  const shop=type(word(),20,ticket?35:47,size,s.mark,s.heavy?700:400,'letter-spacing="'+(s.spacing/100)+'em"');
   const line=(y,x)=>`<path stroke="${ink}" stroke-width="1.5" d="M20 ${y}H${x}"/>`;
   const vinyl=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${accent}"/>${Array.from({length:9},(_,n)=>`<circle r="${r*(.42+.06*n)}" fill="none" stroke="${ink}" stroke-width="${n%3===0?2.7:1}"/>`).join('')}<circle r="${r*.32}" fill="${ink}"/><circle r="${r*.058}" fill="${paper}"/></g>`;
   const headline=s.priority?when:title,secondary=s.priority?title:when;
@@ -2745,16 +2914,16 @@ const TypographyBook=(()=>{
   const data=ticket?
    shop+line(46,377)+type(headline,18,111,large*.88,mainFace,700)+
    type(secondary,20,149,27,secondFace,700)+line(162,377)+
-   type(date,20,193,s.detail*.84,s.body)+type(venue,377,193,s.detail*.84,s.body,400,'text-anchor="end"')+
+   type(date,20,193,s.detail*.84,s.body)+type(location,377,193,s.detail*.84,s.body,400,'text-anchor="end"')+
    `<path stroke="${ink}" stroke-dasharray="6 5" d="M396 0V214"/>`+
    vinyl(464,85,53)+type('ADMIT ONE',464,176,15,2,700,'text-anchor="middle"')+type('№ 013',464,196,12,2,400,'text-anchor="middle"'):
-   shop+type('LISTENING ROOM',412,42,14,2,700,'text-anchor="end"')+line(62,412)+
+   shop+(showLabel?type('LISTENING ROOM',412,42,14,2,700,'text-anchor="end"'):'')+line(62,412)+
    type(headline,18,152,large,mainFace,700)+
-   `<defs><clipPath id="ty-window"><rect x="20" y="175" width="392" height="230"/></clipPath></defs>
-   <g clip-path="url(#ty-window)">${vinyl(95,275,192)}${vinyl(345,323,163)}</g>`+
+   `<defs><clipPath id="${clipId}"><rect x="20" y="175" width="392" height="230"/></clipPath></defs>
+   <g clip-path="url(#${clipId})">${vinyl(95,275,192)}${vinyl(345,323,163)}</g>`+
    type(secondary,18,470,s.priority?45:60,secondFace,700)+line(489,412)+
-   type(date,20,524,s.detail,s.body)+type(venue,412,524,s.detail,s.body,400,'text-anchor="end"');
-  return `<svg class="ty-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}, ${date}, ${when}, ${venue}"><rect width="100%" height="100%" fill="${paper}"/>${data}</svg>`;
+   type(date,20,524,s.detail,s.body)+type(location,412,524,s.detail,s.body,400,'text-anchor="end"');
+  return `<svg class="ty-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}, ${date}, ${when}, ${esc(venue)}"><rect width="100%" height="100%" fill="${paper}"/>${data}</svg>`;
  }
  function renderArt(){
   switch(lesson.id){
@@ -2790,7 +2959,7 @@ const TypographyBook=(()=>{
  function test(timed){
   clearTimeout(clock);
   const dialog=$('#ty-dialog'),art=$('#ty-test');
-  art.innerHTML=print().replaceAll('ty-window','ty-test-window');
+  art.innerHTML=print(false,'ty-test-window');
   dialog.showModal();
   if(timed)clock=setTimeout(()=>{
    if(dialog.isConnected&&dialog.open)art.innerHTML='<div class="ct-memory"><b>What did you see?</b><p>What’s happening? When is it? Where would you go?</p></div>';
@@ -2802,13 +2971,13 @@ const TypographyBook=(()=>{
  }
  function download(which){
   const notes=which==='notes';
-  const text=['Side B / Typography',audience[s.brief],tone[s.brief]+' · '+day[s.brief]+' · '+time[s.brief]+' · Side B / Room 2','',
+  const text=[shopName()+' / Typography',audience[s.brief],tone[s.brief]+' · '+day[s.brief]+' · '+time[s.brief]+' · '+shopName()+' / Room 2','',
    'Wordmark · '+word()+' / '+families[s.mark]+(s.heavy?' bold':' regular')+' / '+s.spacing+' hundredths of an em',
    'Title · '+families[s.title],'Details · '+families[s.body]+' / '+s.detail+' px on poster',s.priority?'Time first':'Title first',
    'Paper / ink / accent · '+colors().join(' / '),'','First look',s.memory,'','One revision',s.revision,'','Second look',s.again].join('\n');
   const blob=new Blob([notes?text:print(which==='ticket')],{type:notes?'text/plain;charset=utf-8':'image/svg+xml;charset=utf-8'});
   const a=document.createElement('a'),url=URL.createObjectURL(blob);
-  a.href=url;a.download='side-b-'+which+(notes?'.txt':'.svg');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  a.href=url;a.download=(s.shopName?'fnf-':'side-b-')+which+(notes?'.txt':'.svg');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function adjust(e){
   const el=e.target,k=el.dataset.tyInput;
@@ -2835,6 +3004,11 @@ const TypographyBook=(()=>{
    notify('Starter restored. Undo reset is below the controls.');
   }else if(k==='undo'&&undo){Object.assign(s,undo);undo=null;}
   else if(k==='strategy')SideBGuide.apply(s);
+  else if(k==='name'){
+   const name=ShopName.read();
+   if(!name){notify('Choose a name in Naming & Voice first.');return;}
+   s.shopName=name;
+  }else if(k==='sideb')s.shopName='';
   else if(k==='palette'){
    const incoming=read('fnf-color-v1').palette;
    if(!validPalette(incoming)){
@@ -2981,7 +3155,7 @@ typeStudy(4,'wordmark',{
   intro:"Make a record shop name recognizable at two very different sizes.",
   minutes:8,
   explain:"A wordmark is a distinctive way of setting a name so people can recognize it again. Side B is a record shop. Sunday welcomes first-time visitors. Midnight is for DJs. Picture one of those visitors scanning a shelf of records.",
-  task:"Pick an audience. Choose a family for Side B. Try Bold, then Capitals, one change at a time. Adjust Letter spacing while you watch the small record spine.",
+  task:"Pick an audience. Keep Side B or choose Use my name if you saved one in Naming & Voice. Try each family, then Bold and Capitals. Adjust Letter spacing while watching the record spine.",
   predict:"Which detail of the large name will be hardest to see on the spine?",
   hint:"Cover the large version. Check whether you can still separate the letters and see the space before B.",
   expected:"The same choices appear at both sizes. A gap that looks generous on a large sign can become hard to see on a spine.",
@@ -3013,6 +3187,562 @@ typeStudy(4,'proof',{
   expected:"You’ll have two sets of observations and one change to compare. The SVG is a graphic you can enlarge. The TXT file keeps your notes as plain text.",
   notice:"Which change would you keep, and what did someone say that convinced you?",
   more:"A second look can help a visitor remember the details even if the design barely changes. For a fresh comparison, show the revision to someone who hasn’t seen the first poster. Rotate roles so everyone gets a turn designing."
+});
+
+'use strict';
+// Book 09. A chosen name is a snapshot, independent of subsequent shortlist edits.
+const NamingBook=(()=>{
+ const book={
+  id:'naming',number:'09',name:'Naming & Voice',file:'',
+  tagline:'Name the shop. Write the words people hear.',
+  description:'Side B is a working name. Try three alternatives in the window, say them out loud and test what sticks. Then give the shop a voice people can recognize without seeing its name.',
+  prerequisite:'No other book required. Start with a first-time record buyer or a working DJ. You can also bring in your Brand Strategy brief.',
+  outcome:'Leave with a shop sign, a writing guide and a name to use in Color Theory or Typography.',
+  chapters:[
+   {id:'ideas',title:'Finding names',description:'Start with a clue, combine words and build a shortlist.'},
+   {id:'tests',title:'Testing names',description:'Listen for spelling, check recall and make a choice.'},
+   {id:'language',title:'Writing a voice',description:'Give the shop a personality and adjust its tone to the moment.'},
+   {id:'brief',title:'A voice in use',description:'Write two messages, test them without a name and make a guide for the next writer.'}
+  ]
+ };
+ books.push(book);
+ const refs={
+  kinds:['https://whitebearstudio.com/article/types-of-brand-name/','White Bear · Types of brand name'],
+  names:['https://wearemotto.com/blog/the-motto-guide-to-brand-naming','Motto · A guide to brand naming'],
+  sound:['https://namingforce.com/blog/if-you-have-to-explain-your-name-you-already-lost','Naming Force · Testing a name'],
+  plain:['https://digital.gov/guides/plain-language/principles/short-simple/','Digital.gov · Short and simple'],
+  tone:['https://styleguide.mailchimp.com/voice-and-tone/','Mailchimp · Voice and tone'],
+  guide:['https://styleguide.mailchimp.com/tldr/','Mailchimp · A short style guide']
+ };
+ const lessonsById={
+  clues:['Window sign','Show description','kinds',['clue','descriptor']],
+  mixer:['Two words','Shuffle','names',['left','right','mix','promise','trait']],
+  shortlist:['Three candidates','Bring in my mix','names',['a','b','c','slot']],
+  sound:['Say it aloud','Next name','sound',['heard0','heard1','heard2','spoken0','spoken1','spoken2','slot']],
+  recall:['Memory test','Run recall test','sound',['memory0','memory1','memory2','seen0','seen1','seen2','slot']],
+  choice:['Make a choice','Choose this name','names',['name','reason','slot']],
+  voice:['Shop personality','Compare voices','tone',['voice']],
+  words:['Word choice','Show examples','plain',['use','avoid','rule']],
+  tone:['Change the tone','Other situation','tone',['scenario','energy','calm']],
+  messages:['Two messages','Read together','plain',['invite','delay','message']],
+  reader:['Reader test','Show both messages','tone',['match','response']],
+  guide:['Writing guide','Download guide','guide',['rule']]
+ };
+ function study(chapter,id,copy){
+  const [panel,label,key,fields]=lessonsById[id],[ref,source]=refs[key];
+  addLesson('naming',chapter,'naming-'+id,{...copy,mode:'naming',files:[],panel,label,fields,short:copy.intro,ref,refName:source+' ↗'});
+ }
+ const types=['Literal','Suggestive','Invented'];
+ const starters=['Corner Records','Second Spin','Veylo'];
+ const clues=[
+  '“Records” tells you what you can buy. What makes this corner different from the next one?',
+  '“Spin” hints at a turntable. “Second” could suggest used records or another listen.',
+  'There’s no familiar product word here. What would a stranger need to guess what’s inside?'
+ ];
+ const groups=[
+  {name:'Sunday',who:'People buying a first record',promise:'Hear your first record before you buy it.',seeds:starters,
+   left:['First','Easy','Little','Porch','Sunday'],right:['Spin','Room','Needle','Radio','Side']},
+  {name:'Midnight',who:'DJs looking for a limited pressing',promise:'Check the stock before you queue.',seeds:['Night Records','Last Copy','Ruvo'],
+   left:['Late','Last','Deep','Night','Low'],right:['Cut','Signal','Stack','Room','Frequency']}
+ ];
+ const voices=[
+  {name:'Warm',line:'We’re open. Come in and play a side with us.',use:'Come in for a listen.',avoid:'Listening facilities available.',rule:'Talk to one visitor. Offer to do something together.'},
+  {name:'Precise',line:'Open now. Two turntables are ready to use.',use:'Try a record here.',avoid:'Explore the possibilities.',rule:'Lead with the useful fact. Give one clear next step.'},
+  {name:'Playful',line:'Doors open. Needles down. You pick the first track.',use:'Take a side for a spin.',avoid:'Try our product.',rule:'Play with record words when the news is good. Keep bad news direct.'}
+ ];
+ const tones=[
+  ['Your record is here. Pick it up at the counter.','Your record just arrived. Come pick it up at the counter.','It’s here! Your record is waiting at the counter!'],
+  ['Your record is late. Pick it up tomorrow.','Sorry for the wait. Your record will be ready tomorrow.','One more sleep! Your record will be here tomorrow!']
+ ];
+ const guidance=[
+  ['The information is clear. Would a little excitement add to the moment?', 'The news comes first, followed by an action.', 'Could the excitement feel personal? What if this was their tenth order?'],
+  ['The new day is clear. Does the customer feel heard?', 'An apology acknowledges the trouble. The next sentence gives a new day.', 'Who is excited about the delay? Consider how it sounds to someone who made the trip.']
+ ];
+ const key='fnf-naming-v1',slots=['a','b','c'],letters=['A','B','C'];
+ const limits={answer:48,spoken0:24,spoken1:24,spoken2:24,seen0:24,seen1:24,seen2:24,mix:24,name:24,a:24,b:24,c:24,reason:160,promise:150,trait:20,use:86,avoid:86,rule:144,
+  invite:156,delay:156,match:160,response:160,heard0:48,heard1:48,heard2:48,memory0:48,memory1:48,memory2:48};
+ const max={slot:2,clue:2,descriptor:1,left:4,right:4,voice:2,scenario:1,calm:2,energy:2,message:1};
+ function blank(i){
+  const d={};
+  for(const k of Object.keys(limits))if(k!=='answer')d[k]='';
+  for(const k of Object.keys(max))d[k]=0;
+  return {...d,energy:1,calm:1,voice:i,a:groups[i].seeds[0],b:groups[i].seeds[1],c:groups[i].seeds[2]};
+ }
+ function clip(value,field){
+  return Array.from(value.replace(/[\u0000-\u001F\u007F]/g,' ')).slice(0,limits[field]).join('');
+ }
+ function restore(){
+  let raw;
+  try{raw=JSON.parse(localStorage.getItem(key));}catch{}
+  const drafts=[0,1].map(i=>{
+   const d=blank(i),cached=raw?.drafts?.[i];
+   for(const k of Object.keys(d)){
+    const v=cached?.[k];
+    if(limits[k]&&typeof v==='string')d[k]=clip(v,k);
+    if(Number.isInteger(v)&&v>=0&&v<=max[k])d[k]=v;
+   }
+   return d;
+  });
+  return {audience:raw?.audience===1?1:0,drafts};
+ }
+ let data,lesson,undo,timer,trial,dialog;
+ const store=()=>data??=restore();
+ const group=()=>groups[store().audience];
+ const draft=()=>store().drafts[data.audience];
+ const getName=()=>ShopName.clean(draft().name);
+ const displayName=()=>getName()||'Side B';
+ const which=()=>lesson.id.slice('naming-'.length);
+ const candidates=()=>slots.map((k,i)=>ShopName.clean(draft()[k])||group().seeds[i]);
+ const current=()=>candidates()[draft().slot];
+ const mix=()=>draft().mix.trim()||group().left[draft().left]+' '+group().right[draft().right];
+ const voice=()=>voices[draft().voice];
+ const words=field=>draft()[field].trim()||voice()[field];
+ function messages(){
+  const night=store().audience,s=draft(),day=night?'Saturday':'Sunday',time=night?'11 PM':'10 AM',later=night?'11:30 PM':'10:30 AM';
+  const openings=['Save a seat beside us.','Listening session.','Bring your ears. We’ll bring the vinyl.'];
+  const delays=['Sorry for the wait.','New start time.','Hold that beat.'];
+  return {day,time,later,
+   invite:s.invite.trim()||openings[s.voice]+' Join us '+day+' at '+time+'.',
+   delay:s.delay.trim()||delays[s.voice]+' Our '+day+' session starts 30 minutes late, at '+later+'.'};
+ }
+ function save(){
+  const el=$('#nv-save');
+  try{localStorage.setItem(key,JSON.stringify(data));el.textContent='Saved in this browser';}
+  catch{el.textContent='In memory only · Download to keep your work';}
+ }
+ const button=(k,text,on)=>`<button type="button" data-nv="${k}"${on===undefined?'':' aria-pressed="'+!!on+'"'}>${esc(text)}</button>`;
+ const row=(...items)=>'<div class="ct-buttons">'+items.join('')+'</div>';
+ const hint=t=>`<small class="nv-hint">${esc(t)}</small>`;
+ const link=(id,text)=>`<a class="nv-link" href="#lesson/${id}">${esc(text)} ↗</a>`;
+ const pick=(k,title,options,selected=draft()[k])=>`<div class="nv-pick" role="group" aria-label="${esc(title)}"><span>${esc(title)}</span>${row(...options.map((text,i)=>button(k+'-'+i,text,selected===i)))}</div>`;
+ const abc=()=>pick('slot','Name to try',letters);
+ const field=(k,title,placeholder='',value=draft()[k])=>{
+  const attr=`data-nv-field="${k}" maxlength="${limits[k]*2}" placeholder="${esc(placeholder)}" autocomplete="off"`;
+  return `<label class="nv-field"><span>${esc(title)}</span>${limits[k]<=48?`<input type="text" ${attr} value="${esc(value)}">`:`<textarea rows="${limits[k]<100?2:3}" ${attr}>${esc(value)}</textarea>`}</label>`;
+ };
+ function controls(){
+  const s=draft(),g=group(),m=messages(),v=voice(),energy=s.scenario?s.calm:s.energy,brief=StrategyBook.getBrief();
+  const context=lesson.order<2?'':`<div class="nv-context">${link('naming-mixer',g.name)} · ${lesson.order<6?g.who:esc(displayName())}</div>`;
+  return context+panel();
+  function panel(){
+   switch(which()){
+    case 'clues':return pick('clue','What does the name tell you?',types)+
+     hint('Imagine you’re across the street. What would you expect to find inside? Add the description above to check your guess.');
+    case 'mixer':return pick('audience','Who is walking past?',['Sunday','Midnight'],data.audience)+
+     (brief?row(button('brief','Use my brief'))+hint(groups[brief.brief].name+' · '+brief.promise):link('strategy-brief','Start with a strategy brief'))+
+     pick('left','First word',g.left)+pick('right','Second word',g.right)+
+     field('mix','My version',g.left[s.left]+' '+g.right[s.right])+hint('Each audience has its own names and writing. Shuffle changes the two source words. Clear your version to use the mix.')+
+     link('naming-shortlist','Take it to the shortlist');
+    case 'shortlist':return pick('slot','Where should your mix go?',letters)+hint('Your mix is “'+mix()+'”. Bring it into the selected slot or type a new name below.')+
+     slots.map((k,i)=>field(k,'Name '+letters[i],g.seeds[i])).join('')+hint('Up to 24 characters per name. Empty slots use the sample name.');
+    case 'sound':return abc()+field('heard'+s.slot,'What they wrote','Read a sentence out loud first',s['spoken'+s.slot]===current()?s['heard'+s.slot]:'')+
+     hint('Keep the screen out of sight. Ask someone to write the name the way they heard it. Each name keeps its own result.')+link('naming-shortlist','Edit the names');
+    case 'recall':return abc()+hint('Choose a name, then run the test. Invite the reader over only once the test screen is open. They can choose a timed or untimed look.')+
+     (s['seen'+s.slot]===current()&&s['memory'+s.slot]?row(button('review','Review last attempt')):'')+link('naming-shortlist','Edit the names');
+    case 'choice':return abc()+field('reason','Why this name?','Which clue mattered most?')+
+     `<div class="nv-choice" id="nv-chosen">${chosenLabel()}</div>`+
+     hint('“Choose this name” saves a copy. Editing your shortlist later leaves that copy intact.')+link('naming-shortlist','Revisit the shortlist');
+    case 'voice':return pick('voice','Whose voice fits?',voices.map(item=>item.name))+
+     (s.trait?hint('Your brief suggests '+s.trait+'. Try it beside another voice.'):'')+
+     hint('The shop just opened for the day. Which greeting sounds like someone you would ask for help?')+link('naming-choice','Choose a shop name');
+    case 'words':return field('use','Say this',v.use)+field('avoid','Avoid this',v.avoid)+field('rule','A rule for the next writer',v.rule)+
+     hint('Both signs should invite someone to listen. Empty fields show the '+v.name.toLowerCase()+' examples.');
+    case 'tone':return pick('scenario','What happened?',['Good news','Delay'])+
+     `<label class="ct-slider"><span>Energy</span><input type="range" min="0" max="2" step="1" value="${energy}" aria-label="Energy" aria-valuetext="${levels[energy]}" data-nv-field="energy"><output id="nv-energy">${levels[energy]}</output></label>`+
+     hint('Each situation keeps its own setting. Read the message as the customer who placed the order.');
+    case 'messages':return pick('message','Notice to edit',['Invitation','Delay'])+
+     hint(m.day+' listening session · '+m.time+'. A late delivery pushes the start to '+m.later+'.')+
+     (s.message?field('delay','Delay notice',m.delay):field('invite','Invitation text',m.invite))+
+     hint('The shop name goes on the sign separately. Leave it out of your wording so you can test the voice on its own.')+link('naming-words','Review the writing rule');
+    case 'reader':return hint('Choose Show both messages before inviting someone over. Ask which words sound alike and what time they would arrive.')+
+     field('match','Which words sound like the same person?')+field('response','What would the reader do?')+link('naming-messages','Revise the notices');
+    case 'guide':return field('rule','A rule for the next writer',v.rule)+hint('Download the guide as plain text or save the sign as an SVG you can scale.')+
+     (getName()?hint('In either design exercise, select Use my name to try “'+getName()+'” on your work.'):hint('Side B is the working name. Choose a name in 06 to use it in the other books.'))+
+     `<div class="nv-links">${link('naming-choice','Choose a name')}${link('color-palette','Try the record sleeve')}${link('type-wordmark','Try the wordmark')}</div>`;
+   }
+  }
+ }
+ const levels=['Quiet','Steady','Excited'];
+ const chosenLabel=()=>getName()?'Chosen name · '+esc(getName()):'Still using Side B';
+
+ function cover(){
+  return `<svg class="nv-cover" viewBox="0 0 108 100" aria-hidden="true" fill="currentColor">
+   <path d="M5 9H95V72H47L23 92V72H5Z"/>
+   <g fill="var(--voice-paper)">${[21,51].map(x=>`<path transform="translate(${x} 22)" d="M0 35V22C0 9 8 1 22 0V8C15 10 11 14 11 18H22V35Z"/>`).join('')}</g>
+  </svg>`;
+ }
+ const tag=t=>`<div class="nv-tag">${esc(t)}</div>`;
+ const line=(title,value)=>`<div class="nv-line">${tag(title)}<p dir="auto">${esc(value)}</p></div>`;
+ const note=(title,value,cls='')=>`<div class="nv-print ${cls}">${tag(title)}<h2 dir="auto">${esc(value)}</h2></div>`;
+ const entry=(k,t)=>`<div class="nv-entry"><span>${esc(k)}</span><span>${esc(t)}</span></div>`;
+ function sign(name,describe=true){
+  const paper='#233377',cream='#ffefbb',ink='#20251f',accent='#ff774c';
+  const font='Arial, Helvetica, sans-serif',size=Math.min(106,575/Math.max(1,ShopName.width(name,font,900)));
+  const baseline=Math.round((describe?203:223)+size*.34);
+  const text=esc(name);
+  return `<svg class="nv-sign" xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-label="${text}${describe?', Independent record shop':''}">
+   <g fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round">
+    <path d="M10 15h700M115 15v94M605 15v94"/>
+    <path d="M101 36h28v17h-28zM591 36h28v17h-28z" fill="${cream}" stroke-width="5"/>
+   </g>
+   <rect x="15" y="89" width="690" height="278" rx="26" fill="${ink}"/>
+   <rect x="10" y="78" width="690" height="276" rx="26" fill="${paper}" stroke="${ink}" stroke-width="6"/>
+   <rect x="24" y="92" width="662" height="248" rx="15" fill="none" stroke="${cream}" stroke-width="2.5"/>
+   <g fill="${cream}">${[115,605].map(x=>`<circle cx="${x}" cy="107" r="6"/>`).join('')}</g>
+   <path d="M296 114h118" stroke="${cream}" stroke-width="2"/>
+   <circle cx="355" cy="114" r="23" fill="${cream}"/><circle cx="355" cy="114" r="18" fill="${paper}"/>
+   <circle cx="355" cy="114" r="10" fill="${accent}"/><circle cx="355" cy="114" r="3" fill="${paper}"/>
+   <g text-anchor="middle" fill="${cream}" font-family="${font}">
+    <text x="355" y="${baseline}" font-size="${size.toFixed(2)}" font-weight="900" letter-spacing="-.035em">${text}</text>
+    ${describe?'<text x="355" y="304" font-size="27" letter-spacing="1.2">Independent record shop</text>':''}
+   </g></svg>`;
+ }
+ function guide(){
+  const s=draft(),g=group(),m=messages(),v=voice();
+  return [
+   ['Audience',g.who],['Promise',s.promise||g.promise],['Why this name',s.reason.trim()||'No decision note yet.'],
+   ['Voice',v.name],['Writing rule',words('rule')],['Say this',words('use')],['Avoid this',words('avoid')],
+   ['Good news / '+levels[s.energy],tones[0][s.energy]],['Delay / '+levels[s.calm],tones[1][s.calm]],
+   ['Invitation',m.invite],['New start time',m.delay],['What sounded familiar',s.match.trim()||'Not tested yet.'],
+   ['What the reader would do',s.response.trim()||'Not tested yet.']
+  ];
+ }
+ function receipt(name){
+  return `<div class="nv-receipt"><strong dir="auto">${esc(name)}</strong>${entry('Listening room','01')+entry('Used LP','18.00')+entry('Total','18.00')}<i aria-hidden="true"></i></div>`;
+ }
+ function preview(){
+  const s=draft(),g=group(),v=voice(),m=messages(),name=current(),n=s.slot,chosen=displayName(),heard=s['spoken'+n]===name?s['heard'+n].trim():'',memory=s['seen'+n]===name?s['memory'+n].trim():'';
+  switch(which()){
+   case 'clues':return sign(starters[s.clue],!!s.descriptor)+line(types[s.clue],clues[s.clue]);
+   case 'mixer':return tag('Word mix / '+g.name)+`<div class="nv-mix">${['left','right'].map(k=>`<div>${[-1,0,1].map(i=>`<span>${g[k][(s[k]+i+5)%5]}</span>`).join('')}</div>`).join('')}</div>`+
+    note(s.mix.trim()?'Your version':'On the door',mix(),'nv-ink')+line('Promise to '+g.who.toLowerCase(),s.promise||g.promise);
+   case 'shortlist':return tag('Shortlist / '+g.name)+`<div class="nv-set">${candidates().map((item,i)=>`<div class="nv-sleeve ${i===s.slot?'nv-current':''}"><span>${letters[i]}</span><b dir="auto">${esc(item)}</b><i aria-hidden="true"></i></div>`).join('')}</div>`+hint('Could a stranger tell the three apart after hearing them once?');
+   case 'sound':return `<div class="nv-bubbles">${['Meet me at '+name+'.','Is this '+name+'?','I found this record at '+name+'!'].map(t=>`<p dir="auto">${esc(t)}</p>`).join('')}</div>`+line('Spoken name',name)+line('What they wrote',heard||'Waiting for a spelling.');
+   case 'recall':return note('Name '+letters[n]+' / Memory test','Ready for a reader?','nv-ink')+line('Before you begin','The reader will see the name by itself. Ask them to type what they remember once it disappears.')+
+    (memory?line('Last attempt',memory):hint('Choose Run recall test to open a clean screen.'));
+   case 'choice':return sign(name)+receipt(name)+line('Spelling / Recall',(heard||'No spelling yet')+'  /  '+(memory||'No recall yet'))+
+    (s.reason.trim()?line('Decision note',s.reason.trim()):'');
+   case 'voice':return `<div class="nv-counter">${tag(chosen+' / At the counter')}<i aria-hidden="true">“</i><h2>${esc(v.line)}</h2><b>${esc(v.name)}</b></div>`+
+    line('The same news','The shop is open. What gives the speaker away?');
+   case 'words':return note('Say this',words('use'))+note('Avoid this',words('avoid'),'nv-coral')+line('Rule for a '+v.name.toLowerCase()+' voice',words('rule'));
+   case 'tone':{
+    const e=s.scenario?s.calm:s.energy;
+    return `<div class="nv-text">${tag('Message from '+chosen)}<div class="nv-wave" aria-hidden="true">${Array.from({length:39},(_,i)=>`<i style="height:${10+Math.round((e+1)*27*Math.abs(Math.cos(i*.78)*Math.sin(i*.19)))}%"></i>`).join('')}</div><p>${esc(tones[s.scenario][e])}</p></div>`+
+     line(levels[e]+' / '+(s.scenario?'Delay':'Good news'),guidance[s.scenario][e]);
+   }
+   case 'messages':{
+    const copy=s.message?m.delay:m.invite;
+    return `<div class="nv-poster ${s.message?'nv-late':''}">${tag(chosen)}<div class="nv-record" aria-hidden="true"></div><h2 dir="auto">${esc(copy)}</h2>${tag('Listening room / '+(s.message?'Update':'Invitation'))}</div>`+
+     hint(Array.from(copy).length+' characters · Would someone know when to arrive?');
+   }
+   case 'reader':return note('First message',m.invite)+note('Update',m.delay,'nv-coral')+
+    line('Familiar words',s.match.trim()||'Record what the reader noticed.')+(s.response.trim()?line('Next step',s.response.trim()):'');
+   case 'guide':return `<div class="nv-guide">${tag(g.name+' / Writing guide')}<h2 dir="auto">${esc(chosen)}</h2>${line('Writing rule',words('rule'))}${guide().filter(([title])=>title!=='Writing rule').map(([title,copy])=>line(title,copy)).join('')}</div>`;
+  }
+ }
+ function workbench(l){
+  store();clearTimeout(timer);lesson=l;undo=null;dialog=null;
+  return `<section class="workbench ct nv" aria-label="Naming and result">
+   <div class="bench-toolbar"><span class="bench-title">Words + result</span><div class="bench-actions">
+    ${button('example',l.label)}${which()==='guide'?button('sign','Save sign'):''}
+   </div></div>
+   <div class="panes">
+    <section class="code-pane" aria-label="Naming controls">
+     <div class="file-tabs"><span>${l.panel}</span><button type="button" class="reset-button" data-nv="reset">Reset</button></div>
+     <div class="ct-tools" id="nv-tools" tabindex="-1">${controls()}</div>
+     <div class="editor-foot"><span>Naming / ${two(l.order+1)}</span><button type="button" data-nv="undo" hidden>Undo change</button></div>
+    </section>
+    <section class="preview-pane" aria-label="Live preview">
+     <div class="preview-toolbar"><strong>Preview</strong><button id="focus-preview" data-action="focus" aria-pressed="false">Focus preview</button></div>
+     <div class="ct-paper"><div id="nv-result" aria-live="polite"></div></div>
+    </section>
+   </div>
+   <div class="bench-status"><span id="nv-save"></span><span>Live preview</span></div>
+   <dialog id="nv-dialog" aria-label="Reading room"><div id="nv-card" aria-live="polite"></div><form method="dialog"><button>Close</button></form></dialog>
+  </section>`;
+ }
+ function paint(){
+  $('#nv-result').innerHTML=preview();
+  if(which()==='clues'){
+   const b=$('[data-nv="example"]');
+   b.textContent=draft().descriptor?'Hide description':'Show description';
+   b.setAttribute('aria-pressed',!!draft().descriptor);
+  }
+ }
+ function sync(){
+  $('#nv-tools').innerHTML=controls();
+  $('[data-nv="undo"]').hidden=!undo;
+  paint();save();
+ }
+ function show(html){
+  dialog=$('#nv-dialog');$('#nv-card').innerHTML=html;
+  if(!dialog.open)dialog.showModal();
+ }
+ function recall(){
+  trial={name:current(),index:draft().slot,value:''};
+  show(note('Memory test','One look. Then type what you remember.')+row(button('reveal','Reveal name'),button('manual','Untimed look')));
+ }
+ function hideName(){
+  clearTimeout(timer);
+  if(!dialog?.open)return;
+  show(field('answer','What name do you remember?','Type from memory','')+row(button('compare','Compare'),button('again','Try again')));
+  $('[data-nv-field="answer"]').focus();
+ }
+ function reveal(timed){
+  clearTimeout(timer);
+  show(`<div class="nv-reveal" dir="auto">${esc(trial.name)}</div>`+(timed?'':row(button('hide','Hide name'))));
+  if(timed)timer=setTimeout(hideName,3000);
+  else $('[data-nv="hide"]').focus();
+ }
+ function compare(value){
+  show(note('On the sign',trial.name)+note('From memory',value||'Nothing recalled','nv-coral')+row(button('again','Try again')));
+  $('[data-nv="again"]').focus();
+ }
+ function download(svg){
+  const text=[displayName()+' / Writing guide',group().name,...guide().map(([title,value])=>title+'\n'+value)].join('\n\n');
+  const blob=new Blob([svg?sign(displayName()):text+'\n'],{type:svg?'image/svg+xml;charset=utf-8':'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=svg?'shop-sign.svg':'shop-voice.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+ function checkpoint(fields=lesson.fields){
+  const s=draft();undo=Object.fromEntries(fields.map(k=>[k,s[k]]));
+ }
+ function example(){
+  const s=draft(),m=messages();
+  switch(which()){
+   case 'clues':s.descriptor=1-s.descriptor;break;
+   case 'mixer':{
+    const i=(s.left*5+s.right+1+Math.floor(Math.random()*24))%25;
+    s.left=Math.floor(i/5);s.right=i%5;break;
+   }
+   case 'shortlist':{
+    const k=slots[s.slot];
+    checkpoint([k]);s[k]=mix();notify('Added to '+letters[s.slot]+'. Undo change is below the controls.');break;
+   }
+   case 'sound':s.slot=(s.slot+1)%3;break;
+   case 'recall':return recall();
+   case 'choice':checkpoint(['name']);s.name=ShopName.clean(current());notify('Chosen name saved. You can now use it in Color Theory and Typography.');break;
+   case 'voice':return show(voices.map(v=>note(v.name,v.line)).join(''));
+   case 'words':return show(note('Say this',voice().use)+note('Avoid this',voice().avoid,'nv-coral')+line('Why',voice().rule));
+   case 'tone':s.scenario=1-s.scenario;break;
+   case 'messages':
+   case 'reader':return show(note('01',m.invite)+note('02',m.delay,'nv-coral'));
+   case 'guide':return download(false);
+  }
+  sync();
+ }
+ function input(e){
+  const el=e.target,k=el.dataset.nvField,s=draft();
+  if(!k||e.isComposing)return;
+  if(k==='energy'){
+   const value=Math.min(2,Math.max(0,Math.round(Number(el.value))));
+   s[s.scenario?'calm':'energy']=value;
+   $('#nv-energy').textContent=levels[value];el.setAttribute('aria-valuetext',levels[value]);
+  }else{
+   if(!Object.hasOwn(limits,k))return;
+   const next=clip(el.value,k);
+   if(el.value!==next)el.value=next;
+   if(k==='answer'){trial.value=next;return;}
+   if(k.startsWith('heard'))s['spoken'+s.slot]=current();
+   s[k]=next;
+  }
+  paint();save();
+ }
+ function click(e){
+  const b=e.target.closest('button[data-nv]');if(!b)return;
+  const id=b.dataset.nv,[k,v]=id.split('-'),s=draft();
+  if(k==='example'){example();return;}
+  if(k==='sign'){download(true);return;}
+  if(k==='reveal'||k==='manual'){reveal(k==='reveal');return;}
+  if(k==='hide'){hideName();return;}
+  if(k==='again'){recall();return;}
+  if(k==='review'){trial={name:current(),index:s.slot};compare(s['memory'+s.slot]);return;}
+  if(k==='compare'){
+   const value=trial.value.trim()||'Nothing recalled';
+   s['seen'+trial.index]=trial.name;s['memory'+trial.index]=value;
+   compare(value);sync();return;
+  }
+  if(k==='reset'){
+   checkpoint();const defaults=blank(data.audience);
+   for(const field of lesson.fields)s[field]=defaults[field];
+   notify('Starter restored. Undo change is below the controls.');
+  }else if(k==='undo'&&undo){Object.assign(s,undo);undo=null;}
+  else if(k==='audience'){data.audience=Number(v);undo=null;}
+  else if(k==='brief'){
+   const brief=StrategyBook.getBrief();if(!brief)return;
+   data.audience=brief.brief;
+   checkpoint(['promise','trait']);
+   draft().promise=brief.promise;draft().trait=brief.trait;
+   notify('Audience, promise and suggested voice copied from Brand Strategy.');
+  }else if(v!==undefined&&Object.hasOwn(max,k))s[k]=Number(v);
+  else return;
+  sync();
+  if(!b.isConnected)$('[data-nv="'+id+'"]')?.focus({preventScroll:true});
+ }
+ function mount(){
+  const desk=$('.nv');
+  desk.addEventListener('click',click);desk.addEventListener('input',input);desk.addEventListener('compositionend',input);
+  $('#nv-dialog').addEventListener('close',()=>clearTimeout(timer));
+  paint();save();
+ }
+ return {study,workbench,mount,cover,example,getName};
+})();
+const namingStudy=NamingBook.study;
+
+namingStudy(1,'clues',{
+  title:"What does the sign tell you?",
+  intro:"Try three names on the same record shop.",
+  minutes:4,
+  explain:"Side B is our shop’s working name. You get to try others. A literal name says what’s inside, like Corner Records. A suggestive name gives a clue, like Second Spin. An invented name, like Veylo, is a word you make up. A short description under the name can fill in what’s missing.",
+  task:"Try Literal, Suggestive and Invented. For each sign, guess what a passerby might expect inside. Choose Show description and look again.",
+  predict:"Which name could belong to a different kind of shop?",
+  hint:"Think of two things besides a record that can spin.",
+  expected:"Corner Records already tells you what the shop sells. The extra line does more work for Veylo. Second Spin might make you wonder if the records are used.",
+  notice:"Which sign would make you curious enough to open the door? What would you still want to know?",
+  more:"Draw the same shop window three times. Give each one a different name. Ask someone to sketch what they think belongs behind each window before you tell them the shop sells records."
+});
+
+namingStudy(1,'mixer',{
+  title:"Put two words together",
+  intro:"Find a name in the details of someone’s visit.",
+  minutes:5,
+  explain:"An audience is the group you want to reach. Sunday is for first-time record buyers. Midnight is for DJs looking for a limited release. A word like “first” might remind one visitor of a first purchase and another of getting to the shop early.",
+  task:"Choose Sunday or Midnight. If you picked an audience in Brand Strategy, you can choose Use my brief. Pair a word from each list, then try Shuffle. In My version, change one word to suit your visitor.",
+  predict:"What would you want the name to tell someone who’s never bought a record?",
+  hint:"Picture the visit. What might you hear when you lift the lid of a record player or flip through a crate?",
+  expected:"Changing just one word can turn a quiet moment into a busy one. Keep a combination you can picture on the door.",
+  notice:"Which word gives you the clearest picture of who shops here?",
+  more:"Make two piles of paper scraps. Write a sound on each scrap in one pile and a place on each in the other. Draw one from each, read the pair aloud and trade one word with a friend."
+});
+
+namingStudy(1,'shortlist',{
+  title:"Three names worth trying",
+  intro:"Make a small set of names that give you a real choice.",
+  minutes:5,
+  explain:"A shortlist is a handful of ideas you want to test. If all three names end in Records, you’re mostly testing the first word. Changing how each name works lets you explore different reasons someone might remember the shop.",
+  task:"Choose a slot and try Bring in my mix, or type directly into Name A, B and C. Read the three labels together. If two feel similar, keep one and replace the other with a complete surprise.",
+  predict:"If you covered the first word on each label, how many could you still tell apart?",
+  hint:"Try one name that says what you sell, one that hints at an experience and one that’s fun to say.",
+  expected:"You’ll have three labels to compare. Each one should give you a different answer to “Why might this work?”",
+  notice:"Which name would you like to hear someone else say before you decide?",
+  more:"In a group of three, each person writes a name in secret. Reveal all three together. Give each name a reason to stay in the running before anyone votes."
+});
+
+namingStudy(2,'sound',{
+  title:"Pass it by ear",
+  intro:"Find out how a shop name travels in conversation.",
+  minutes:5,
+  explain:"A person might hear the shop’s name from a friend before seeing the sign. Sounds can run together, and the same sound can have several spellings. A listener who writes “sole” after hearing “soul” heard the sound perfectly.",
+  task:"Pick A, B or C. Keep the screen out of sight and say one sentence to a partner. Ask them to write the shop name. Enter their spelling in What they wrote and compare. Try the name in the other two sentences.",
+  predict:"Where might someone hear a break between words?",
+  hint:"Working alone? Say the sentence at normal speed. Write a second spelling that would sound just like your name.",
+  expected:"You may see a new spelling or a space in an unexpected place. Read both versions aloud to hear how the confusion happened.",
+  notice:"Would you be happy spelling this name over the phone? Which part would you repeat?",
+  more:"Try a three-person relay. Say the sentence to one person, have them repeat it to the next and let the last person write it down. Trace where the name changed along the way."
+});
+
+namingStudy(2,'recall',{
+  title:"A name from memory",
+  intro:"Give a reader one look at the name, then take it away.",
+  minutes:5,
+  explain:"Recall means bringing something back to mind when you can’t see it. Remembering the sound of a name and knowing how to spell it are two different things. A reader can give you clues about both.",
+  task:"Pick A, B or C and choose Run recall test. Invite a reader over. Choose Reveal name for a three-second look, or hide it by hand when they’re ready. Have them type the name from memory and choose Compare.",
+  predict:"Which part of the name do you think will stick?",
+  hint:"On your own, take a break before testing. You’ve already seen these names more often than a new visitor would.",
+  expected:"Look at what survived the glance. A reader might keep the first word, switch the order or remember the sound with different letters.",
+  notice:"How did this compare with what someone wrote after hearing the name?",
+  more:"For a slower test, ask the reader again at the end of the session. Leave the names out of sight. One person’s answer is a clue to investigate with another reader."
+});
+
+namingStudy(2,'choice',{
+  title:"From sign to receipt",
+  intro:"Choose a name that works across a street and in a pocket.",
+  minutes:5,
+  explain:"A sign helps someone find the shop. A receipt might remind them where they bought a record weeks later. Trying a name at both sizes can reveal letters that blend together or a word that becomes hard to pick out.",
+  task:"Try A, B and C. Step back to read each sign, then check the small receipt. Think about what someone heard or remembered. Press Choose this name for your favorite and write down why.",
+  predict:"Will the name you like best on the sign still be your first choice on the receipt?",
+  hint:"Find the first letter on the receipt. Can you trace the rest of the name without looking up at the sign?",
+  expected:"You’ll keep a copy of the chosen name for the next chapter. If you edit the shortlist later, choose the updated name here to use it.",
+  notice:"Which piece of evidence helped you decide between your last two names?",
+  more:"Write your reason on a scrap of paper. Swap it with a friend without showing which name you chose. Can they pick your name from the three labels just by reading your reason?"
+});
+
+namingStudy(3,'voice',{
+  title:"Who’s behind the counter?",
+  intro:"Hear three ways to announce the same opening news.",
+  minutes:4,
+  explain:"A brand’s voice is the way people recognize it through words. A shop can sound like a neighbor who knows your taste or a collector who gets straight to the details. The words, the length of the sentences and even the pauses help you picture the speaker.",
+  task:"Read Warm, Precise and Playful aloud. Find the fact they share. Pick the voice you want a visitor to hear when the shop answers the phone.",
+  predict:"What might a precise speaker put at the beginning of the message?",
+  hint:"Listen for the first few words. Does the speaker greet you, give you a fact or set up a joke?",
+  expected:"The news stays the same. The speaker you imagine can change with just a few words.",
+  notice:"What would that person say if someone came in looking for their very first record?",
+  more:"Give three readers the same announcement. Each tries a different delivery. Ask a listener to describe the speaker they heard without using Warm, Precise or Playful."
+});
+
+namingStudy(3,'words',{
+  title:"Would we say that?",
+  intro:"Turn a feeling about the shop into a writing rule.",
+  minutes:5,
+  explain:"A writing rule gives the next person a choice they can make. “Be friendly” leaves a lot open. “Invite people to try the record” gives a clerk something to do. You can hear the difference between “Listening permitted” and “Give it a spin.”",
+  task:"Pick one idea. Write a phrase the shop would use and one it would avoid. Compare them in the same spot. Write a rule that explains why you prefer one.",
+  predict:"How could two phrases mean the same thing and still sound like different people?",
+  hint:"Keep the offer the same. Try changing a formal word into one you’d say at the counter.",
+  expected:"You’ll have two examples and a rule someone else could use to write a new line.",
+  notice:"Which single word made the biggest difference?",
+  more:"Hand someone just the rule. Ask them to write a note about borrowing headphones. Compare what they wrote with your examples and make the rule more specific if they understood it differently."
+});
+
+namingStudy(3,'tone',{
+  title:"How much excitement?",
+  intro:"Change the delivery when a visitor’s plans change.",
+  minutes:4,
+  explain:"Voice is the familiar character of the shop. Tone is how that character responds to a particular moment. Someone sharing good news might sound excited. That same person might speak quietly to a customer who’s been waiting outside.",
+  task:"Choose Good news. Move the slider from Quiet to Excited and read all three versions. Switch to Delay and repeat. Pick the delivery you’d want to hear in each situation.",
+  predict:"How might excitement sound to someone who’s already been waiting?",
+  hint:"Read the same line as someone just leaving home and as someone standing in the rain.",
+  expected:"Each situation keeps its facts as the energy changes. A phrase that builds anticipation in one moment can feel thoughtless in another.",
+  notice:"What could you keep in both messages so a visitor still recognizes the shop?",
+  more:"Write one sentence on paper. Change only its punctuation, then read both versions to someone. Ask which one they’d rather receive after a long trip to the shop."
+});
+
+namingStudy(4,'messages',{
+  title:"The doors open late",
+  intro:"Write an invitation and a change of plans for a listening event.",
+  minutes:6,
+  explain:"A listening event brings people together to hear a record. An invitation helps someone decide whether to come. A delay notice reaches someone who may already be on the way. Their next decision tells you which fact to put first.",
+  task:"Write a short Invitation with the day and time shown. In Delay, give the new start time and say what to do next. Read the pair aloud and keep one familiar detail of the shop’s voice.",
+  predict:"What would someone checking their phone on the bus need to know first?",
+  hint:"Cover everything after the first line of the delay notice. Can you tell when to arrive?",
+  expected:"The two messages should sound like they came from one shop. A reader should be able to tell which time has changed and make a new plan.",
+  notice:"Which words could you cut without making a visitor guess?",
+  more:"Trade messages with a friend. Each person writes the event into a paper calendar, then updates it after reading the delay. Check whether both calendars show the intended time."
+});
+
+namingStudy(4,'reader',{
+  title:"Cover the name",
+  intro:"Let a reader judge the messages without the shop sign.",
+  minutes:5,
+  explain:"A name can give away who wrote something. Hiding it lets you hear which words make the two messages feel connected. Asking what a reader would do next also tells you whether the details came through.",
+  task:"Choose Show both messages. Ask a reader which words sound like the same person and what they’d do after the second message. Record their answers. Return to 10 to revise one line, then try again.",
+  predict:"Will the reader recognize the shop’s voice from the same clue you picked?",
+  hint:"Leave the shop name out of the messages themselves. If you’re alone, read them tomorrow and underline the words that still sound related.",
+  expected:"A reader might recognize the voice but miss the new time. Their answers tell you which part needs another pass.",
+  notice:"What did the reader actually say that helped you decide what to edit?",
+  more:"In a trio, have one person write, one read and one take notes. Ask the reader to repeat the most memorable phrase before the writer explains any decisions. Rotate roles."
+});
+
+namingStudy(4,'guide',{
+  title:"Pass the voice along",
+  intro:"Give the next person on shift a guide they can use.",
+  minutes:5,
+  explain:"A voice guide helps different people write for the same shop. The name tells them who they’re writing for. A rule and a pair of examples show them how the shop speaks, even when the news changes.",
+  task:"Read the guide. Edit your rule so a new clerk could follow it. Choose Download guide for a text copy and Save sign for an SVG, an image you can enlarge. Try Use my name in Color Theory or Typography.",
+  predict:"Could a new clerk write a message about a lost scarf using only this guide?",
+  hint:"If the rule could describe any shop, add a word you’d use and a moment when you’d use it.",
+  expected:"You’ll have a sign and a guide with examples you can share. Choose a name in 06 first if you want to carry it into the other books.",
+  notice:"Which choice about the shop’s audience can you hear in the finished writing?",
+  more:"Give a friend the guide and ask them to write a closing announcement in one minute. Read it beside your invitation. Where did the guide give them room to sound like themselves?"
 });
 
 'use strict';
@@ -3051,25 +3781,25 @@ function draft(){if(!state.drafts[active.id])state.drafts[active.id]=sourceFor(a
 function notify(message){const n=$('#toast');n.textContent=message;n.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('visible'),4000);}
 const two=n=>String(n).padStart(2,'0');
 function bookProgress(b){return bookLessons(b.id).filter(l=>state.done.includes(l.id)).length;}
-const designDesk=l=>l?.mode==='strategy'?StrategyBook:l?.mode==='color'?ColorChapter:l?.mode==='typography'?TypographyBook:null;
-const designBook=b=>b?.id==='strategy'||b?.id==='color'||b?.id==='typography';
+const designDesk=l=>l?.mode==='naming'?NamingBook:l?.mode==='strategy'?StrategyBook:l?.mode==='color'?ColorChapter:l?.mode==='typography'?TypographyBook:null;
+const designBook=b=>b?.id==='naming'||b?.id==='strategy'||b?.id==='color'||b?.id==='typography';
 function brandingShelf(){return `<div class="books-shelf branding-shelf">${books.filter(designBook).map(bookCard).join('')}</div>`;}
 function brandingPage(){
  return `<section class="chapter-page ty-index"><div class="library-path"><a href="#books">All books</a><span>/ Branding</span></div>
- <div class="chapter-intro"><div><p class="opening">Three books / One record shop</p><h1>Branding</h1>
- <p class="lead">What would make you walk into a record shop? Decide who Side B serves and what they can count on. Then try those ideas in color and type.</p></div>
- <aside class="chapter-note"><div class="note-heading">Where to start</div><p><a href="#book/strategy">Start with Brand Strategy</a> to write a brief. Bring your audience into Color Theory and Typography or open either book on its own.</p></aside></div>
+ <div class="chapter-intro"><div><p class="opening">Four books / One record shop</p><h1>Branding</h1>
+ <p class="lead">What would make you walk into a record shop? Decide who Side B serves and what they can count on. Choose a name, write the signs and try the identity in color and type.</p></div>
+ <aside class="chapter-note"><div class="note-heading">Where to start</div><p><a href="#book/strategy">Start with Brand Strategy</a> to write a brief. Try a new name in <a href="#book/naming">Naming &amp; Voice</a>, then bring it into Color Theory and Typography. You can open any book on its own.</p></aside></div>
  ${brandingShelf()}</section>`;
 }
-function bookCard(b){const count=bookLessons(b.id).length;return `<a class="book book-${b.id}" href="#book/${b.id}"><div class="book-spine">BOOK ${b.number}</div><div class="book-cover"><div class="book-top"><span>${b.chapters.length} chapters</span><span>${count} exercises</span></div><h3>${b.id==='strategy'?'BRAND<br>STRATEGY':b.id==='color'?'COLOR<br>THEORY':b.id==='typography'?'TYPO<br>GRAPHY':b.id==='javascript'?'JAVA<br>SCRIPT':libraryPaths[b.id]?b.name:b.name.toUpperCase()}</h3>${b.id==='strategy'?StrategyBook.cover():b.id==='color'?ColorChapter.flower():b.id==='typography'?TypographyBook.cover():''}<p>${esc(b.tagline)}</p><div class="book-bottom"><span>${bookProgress(b)} of ${count} tried</span><b>Open book</b></div></div></a>`;}
+function bookCard(b){const count=bookLessons(b.id).length;return `<a class="book book-${b.id}" href="#book/${b.id}"><div class="book-spine">BOOK ${b.number}</div><div class="book-cover"><div class="book-top"><span>${b.chapters.length} chapters</span><span>${count} exercises</span></div><h3>${b.id==='naming'?'NAMING<br>&amp; VOICE':b.id==='strategy'?'BRAND<br>STRATEGY':b.id==='color'?'COLOR<br>THEORY':b.id==='typography'?'TYPO<br>GRAPHY':b.id==='javascript'?'JAVA<br>SCRIPT':libraryPaths[b.id]?b.name:b.name.toUpperCase()}</h3>${b.id==='naming'?NamingBook.cover():b.id==='strategy'?StrategyBook.cover():b.id==='color'?ColorChapter.flower():b.id==='typography'?TypographyBook.cover():''}<p>${esc(b.tagline)}</p><div class="book-bottom"><span>${bookProgress(b)} of ${count} tried</span><b>Open book</b></div></div></a>`;}
 function home(){return `<div class="home portal"><section class="portal-heading"><div><p class="opening">FNF / Design from the beginning</p><h1>Make it.<br>Learn it.<br><span>Make it yours.</span></h1></div><div class="portal-intro"><p class="lead">Build a brand for a neighborhood record shop, or learn to make websites with five hands-on coding books.</p><p>Start with a customer, a color or a line of HTML. Change one thing and see what happens.</p><div class="ct-home-links"><a class="button primary" href="#book/strategy">Start with strategy</a><a href="#branding">All branding books</a><a href="#lesson/html-words">Start with HTML</a></div></div></section><section id="books" class="books-library"><div class="section-heading"><h2>Web fundamentals</h2><span>HTML first. CSS next. JavaScript when you are ready.</span></div><div class="books-shelf">${books.slice(0,3).map(bookCard).join('')}</div><div class="ct-shelves"><section><div class="section-heading creative-heading"><h2>Creative coding</h2><span>After JavaScript</span></div><div class="books-shelf creative-shelf">${books.slice(3,5).map(bookCard).join('')}</div></section><section><div class="section-heading creative-heading"><h2>Branding</h2><span>Start with strategy. No coding needed.</span></div>${brandingShelf()}</section></div></section><section class="portal-bottom"><h2>One idea at a time.</h2><p>Make a prediction, try one change, then compare the result.</p><a href="#playground">Already have an idea? Open free play.</a></section></div>`;}
 function bookPage(b,chapterId){const selected=b.chapters.find(c=>c.id===chapterId);const list=bookLessons(b.id);const last=byId(state.last[b.id])||list[0];return `<div class="chapter-page book-page book-${b.id}"><div class="library-path"><a href="#books">All books</a><span>/ Book ${b.number}</span></div><section class="chapter-intro"><div><p class="opening">${b.chapters.length} chapters / ${list.length} exercises</p><h1>${esc(b.name)}</h1><p class="lead">${esc(b.description)}</p><div class="actions"><a class="button primary" href="#lesson/${last.id}">${state.drafts[last.id]?'Continue this book':'Start from the beginning'}</a>${designBook(b)?'<a class="text-link" href="#book/'+b.id+'/brief">Branding project</a>':'<a class="text-link" href="#playground">Free play</a>'}</div></div><aside class="chapter-note"><div class="note-heading">Before this book</div><p class="book-prerequisite">${esc(b.prerequisite)}</p>${libraryPaths[b.id]?'<a class="prerequisite-link" href="#book/javascript">Open the JavaScript book</a>':b.id!=='html'&&!designBook(b)?'<a class="prerequisite-link" href="#book/html">Open the HTML book</a>':''}<span>${bookProgress(b)} of ${list.length} exercises marked as tried</span><p class="draft-note">${esc(b.outcome)}</p></aside></section><nav class="chapter-tabs" aria-label="Chapters in this book"><a href="#book/${b.id}" ${!selected?'aria-current="page"':''}>All chapters</a>${b.chapters.map((c,i)=>`<a href="#book/${b.id}/${c.id}" ${selected===c?'aria-current="page"':''}>${i+1}. ${esc(c.title)}</a>`).join('')}</nav>${b.chapters.filter(c=>!selected||selected===c).map((c)=>{const items=list.filter(l=>l.chapter===c.id);return `<section class="book-chapter"><div class="book-chapter-heading"><p>Chapter ${b.chapters.indexOf(c)+1}</p><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p></div><div class="experiment-list" aria-label="${esc(c.title)} exercises">${items.map(l=>`<a href="#lesson/${l.id}"><span class="list-index">${state.done.includes(l.id)?'✓':two(l.order+1)}</span><div><h3>${esc(l.title)}</h3><p>${esc(l.short)}</p></div><span class="list-time">${l.minutes} min</span><span class="list-open">${state.drafts[l.id]?'Continue':'Open exercise'}</span></a>`).join('')}</div></section>`;}).join('')}<p class="chapter-bottom">All exercises are open. The sequence builds on itself; earlier steps remain available while you learn.</p></div>`;}
 function lessonMenu(b){return b.chapters.map((c,i)=>`<div class="menu-chapter"><h3>${i+1}. ${esc(c.title)}</h3>${bookLessons(b.id).filter(l=>l.chapter===c.id).map(l=>`<a href="#lesson/${l.id}" ${active?.id===l.id?'aria-current="page"':''}><span class="lesson-index">${state.done.includes(l.id)?'✓':two(l.order+1)}</span><span>${esc(l.short)}</span><span class="lesson-time">${l.minutes}m</span></a>`).join('')}</div>`).join('');}
 function guideMarkup(l){return [...(l.guide||[]),...(l.extraGuide||[])].map(([code,meaning])=>`<div><dt><code>${esc(code)}</code></dt><dd>${esc(meaning)}</dd></div>`).join('');}
 function previewMarkup(l){const consoleOnly=l.mode==='console',withConsole=consoleOnly||l.mode==='page-console';return `<section class="preview-pane ${consoleOnly?'console-only':''} ${withConsole?'has-console':''}" aria-label="${consoleOnly?'Program output':'Live preview'}"><div class="preview-toolbar"><strong>${consoleOnly?'Output':'Preview'}</strong>${consoleOnly?'<span>console.log</span><button class="clear-output" data-action="clear-output">Clear output</button>':'<span id="preview-width"></span><div class="view-buttons" aria-label="Preview size"><button data-action="view" data-view="wide" aria-pressed="true">Wide</button><button data-action="view" data-view="phone" aria-pressed="false">Phone</button></div><button data-action="focus" aria-pressed="false" id="focus-preview">Focus preview</button>'}</div><div class="preview-stage" ${consoleOnly?'hidden':''}><iframe id="preview" title="Your exercise preview" sandbox="allow-scripts" referrerpolicy="no-referrer" ${consoleOnly?'hidden':''}></iframe></div>${withConsole?`<section class="console-panel" aria-label="Console output">${!consoleOnly?'<div class="console-heading"><span>Output</span><button data-action="clear-output">Clear</button></div>':''}<div id="console-lines" role="log" aria-live="polite"><p class="output-placeholder">${consoleOnly?'Your printed messages appear here.':'Messages from console.log appear here.'}</p></div></section>`:''}</section>`;}
 function codeBench(l){return `<section class="workbench" aria-label="Code and result"><div class="bench-toolbar"><div class="bench-title">${l.mode==='console'?'Code + output':'Code + result'}</div><div class="bench-actions"><button data-action="run" class="button small">Run ${l.mode==='console'?'code':'preview'}</button><label class="auto-label"><input type="checkbox" id="auto-preview" checked> Auto update</label><button data-action="download" class="button small dark">Download ${l.mode==='console'?'JS':'HTML'}</button></div></div><div class="panes"><section class="code-pane" aria-label="Code editor"><div class="file-tabs" role="tablist" aria-label="Files">${l.files.map(f=>`<button id="tab-${f}" role="tab" aria-controls="editor-panel" aria-selected="${tab===f}" tabindex="${tab===f?'0':'-1'}" data-action="file" data-file="${f}">${f==='html'?'index.html':f==='css'?'style.css':'script.js'}</button>`).join('')}<button class="reset-button" data-action="reset">Reset</button></div><div class="code-surface" id="editor-panel" role="tabpanel" aria-labelledby="tab-${tab}"><div class="line-numbers" id="line-numbers" aria-hidden="true"></div><pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre><textarea id="code-editor" aria-label="${tab.toUpperCase()} code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div><div class="editor-foot"><span id="file-description">${fileDescription()}</span><span>Ctrl / Cmd + Enter</span></div></section>${previewMarkup(l)}</div><div class="bench-status"><span id="save-state"></span><span id="run-state" role="status">Ready to run</span><button data-action="undo-reset" id="undo-reset" hidden>Undo reset</button></div><div id="error-panel" class="error-panel" role="status" hidden></div></section>`;}
-function studio(l){const design=designDesk(l),free=l.id==='playground',b=bookFor(l.book),list=b?bookLessons(b.id):[],i=l.order,c=b?.chapters.find(c=>c.id===l.chapter);const next=!free?list[i+1]:null,prev=!free?list[i-1]:null;return `<div class="studio ${free?'free-studio':''} ${b?'book-'+b.id:''}"><div class="desk-bar"><button class="chapter-switch" data-action="chapters" aria-haspopup="dialog">${b?b.name:'Free play'}<span>${free?'All files':`${two(i+1)} / ${list.length}`}</span></button><span class="desk-title">${c?`Chapter ${l.chapterNumber}: ${esc(c.title)}`:'Your own experiment'}</span><nav class="desk-pagination" aria-label="Exercise navigation">${prev?`<a href="#lesson/${prev.id}">Previous</a>`:''}${next?`<a href="#lesson/${next.id}">Next exercise</a>`:`<a href="#${b?'book/'+b.id:'books'}">${b?'Book overview':'All books'}</a>`}</nav></div><div class="studio-grid"><section class="lesson-intro" aria-label="Instructions"><div class="pane-heading info-heading"><span>Read & try</span><span>${free?'Your pace':l.minutes+' min'}</span><button class="mobile-edit" data-action="show-code">${design?'Try it':'Edit code'}</button></div><div class="info-scroll"><p class="lesson-breadcrumb">${free?'Free play':`${b.name} / Exercise ${two(i+1)}`}</p><h1>${esc(l.title)}</h1><p class="lead">${free?'Start with a plain paragraph. Add only the HTML, CSS, or JavaScript you want to explore.':esc(l.intro)}</p>${!free?`<section class="explanation lesson-explanation"><h2>How it works</h2><p>${esc(l.explain)}</p></section>${design?`<details class="code-guide"><summary>Go deeper</summary><p>${esc(l.more)}</p></details>`:`<details class="code-guide" open><summary>Read the new code</summary><dl>${guideMarkup(l)}</dl></details>`}<details class="prediction"><summary>Before you change anything</summary><p>${esc(l.predict)}</p></details><div class="try-prompt"><h2>Your turn</h2><p>${esc(l.task)}</p></div><details class="hint"><summary>A little hint</summary><p>${esc(l.hint)}</p></details><details class="expected-result"><summary>What to expect</summary><p>${esc(l.expected)}</p></details>${design?'':`<button class="suggestion-button" data-action="suggestion">${esc(l.change.label)}</button><p class="suggestion-caption">Applies one explained edit. Keep experimenting from there.</p>`}<section class="after-experiment"><h2>What do you notice?</h2><p>${esc(l.notice)}</p><details class="reflection-disclosure"><summary>Keep a note to yourself</summary><label class="sr-only" for="reflection">A note to yourself</label><textarea id="reflection" maxlength="4000" placeholder="What changed? What would you try next?">${esc(state.notes[l.id]||'')}</textarea></details><button class="button ${state.done.includes(l.id)?'':'primary'}" data-action="tried">${state.done.includes(l.id)?'Marked as tried ✓':'Mark as tried'}</button></section><a class="mdn-link" href="${l.ref}" target="_blank" rel="noopener">${design?esc(l.refName):libraryPaths[l.book]?b.name+' reference':'Book reference on MDN'}</a>`:'<div class="try-prompt"><h2>Your space to try things</h2><p>HTML is the content. CSS styles it. JavaScript can respond. All three files are available here.</p></div>'}<p class="workspace-note">${free?'Drafts stay in this browser.':design?(l.book==='strategy'?'Your two Side B drafts stay in this browser. Download your brief in exercise 12.':l.book==='typography'?'Your type choices and notes stay in this browser.':'Your colors carry over to related exercises. Changes save in this browser.'):l.book==='p5'?'The desk loads p5.js. Run starts a new drawing. Download HTML saves the sketch code and library, so you can reopen your tool offline.':l.book==='three'?'The desk supplies Three.js, the scene, a camera and a renderer. Download HTML includes this setup and your code.':l.mode==='console'?'The Output panel shows console.log messages. No HTML or CSS is needed yet.':l.document?'This exercise shows the complete HTML document.':b.id==='html'?'This editor contains page content. The preview supplies a blank HTML document around it.':b.id==='css'?'The HTML tab uses the HTML book’s elements. There is no JavaScript in these starters.':'The HTML tab provides the page. Your JavaScript runs after its elements exist.'}</p></div></section>${design?design.workbench(l):codeBench(l)}</div><dialog id="chapter-dialog" class="chapter-dialog" aria-labelledby="chapter-menu-title"><div class="dialog-heading"><h2 id="chapter-menu-title">${b?b.name:'Choose a book'}</h2><button class="button small" data-action="close-chapters">Close</button></div><nav class="book-switches" aria-label="Books">${books.map(book=>`<a href="#book/${book.id}" ${b===book?'aria-current="page"':''}>${book.name}</a>`).join('')}</nav>${b?`<nav class="chapter-menu" aria-label="Chapters and exercises">${lessonMenu(b)}</nav><a class="button" href="#book/${b.id}">Book overview</a>`:'<p>Choose a book for guided exercises, or close this menu to keep experimenting.</p>'}</dialog></div>`;}
-function about(){return `<div class="about-page"><p class="opening">FNF Branding / Learning by making</p><h1>Small steps.<br><span>Clear reasons.</span></h1><p class="lead"><a href="#book/strategy">Brand Strategy</a>, <a href="#book/color">Color Theory</a> and <a href="#book/typography">Typography</a> explore branding without code. Write a brief, design a palette and test a poster for Side B, a neighborhood record shop. The shop and its visitors are fictional. Five self-guided books introduce web design from the beginning. Each starter uses ideas introduced earlier, plus the new idea explained in that exercise.</p><section><h2>A path you can follow</h2><p>HTML has 20 exercises across five chapters. CSS has 25 across six. JavaScript has 24 across six. Then choose p5.js for drawing or Three.js for sculpture. Each has 16 exercises in four chapters. Go in order for the first pass; every exercise remains open for revisiting.</p><p>The early HTML examples have no added styling or scripts. CSS examples use familiar HTML. JavaScript starts with console output and reaches webpage interaction only after values, variables, conditions, arrays, functions, and properties.</p></section><section><h2>Your work</h2><p>Code, notes, and progress are saved in this browser. They do not sync. Storage may be cleared by browser settings, so download work you want to keep. Early JavaScript exercises download a .js source file; page exercises download HTML. The coding preview runs in an isolated frame and blocks external services.</p>${Object.keys(legacyDrafts).length?'<p><a href="#earlier-work">Open drafts from the previous course</a>. They remain separate from the new exercises.</p>':''}</section><section><h2>Sources and inspiration</h2><div class="credit"><a href="#book/strategy">Brand Strategy / Further reading</a><p>Each exercise links to a reading on audience research, positioning, voice or testing. The shop stories and activities are original to FNF.</p></div><div class="credit"><a href="https://demoland.gdwithgd.com" target="_blank" rel="noopener">Demoland / GD with GD</a><p>Inspired the editable-code and immediate-feedback approach. Our course sequence, exercise text, starters, and interface are independently made for FNF.</p></div><div class="credit"><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a><p>The technical reference for the HTML, CSS, and JavaScript fundamentals in these books.</p></div><div class="credit"><a href="https://github.com/processing/p5.js/tree/v1.11.10" target="_blank" rel="noopener">p5.js 1.11.10</a><p>Drawing library by the p5.js contributors. Distributed under the GNU LGPL 2.1. <a href="https://fnfbranding.com/vendor/p5-LICENSE.txt">License</a></p></div><div class="credit"><a href="https://github.com/mrdoob/three.js/tree/r160" target="_blank" rel="noopener">Three.js r160</a><p>3D library by the Three.js authors. <a href="https://fnfbranding.com/vendor/three-LICENSE.txt">MIT license</a></p></div></section><a class="button primary" href="#books">Explore all eight books</a></div>`;}
+function studio(l){const design=designDesk(l),free=l.id==='playground',b=bookFor(l.book),list=b?bookLessons(b.id):[],i=l.order,c=b?.chapters.find(c=>c.id===l.chapter);const next=!free?list[i+1]:null,prev=!free?list[i-1]:null;return `<div class="studio ${free?'free-studio':''} ${b?'book-'+b.id:''}"><div class="desk-bar"><button class="chapter-switch" data-action="chapters" aria-haspopup="dialog">${b?esc(b.name):'Free play'}<span>${free?'All files':`${two(i+1)} / ${list.length}`}</span></button><span class="desk-title">${c?`Chapter ${l.chapterNumber}: ${esc(c.title)}`:'Your own experiment'}</span><nav class="desk-pagination" aria-label="Exercise navigation">${prev?`<a href="#lesson/${prev.id}">Previous</a>`:''}${next?`<a href="#lesson/${next.id}">Next exercise</a>`:`<a href="#${b?'book/'+b.id:'books'}">${b?'Book overview':'All books'}</a>`}</nav></div><div class="studio-grid"><section class="lesson-intro" aria-label="Instructions"><div class="pane-heading info-heading"><span>Read & try</span><span>${free?'Your pace':l.minutes+' min'}</span><button class="mobile-edit" data-action="show-code">${design?'Try it':'Edit code'}</button></div><div class="info-scroll"><p class="lesson-breadcrumb">${free?'Free play':`${b.name} / Exercise ${two(i+1)}`}</p><h1>${esc(l.title)}</h1><p class="lead">${free?'Start with a plain paragraph. Add only the HTML, CSS, or JavaScript you want to explore.':esc(l.intro)}</p>${!free?`<section class="explanation lesson-explanation"><h2>How it works</h2><p>${esc(l.explain)}</p></section>${design?`<details class="code-guide"><summary>Go deeper</summary><p>${esc(l.more)}</p></details>`:`<details class="code-guide" open><summary>Read the new code</summary><dl>${guideMarkup(l)}</dl></details>`}<details class="prediction"><summary>Before you change anything</summary><p>${esc(l.predict)}</p></details><div class="try-prompt"><h2>Your turn</h2><p>${esc(l.task)}</p></div><details class="hint"><summary>A little hint</summary><p>${esc(l.hint)}</p></details><details class="expected-result"><summary>What to expect</summary><p>${esc(l.expected)}</p></details>${design?'':`<button class="suggestion-button" data-action="suggestion">${esc(l.change.label)}</button><p class="suggestion-caption">Applies one explained edit. Keep experimenting from there.</p>`}<section class="after-experiment"><h2>What do you notice?</h2><p>${esc(l.notice)}</p><details class="reflection-disclosure"><summary>Keep a note to yourself</summary><label class="sr-only" for="reflection">A note to yourself</label><textarea id="reflection" maxlength="4000" placeholder="What changed? What would you try next?">${esc(state.notes[l.id]||'')}</textarea></details><button class="button ${state.done.includes(l.id)?'':'primary'}" data-action="tried">${state.done.includes(l.id)?'Marked as tried ✓':'Mark as tried'}</button></section><a class="mdn-link" href="${l.ref}" target="_blank" rel="noopener">${design?esc(l.refName):libraryPaths[l.book]?b.name+' reference':'Book reference on MDN'}</a>`:'<div class="try-prompt"><h2>Your space to try things</h2><p>HTML is the content. CSS styles it. JavaScript can respond. All three files are available here.</p></div>'}<p class="workspace-note">${free?'Drafts stay in this browser.':design?(l.book==='naming'?'Your shortlist and writing stay in this browser. Save your sign and guide in exercise 12.':l.book==='strategy'?'Your two Side B drafts stay in this browser. Download your brief in exercise 12.':l.book==='typography'?'Your type choices and notes stay in this browser.':'Your colors carry over to related exercises. Changes save in this browser.'):l.book==='p5'?'The desk loads p5.js. Run starts a new drawing. Download HTML saves the sketch code and library, so you can reopen your tool offline.':l.book==='three'?'The desk supplies Three.js, the scene, a camera and a renderer. Download HTML includes this setup and your code.':l.mode==='console'?'The Output panel shows console.log messages. No HTML or CSS is needed yet.':l.document?'This exercise shows the complete HTML document.':b.id==='html'?'This editor contains page content. The preview supplies a blank HTML document around it.':b.id==='css'?'The HTML tab uses the HTML book’s elements. There is no JavaScript in these starters.':'The HTML tab provides the page. Your JavaScript runs after its elements exist.'}</p></div></section>${design?design.workbench(l):codeBench(l)}</div><dialog id="chapter-dialog" class="chapter-dialog" aria-labelledby="chapter-menu-title"><div class="dialog-heading"><h2 id="chapter-menu-title">${b?esc(b.name):'Choose a book'}</h2><button class="button small" data-action="close-chapters">Close</button></div><nav class="book-switches" aria-label="Books">${books.map(book=>`<a href="#book/${book.id}" ${b===book?'aria-current="page"':''}>${esc(book.name)}</a>`).join('')}</nav>${b?`<nav class="chapter-menu" aria-label="Chapters and exercises">${lessonMenu(b)}</nav><a class="button" href="#book/${b.id}">Book overview</a>`:'<p>Choose a book for guided exercises, or close this menu to keep experimenting.</p>'}</dialog></div>`;}
+function about(){return `<div class="about-page"><p class="opening">FNF Branding / Learning by making</p><h1>Small steps.<br><span>Clear reasons.</span></h1><p class="lead"><a href="#book/strategy">Brand Strategy</a>, <a href="#book/color">Color Theory</a>, <a href="#book/typography">Typography</a> and <a href="#book/naming">Naming &amp; Voice</a> explore branding without code. Write a brief, test a name, make a palette and design a poster for Side B, a neighborhood record shop. The shop and its visitors are fictional. Five self-guided books introduce web design from the beginning. Each starter uses ideas introduced earlier, plus the new idea explained in that exercise.</p><section><h2>A path you can follow</h2><p>HTML has 20 exercises across five chapters. CSS has 25 across six. JavaScript has 24 across six. Then choose p5.js for drawing or Three.js for sculpture. Each has 16 exercises in four chapters. Go in order for the first pass; every exercise remains open for revisiting.</p><p>The early HTML examples have no added styling or scripts. CSS examples use familiar HTML. JavaScript starts with console output and reaches webpage interaction only after values, variables, conditions, arrays, functions, and properties.</p></section><section><h2>Your work</h2><p>Code, notes, and progress are saved in this browser. They do not sync. Storage may be cleared by browser settings, so download work you want to keep. Early JavaScript exercises download a .js source file; page exercises download HTML. The coding preview runs in an isolated frame and blocks external services.</p>${Object.keys(legacyDrafts).length?'<p><a href="#earlier-work">Open drafts from the previous course</a>. They remain separate from the new exercises.</p>':''}</section><section><h2>Sources and inspiration</h2><div class="credit"><a href="#book/strategy">Brand Strategy / Further reading</a><p>Each exercise links to a reading on audience research, positioning, voice or testing. The shop stories and activities are original to FNF.</p></div><div class="credit"><a href="#book/naming">Naming &amp; Voice / Further reading</a><p>Explore name development, writing for different situations and style guides. The examples are for practice. These exercises don’t check whether a name is available.</p></div><div class="credit"><a href="https://demoland.gdwithgd.com" target="_blank" rel="noopener">Demoland / GD with GD</a><p>Inspired the editable-code and immediate-feedback approach. Our course sequence, exercise text, starters, and interface are independently made for FNF.</p></div><div class="credit"><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a><p>The technical reference for the HTML, CSS, and JavaScript fundamentals in these books.</p></div><div class="credit"><a href="https://github.com/processing/p5.js/tree/v1.11.10" target="_blank" rel="noopener">p5.js 1.11.10</a><p>Drawing library by the p5.js contributors. Distributed under the GNU LGPL 2.1. <a href="https://fnfbranding.com/vendor/p5-LICENSE.txt">License</a></p></div><div class="credit"><a href="https://github.com/mrdoob/three.js/tree/r160" target="_blank" rel="noopener">Three.js r160</a><p>3D library by the Three.js authors. <a href="https://fnfbranding.com/vendor/three-LICENSE.txt">MIT license</a></p></div></section><a class="button primary" href="#books">Explore all nine books</a></div>`;}
 function earlierWork(){return `<div class="about-page"><h1>Earlier drafts</h1><p class="lead">Copies of your saved work from the previous ten-exercise course. Opening a copy in Free play leaves the original untouched.</p><div class="legacy-list">${Object.keys(legacyDrafts).map((id,i)=>`<div><p>${esc(id)}</p><button class="button" data-action="open-legacy" data-index="${i}">Open a copy in Free play</button></div>`).join('')||'<p>No earlier drafts were found in this browser.</p>'}</div><a href="#books">Back to the books</a></div>`;}
 function fileDescription(){if(libraryPaths[active?.book])return bookFor(active.book).name+' / sketch';return tab==='html'?'HTML / content':tab==='css'?'CSS / style':'JavaScript / instructions';}
 function paintEditor(){const e=$('#code-editor');if(!e||!active)return;e.value=draft()[tab];e.setAttribute('aria-label',tab.toUpperCase()+' code');$('#file-description').textContent=fileDescription();$('#editor-panel').setAttribute('aria-labelledby','tab-'+tab);document.querySelectorAll('[data-action="file"]').forEach(b=>{const selected=b.dataset.file===tab;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;});paintLines();}
@@ -3106,7 +3836,7 @@ function runPreview(){clearTimeout(timer);if(!active||!$('#preview'))return;curr
 function paintWidth(){const f=$('#preview'),n=$('#preview-width');if(f&&n)n.textContent=Math.round(f.getBoundingClientRect().width)+' px';}
 function download(){if(libraryPaths[active.book]&&!libraryCode[active.book]){notify('Wait for the library to load, then download again.');return;}const jsOnly=active.mode==='console';const blob=new Blob([jsOnly?draft().js:assembled(draft())],{type:jsOnly?'text/javascript;charset=utf-8':'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fnf-'+active.id+(jsOnly?'.js':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify(jsOnly?'JavaScript source downloaded. Open it in a text editor to keep working.':'HTML downloaded. Open the file in a browser to see your page.');}
 const oldRoutes={hello:'html-words',structure:'html-link',color:'css-first-rule',type:'css-font-family',space:'css-padding',layout:'css-grid-fractions',responsive:'css-media',interaction:'js-click',motion:'css-hover',make:'js-project'};
-function render(){clearTimeout(timer);for(const selector of ['#reset-dialog','#chapter-dialog','#ty-dialog','#ct-dialog','#bs-dialog'])if($(selector)?.open)$(selector).close();active=null;undoReset=null;paused=false;phone=false;focused=false;document.body.classList.remove('focus-preview');const hash=location.hash||'#home',parts=hash.slice(1).split('/');let markup,title='FNF / Branding and web design';
+function render(){clearTimeout(timer);for(const selector of ['#reset-dialog','#chapter-dialog','#ty-dialog','#ct-dialog','#bs-dialog','#nv-dialog'])if($(selector)?.open)$(selector).close();active=null;undoReset=null;paused=false;phone=false;focused=false;document.body.classList.remove('focus-preview');const hash=location.hash||'#home',parts=hash.slice(1).split('/');let markup,title='FNF / Branding and web design';
  if(parts[0]==='lesson'){active=byId(parts[1])||byId(oldRoutes[parts[1]]);if(active){tab=active.file;state.last[active.book]=active.id;markup=studio(active);title=active.title+' / FNF';}else markup=home();}
  else if(parts[0]==='branding'){const b=bookFor(parts[1]);markup=designBook(b)?bookPage(b,parts[2]):brandingPage();title=(designBook(b)?b.name:'Branding')+' / FNF';}
  else if(parts[0]==='playground'){active=playground;tab='html';markup=studio(active);title='Free play / FNF';}

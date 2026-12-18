@@ -6,11 +6,13 @@ A self-guided design playground for complete beginners. Web design is split into
 
 ## Branding
 
-Book 06, Brand Strategy, starts the three-book Side B project with four chapters and twelve exercises. Two audiences keep independent drafts. The learner chooses a visitor, compares alternatives, tests a promise and hands off a design brief. Keep visitor replies labeled as fictional or supplied by a reader. Preserve user-authored text as plain text, and keep the handoff to either design book optional.
+Book 06, Brand Strategy, starts the four-book Side B project with four chapters and twelve exercises. Two audiences keep independent drafts. The learner chooses a visitor, compares alternatives, tests a promise and hands off a design brief. Keep visitor replies labeled as fictional or supplied by a reader. Preserve user-authored text as plain text, and keep the handoff to either design book optional.
 
 Book 07, Color Theory, works without coding. Its four chapters and twelve exercises use the book index, lesson controls and progress system. Color controls replace the source editor and artwork replaces the iframe. It covers HSL and color relationships, light and ink, perception and luminance, studio comparisons, and testing a palette against a concrete audience brief. Keep the exercises usable on screen or by a small group. The numeric check applies to solid sRGB text pairs only.
 
-Book 08, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to all three books at #branding.
+Book 08, Typography, uses the same desk. Its four chapters and twelve exercises build from letterforms through spacing and hierarchy to a Side B wordmark, poster, ticket and reading test. Keep examples usable without external font requests. Never overwrite Color Theory when borrowing its palette. The Branding shelf links to all four books at #branding.
+
+Book 09, Naming & Voice, brings an optional strategy brief into a name workshop. The two visits have separate shortlists, test responses and writing guides. The name chosen in exercise 06 is a snapshot. A learner can explicitly apply it in the palette or wordmark exercise, which copies the text while preserving other design decisions. Name testing here is feedback from the learner or reader, with no automated grading or name availability checks.
 
 ## Learning contract
 

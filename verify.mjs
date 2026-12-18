@@ -1,14 +1,14 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','strategy.js','strategy-lessons.js','color.js','typography.js','type-lessons.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','strategy.js','strategy-lessons.js','color.js','typography.js','type-lessons.js','naming.js','naming-lessons.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
-assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','strategy','color','typography']);
-assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12,12,12]);
-assert.equal(books.reduce((count,b)=>count+b.chapters.length,0),37);
-assert.equal(new Set(lessons.map(l=>l.id)).size,137);
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','strategy','color','typography','naming']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12,12,12,12]);
+assert.equal(books.reduce((count,b)=>count+b.chapters.length,0),41);
+assert.equal(new Set(lessons.map(l=>l.id)).size,149);
 const typeLessons=lessons.filter(l=>l.book==='typography');
 assert.deepEqual(typeLessons.map(l=>l.id),['families','anatomy','styles','kerning','tracking','leading','measure','hierarchy','pairing','wordmark','poster','proof'].map(id=>'type-'+id));
 assert.ok(typeLessons.every(l=>l.mode==='typography'));
@@ -17,7 +17,7 @@ for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.bo
  l.introduces.forEach(c=>seen.add(c));
  for(const key of ['title','intro','explain','task','hint','predict','expected','notice'])assert.ok(typeof l[key]==='string'&&l[key].trim().length>0,`${l.id}: ${key}`);
  assert.ok(b.chapters.some(c=>c.id===l.chapter),l.id);
- if(['strategy','color','typography'].includes(l.mode)){assert.ok(l.more&&l.panel&&l.label,l.id);assert.deepEqual(l.files,[]);continue;}
+ if(['strategy','color','typography','naming'].includes(l.mode)){assert.ok(l.more&&l.panel&&l.label,l.id);assert.deepEqual(l.files,[]);continue;}
  assert.ok(l.guide.length>0);
  for(const[from]of l.change.replacements||[[l.change.from,l.change.to]])assert.ok(l[l.change.file].includes(from),`${l.id}: suggested edit not found`);
  assert.doesNotThrow(()=>new vm.Script(l.js),l.id);
@@ -72,7 +72,7 @@ h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML
 assert.ok(h.get('#main').innerHTML.includes('href="#book/typography"'));
 const branding=harness();
 branding.run("location.hash='#branding';render()");
-for(const id of ['strategy','color','typography'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
+for(const id of ['strategy','color','typography','naming'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
 branding.run("location.hash='#branding/typography/brief';render()");
 assert.ok(branding.get('#main').innerHTML.includes('href="#lesson/type-poster"'));
 assert.ok(!branding.get('#main').innerHTML.includes('href="#lesson/type-kerning"'));
@@ -200,6 +200,56 @@ visitDesk('type-wordmark');push(markEvents,{ty:'caps'});
 const priorType=savedDesk('fnf-type-v1');assert.equal(priorType.brief,0);push(markEvents,{ty:'strategy'});
 assert.deepEqual(savedDesk('fnf-type-v1'),{...priorType,brief:1});
 assert.equal(getBrief().promise,'Hear both sides on headphones.');
+// Test both independent name drafts, the concealed reader view, and cross-book opt-in.
+const nvEvents=eventsFor('.nv');
+const visitNaming=id=>visitDesk('naming-'+id);
+const nvClick=nv=>push(nvEvents,{nv});
+const nvWrite=(nvField,value)=>nvEvents.input({target:{dataset:{nvField},value,setAttribute(){}}});
+const nvPreview=()=>bs.get('#nv-result').innerHTML;
+const chosenShop=()=>bs.run('NamingBook.getName()');
+assert.equal(chosenShop(),'');
+visitNaming('clues');nvClick('clue-2');nvClick('example');
+assert.match(nvPreview(),/Veylo/);assert.match(nvPreview(),/Independent record shop/);
+visitNaming('mixer');nvWrite('mix','Sunrise Spin');nvClick('brief');
+assert.equal(savedDesk('fnf-naming-v1').audience,1);
+assert.match(nvPreview(),/Hear both sides on headphones/);
+nvWrite('mix','달 & <Spin>');visitNaming('shortlist');nvClick('slot-1');nvClick('example');
+assert.match(nvPreview(),/달 &amp; &lt;Spin&gt;/);nvClick('undo');assert.doesNotMatch(nvPreview(),/달/);nvClick('example');
+visitNaming('sound');nvWrite('heard1','Dahl & Spin');assert.match(nvPreview(),/Dahl/);
+visitNaming('recall');nvClick('example');const readCard=()=>bs.get('#nv-card').innerHTML;
+assert.ok(bs.get('#nv-dialog').open);assert.doesNotMatch(readCard(),/달/);
+nvClick('manual');assert.match(readCard(),/달/);nvClick('hide');assert.doesNotMatch(readCard(),/달/);
+nvWrite('answer','Spin');nvClick('compare');assert.match(readCard(),/From memory/);
+visitNaming('choice');nvClick('example');assert.equal(chosenShop(),'달 & <Spin>');assert.match(nvPreview(),/Dahl/);
+visitNaming('shortlist');nvWrite('b','W'.repeat(35));
+assert.equal(chosenShop(),'달 & <Spin>');assert.equal(savedDesk('fnf-naming-v1').drafts[1].b.length,24);
+visitNaming('choice');assert.doesNotMatch(nvPreview(),/Dahl/);
+visitNaming('voice');nvClick('voice-2');assert.match(nvPreview(),/Needles down/);
+visitNaming('words');nvWrite('rule','Speak to one DJ.');
+visitNaming('tone');nvWrite('energy','2');nvClick('scenario-1');nvWrite('energy','0');nvClick('scenario-0');
+assert.match(nvPreview(),/Excited/);
+visitNaming('messages');nvWrite('invite','Play a record Saturday.');nvClick('message-1');nvWrite('delay','Back at 11:30 PM.');
+visitNaming('reader');nvClick('example');assert.match(readCard(),/Back at 11:30/);assert.doesNotMatch(readCard(),/달|Side B/);
+nvWrite('match','One clear request');
+visitNaming('guide');nvClick('example');const guideFile=await briefFile.text();
+assert.match(guideFile,/달 & <Spin>/);assert.match(guideFile,/Speak to one DJ/);assert.match(guideFile,/One clear request/);
+nvClick('sign');const signFile=await briefFile.text();
+assert.match(signFile,/^<svg/);assert.match(signFile,/달 &amp; &lt;Spin&gt;/);assert.doesNotMatch(signFile,/<Spin>/);
+visitNaming('mixer');nvClick('audience-0');assert.match(nvPreview(),/Sunrise Spin/);assert.equal(chosenShop(),'');
+nvClick('audience-1');assert.equal(chosenShop(),'달 & <Spin>');
+assert.equal(harness(Object.fromEntries(bs.storage)).run('NamingBook.getName()'),chosenShop());
+const blockedNaming=harness({},true);blockedNaming.run("location.hash='#lesson/naming-guide';render()");
+assert.match(blockedNaming.get('#nv-save').textContent,/In memory/);
+const badNaming=harness({'fnf-naming-v1':'{"audience":3,"drafts":[{"name":17,"slot":28,"energy":99}]}'});
+badNaming.run("location.hash='#lesson/naming-tone';render()");assert.equal(badNaming.run('NamingBook.getName()'),'');
+visitDesk('color-palette');const oldPalette=savedDesk('fnf-color-v1');assert.equal(oldPalette.shopName,'');
+push(paletteEvents,{ct:'name'});assert.deepEqual(savedDesk('fnf-color-v1'),{...oldPalette,shopName:chosenShop()});
+assert.match(bs.get('#ct-identity').innerHTML,/달 &amp; &lt;Spin&gt;/);
+push(paletteEvents,{ct:'sideb'});assert.deepEqual(savedDesk('fnf-color-v1'),oldPalette);
+visitDesk('type-wordmark');const oldMark=savedDesk('fnf-type-v1');assert.equal(oldMark.shopName,'');
+push(markEvents,{ty:'name'});assert.deepEqual(savedDesk('fnf-type-v1'),{...oldMark,shopName:chosenShop()});
+visitDesk('type-poster');push(markEvents,{ty:'ticket'});assert.match(await briefFile.text(),/달 &amp; &lt;SPIN&gt;/);
+visitDesk('type-wordmark');push(markEvents,{ty:'sideb'});assert.deepEqual(savedDesk('fnf-type-v1'),oldMark);
 const typeLab=harness({'fnf-type-v1':'{malformed'}),typeEvents={};
 typeLab.get('.ty').addEventListener=(name,fn)=>{typeEvents[name]=fn;};
 const visitType=id=>typeLab.run("location.hash='#lesson/type-"+id+"';render()");
@@ -237,17 +287,18 @@ assert.match(typeLab.get('#ty-test').innerHTML,/First Spin/);
 const noTypeStorage=harness({},true);
 noTypeStorage.run("location.hash='#lesson/type-poster';render()");
 assert.match(noTypeStorage.get('#ty-art').innerHTML,/<svg\b/);
-for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
-for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(['strategy','color','typography'].includes(l.mode)){
- const typography=l.mode==='typography',strategy=l.mode==='strategy';
- assert.ok(html.includes(strategy?'Strategy controls':typography?'Type controls':'Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
+for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name.replaceAll('&','&amp;')));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
+for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(['strategy','color','typography','naming'].includes(l.mode)){
+ const naming=l.mode==='naming',typography=l.mode==='typography',strategy=l.mode==='strategy';
+ assert.ok(html.includes(naming?'Naming controls':strategy?'Strategy controls':typography?'Type controls':'Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
  assert.ok(html.includes('Mark as tried')&&html.includes('Your turn'));
  if(typography){
   assert.ok(h.get('#ty-art').innerHTML.length>0,l.id);
   assert.doesNotMatch(h.get('#ty-art').innerHTML,/\b(?:NaN|undefined)\b/,l.id);
  }
  if(strategy){assert.ok(h.get('#bs-result').innerHTML.length>0);assert.doesNotMatch(h.get('#bs-result').innerHTML,/\b(?:NaN|undefined)\b/,l.id);}
- if(l.id!=='strategy-brief')h.run(strategy?'StrategyBook.example()':typography?'TypographyBook.example()':'ColorChapter.example()');
+ if(naming){assert.ok(h.get('#nv-result').innerHTML.length>0);assert.doesNotMatch(h.get('#nv-result').innerHTML,/\b(?:undefined|NaN)\b/,l.id);}
+ if(l.id!=='strategy-brief'&&l.id!=='naming-guide')h.run(naming?'NamingBook.example()':strategy?'StrategyBook.example()':typography?'TypographyBook.example()':'ColorChapter.example()');
  continue;
 }assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
@@ -265,7 +316,7 @@ h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
 const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('designDesk(active).mount()')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
-for(const f of ['strategy.js','strategy-lessons.js','strategy.css','typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
+for(const f of ['naming.js','naming-lessons.js','naming.css','strategy.js','strategy-lessons.js','strategy.css','typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
 // Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
 const threeEnv=vm.createContext({console:{warn(){}}});
 vm.runInContext(h.c.vendor.three,threeEnv);
@@ -304,4 +355,4 @@ for(const lesson of lessons.filter(l=>['p5','three'].includes(l.book))){
  }
 }
 assert.ok(offline.includes('p5.js v1.11.10')&&offline.includes('Three.js Authors'));
-console.log('Passed: 8 books / 37 chapters / 137 exercises; strategy, color and typography interactions; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
+console.log('Passed: 9 books / 41 chapters / 149 exercises; strategy, naming, color and typography interactions; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');

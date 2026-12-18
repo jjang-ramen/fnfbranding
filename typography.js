@@ -32,7 +32,7 @@ const TypographyBook=(()=>{
   measure:['Line length','Try short lines',{measure:15},'presentation',['measure','align']],
   hierarchy:['Reading order','Lead with the time',{order:2},'readers',['order']],
   pairing:['Type pairing','Try a serif title',{title:0,body:1},'basics',['title','body']],
-  wordmark:['Shop name','Try a bold wordmark',{mark:1,heavy:1,caps:1,spacing:-4},'basics',['brief','mark','heavy','caps','spacing']],
+  wordmark:['Shop name','Try a bold wordmark',{mark:1,heavy:1,caps:1,spacing:-4},'basics',['brief','shopName','mark','heavy','caps','spacing']],
   poster:['Event design','Try the ticket',{format:1},'readers',['priority','title','body','detail','palette','format']],
   proof:['Visitor test','Five-second test',{},'readers',['memory','revision','again']]
  };
@@ -42,7 +42,7 @@ const TypographyBook=(()=>{
  }
  const storage='fnf-type-v1';
  const initial={sample:'Rag',guide:0,face:0,bold:0,italic:0,pair:0,gap:8,tracking:0,lower:0,leading:95,measure:28,align:0,order:0,
-  title:1,body:1,brief:0,mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
+  title:1,body:1,brief:0,shopName:'',mark:0,heavy:0,caps:0,spacing:0,priority:0,detail:18,palette:null,format:0,memory:'',revision:'',again:''};
  const bounds={guide:[0,4],gap:[-48,24],tracking:[-10,22],leading:[85,205],measure:[12,44],order:[0,2],title:[0,2],body:[0,2],mark:[0,2],spacing:[-8,16],detail:[12,22]};
  const validPalette=p=>Array.isArray(p)&&p.length===3&&p.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c));
  let s,lesson,undo,clock,fromColor;
@@ -56,6 +56,7 @@ const TypographyBook=(()=>{
    if(typeof initial[k]==='string'&&typeof v==='string')out[k]=v.slice(0,k==='sample'?12:600);
    if(typeof initial[k]==='number'&&Number.isInteger(v)&&v>=min&&v<=max)out[k]=v;
   }
+  out.shopName=ShopName.clean(data.shopName);
   if(validPalette(data.palette))out.palette=data.palette;
   return out;
  }
@@ -71,7 +72,13 @@ const TypographyBook=(()=>{
  const time=['10 AM','12 AM'];
  const day=['SUN 21 JUN','SAT 20 JUN'];
  const audience=['Sunday · Welcome someone buying a record for the first time.','Midnight · Help a DJ spot a limited release before the doors open.'];
- const word=()=>s.caps?'SIDE B':'Side B';
+ const shopName=()=>s.shopName||'Side B';
+ const word=()=>s.caps?shopName().toUpperCase():shopName();
+ // Reserve the widest setting so the size stays steady while learners adjust tracking.
+ function markWidth(){
+  const name=word();
+  return ShopName.width(name,faces[s.mark],s.heavy?700:400)+Array.from(name).length*bounds.spacing[1]/100+.2;
+ }
  const colors=()=>s.palette||(s.brief?['#251937','#fff2c8','#ff6747']:['#ffdb93','#24201f','#e7461c']);
  const action=(name,text,pressed)=>`<button type="button" data-ty="${name}"${pressed===undefined?'':' aria-pressed="'+!!pressed+'"'}>${text}</button>`;
  const row=(...items)=>'<div class="ct-buttons">'+items.join('')+'</div>';
@@ -104,7 +111,7 @@ const TypographyBook=(()=>{
    case 'type-measure':return slider('measure','Line length')+row(action('short','Short'),action('long','Long'))+choice('align','Alignment',['Left','Center'])+note('One ch is the width of the digit 0 in this font. The column stops at the edge of the paper. Choose Focus preview for extra room.');
    case 'type-hierarchy':return choice('order','What stands out?',['All equal','Title first','Time first'])+note('Ask someone to glance at the notice. Which line can they repeat without looking back?');
    case 'type-pairing':return pairedFaces()+row(action('one','Match the title'))+note('The wording, sizes and positions stay fixed. Keep an eye on the time and place as you change the details.');
-   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
+   case 'type-wordmark':return choice('brief','Audience',['Sunday','Midnight'])+audienceText()+SideBGuide.controls(action)+ShopName.controls(action,s.shopName)+choice('mark','Wordmark',families)+row(action('heavy','Bold',s.heavy),action('caps','Capitals',s.caps))+slider('spacing','Letter spacing')+'<a href="#lesson/type-poster">See it on the poster ↗</a>';
    case 'type-poster':return choice('format','View',['Poster','Ticket'])+choice('priority','Reading order',['Title first','Time first'])+slider('detail','Detail size')+pairedFaces()+
     row(action('palette','Use my colors',!!s.palette),action('house','House colors',!s.palette))+
     '<small id="ty-color-status" role="status"></small><p><a href="#lesson/type-wordmark">Edit audience and wordmark ↗</a></p><a href="#lesson/color-palette">Make a palette in Color Theory ↗</a>';
@@ -193,19 +200,22 @@ const TypographyBook=(()=>{
   </div>`+note(pairing?families[title]+' title / '+families[details]+' details':['One size, one weight','Title first','Time first'][emphasis]);
  }
  function markStudy(){
-  const mark=`<span style="font-family:${font(s.mark)};font-weight:${s.heavy?700:400};letter-spacing:${s.spacing/100}em">${word()}</span>`;
+  const mark=`<span dir="auto" style="--mark-width:${markWidth()};font-family:${font(s.mark)};font-weight:${s.heavy?700:400};letter-spacing:${s.spacing/100}em">${esc(word())}</span>`;
   const [bg,ink,accent]=colors();
   return tag('Shop sign')+`<div class="ty-sign" style="background:${bg};color:${ink}">${mark}</div>`+
-   tag('Record spine')+`<div class="ty-spine" style="background:${ink};color:${bg}">${mark}<i style="background:${accent}"></i><b>SB—007</b></div>`+
+   tag('Record spine')+`<div class="ty-spine" style="background:${ink};color:${bg}">${mark}<i style="background:${accent}"></i><b>${s.shopName?'№ 007':'SB—007'}</b></div>`+
    note('Same name, same spacing. Read the spine from an arm’s length away.');
  }
  // Separate SVG layouts keep the ticket and the full-size poster usable away from the desk.
- function print(ticket=false){
+ function print(ticket=false,clipId='ty-window'){
   const [paper,ink,accent]=colors(),i=s.brief;
   const w=ticket?532:432,h=ticket?214:550;
-  const title=tone[i],when=time[i],date=day[i],venue='Side B / Room 2';
+  const title=tone[i],when=time[i],date=day[i],venue=shopName()+' / Room 2';
+  const location=s.shopName?'Listening room 2':venue;
   const type=(text,x,y,size,family,weight=400,extra='')=>`<text x="${x}" y="${y}" font-family="${font(family)}" font-size="${size}" font-weight="${weight}" fill="${ink}" ${extra}>${esc(text)}</text>`;
-  const shop=type(word(),20,ticket?35:47,ticket?25:36,s.mark,s.heavy?700:400,'letter-spacing="'+(s.spacing/100)+'em"');
+  const width=markWidth(),showLabel=!ticket&&width*36<=260;
+  const size=Math.min(ticket?25:36,(ticket?352:384)/width);
+  const shop=type(word(),20,ticket?35:47,size,s.mark,s.heavy?700:400,'letter-spacing="'+(s.spacing/100)+'em"');
   const line=(y,x)=>`<path stroke="${ink}" stroke-width="1.5" d="M20 ${y}H${x}"/>`;
   const vinyl=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${accent}"/>${Array.from({length:9},(_,n)=>`<circle r="${r*(.42+.06*n)}" fill="none" stroke="${ink}" stroke-width="${n%3===0?2.7:1}"/>`).join('')}<circle r="${r*.32}" fill="${ink}"/><circle r="${r*.058}" fill="${paper}"/></g>`;
   const headline=s.priority?when:title,secondary=s.priority?title:when;
@@ -214,16 +224,16 @@ const TypographyBook=(()=>{
   const data=ticket?
    shop+line(46,377)+type(headline,18,111,large*.88,mainFace,700)+
    type(secondary,20,149,27,secondFace,700)+line(162,377)+
-   type(date,20,193,s.detail*.84,s.body)+type(venue,377,193,s.detail*.84,s.body,400,'text-anchor="end"')+
+   type(date,20,193,s.detail*.84,s.body)+type(location,377,193,s.detail*.84,s.body,400,'text-anchor="end"')+
    `<path stroke="${ink}" stroke-dasharray="6 5" d="M396 0V214"/>`+
    vinyl(464,85,53)+type('ADMIT ONE',464,176,15,2,700,'text-anchor="middle"')+type('№ 013',464,196,12,2,400,'text-anchor="middle"'):
-   shop+type('LISTENING ROOM',412,42,14,2,700,'text-anchor="end"')+line(62,412)+
+   shop+(showLabel?type('LISTENING ROOM',412,42,14,2,700,'text-anchor="end"'):'')+line(62,412)+
    type(headline,18,152,large,mainFace,700)+
-   `<defs><clipPath id="ty-window"><rect x="20" y="175" width="392" height="230"/></clipPath></defs>
-   <g clip-path="url(#ty-window)">${vinyl(95,275,192)}${vinyl(345,323,163)}</g>`+
+   `<defs><clipPath id="${clipId}"><rect x="20" y="175" width="392" height="230"/></clipPath></defs>
+   <g clip-path="url(#${clipId})">${vinyl(95,275,192)}${vinyl(345,323,163)}</g>`+
    type(secondary,18,470,s.priority?45:60,secondFace,700)+line(489,412)+
-   type(date,20,524,s.detail,s.body)+type(venue,412,524,s.detail,s.body,400,'text-anchor="end"');
-  return `<svg class="ty-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}, ${date}, ${when}, ${venue}"><rect width="100%" height="100%" fill="${paper}"/>${data}</svg>`;
+   type(date,20,524,s.detail,s.body)+type(location,412,524,s.detail,s.body,400,'text-anchor="end"');
+  return `<svg class="ty-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}, ${date}, ${when}, ${esc(venue)}"><rect width="100%" height="100%" fill="${paper}"/>${data}</svg>`;
  }
  function renderArt(){
   switch(lesson.id){
@@ -259,7 +269,7 @@ const TypographyBook=(()=>{
  function test(timed){
   clearTimeout(clock);
   const dialog=$('#ty-dialog'),art=$('#ty-test');
-  art.innerHTML=print().replaceAll('ty-window','ty-test-window');
+  art.innerHTML=print(false,'ty-test-window');
   dialog.showModal();
   if(timed)clock=setTimeout(()=>{
    if(dialog.isConnected&&dialog.open)art.innerHTML='<div class="ct-memory"><b>What did you see?</b><p>What’s happening? When is it? Where would you go?</p></div>';
@@ -271,13 +281,13 @@ const TypographyBook=(()=>{
  }
  function download(which){
   const notes=which==='notes';
-  const text=['Side B / Typography',audience[s.brief],tone[s.brief]+' · '+day[s.brief]+' · '+time[s.brief]+' · Side B / Room 2','',
+  const text=[shopName()+' / Typography',audience[s.brief],tone[s.brief]+' · '+day[s.brief]+' · '+time[s.brief]+' · '+shopName()+' / Room 2','',
    'Wordmark · '+word()+' / '+families[s.mark]+(s.heavy?' bold':' regular')+' / '+s.spacing+' hundredths of an em',
    'Title · '+families[s.title],'Details · '+families[s.body]+' / '+s.detail+' px on poster',s.priority?'Time first':'Title first',
    'Paper / ink / accent · '+colors().join(' / '),'','First look',s.memory,'','One revision',s.revision,'','Second look',s.again].join('\n');
   const blob=new Blob([notes?text:print(which==='ticket')],{type:notes?'text/plain;charset=utf-8':'image/svg+xml;charset=utf-8'});
   const a=document.createElement('a'),url=URL.createObjectURL(blob);
-  a.href=url;a.download='side-b-'+which+(notes?'.txt':'.svg');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  a.href=url;a.download=(s.shopName?'fnf-':'side-b-')+which+(notes?'.txt':'.svg');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function adjust(e){
   const el=e.target,k=el.dataset.tyInput;
@@ -304,6 +314,11 @@ const TypographyBook=(()=>{
    notify('Starter restored. Undo reset is below the controls.');
   }else if(k==='undo'&&undo){Object.assign(s,undo);undo=null;}
   else if(k==='strategy')SideBGuide.apply(s);
+  else if(k==='name'){
+   const name=ShopName.read();
+   if(!name){notify('Choose a name in Naming & Voice first.');return;}
+   s.shopName=name;
+  }else if(k==='sideb')s.shopName='';
   else if(k==='palette'){
    const incoming=read('fnf-color-v1').palette;
    if(!validPalette(incoming)){

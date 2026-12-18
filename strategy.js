@@ -161,8 +161,8 @@ const StrategyBook=(()=>{
     case 'revision':return field('revision','Try one change',d.original)+row(button('keep-0','Keep original',!s.keep||!s.revision.trim()),button('keep-1','Use revision',s.keep&&!!s.revision.trim()))+
      help('Say each version out loud. Keep the one your shop can deliver. Your original stays here for comparison.')+link('strategy-test','Repeat the test');
     case 'brief':return picker()+field('cue','One instruction for a designer',d.cue)+
-     help('A blank instruction uses the example. In either design exercise choose Use my audience to bring in the selected visitor.')+
-     `<div class="bs-next">${link('color-palette','Try it in Color Theory')}${link('type-wordmark','Try it in Typography')}</div>`;
+     help('A blank instruction uses the example. In Naming & Voice, choose Use my brief. In Color Theory or Typography, choose Use my audience.')+
+     `<div class="bs-next">${link('naming-mixer','Find a name for this audience')}${link('color-palette','Try it in Color Theory')}${link('type-wordmark','Try it in Typography')}</div>`;
    }
   }
  }

@@ -139,6 +139,12 @@
 .ct-identity{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;align-items:stretch}
 .ct-ticket{border:1px solid;padding:10%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font:clamp(10px,1vw,17px)/1.2 var(--mono)}
 .ct-ticket b{font:800 clamp(24px,3.1vw,56px)/1 var(--sans);letter-spacing:-.085em}
+.ct-ticket.ct-named{container-type:inline-size;min-width:0;gap:4px}
+.ct .ct-identity .ct-ticket.ct-named b,.ct #ct-dialog .ct-ticket.ct-named b{
+ font-size:clamp(11px,calc(192cqw / var(--ct-units)),30cqw);
+ letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere
+}
+.ct-stub b,.ct-proof b{overflow-wrap:anywhere}
 .ct-ticket i{height:24%;border-radius:50%}
 .ct-ticket strong{padding-top:10%;border-top:1px dashed}
 .ct-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}

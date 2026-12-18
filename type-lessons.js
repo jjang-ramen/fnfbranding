@@ -120,7 +120,7 @@ typeStudy(4,'wordmark',{
   intro:"Make a record shop name recognizable at two very different sizes.",
   minutes:8,
   explain:"A wordmark is a distinctive way of setting a name so people can recognize it again. Side B is a record shop. Sunday welcomes first-time visitors. Midnight is for DJs. Picture one of those visitors scanning a shelf of records.",
-  task:"Pick an audience. Choose a family for Side B. Try Bold, then Capitals, one change at a time. Adjust Letter spacing while you watch the small record spine.",
+  task:"Pick an audience. Keep Side B or choose Use my name if you saved one in Naming & Voice. Try each family, then Bold and Capitals. Adjust Letter spacing while watching the record spine.",
   predict:"Which detail of the large name will be hardest to see on the spine?",
   hint:"Cover the large version. Check whether you can still separate the letters and see the space before B.",
   expected:"The same choices appear at both sizes. A gap that looks generous on a large sign can become hard to see on a spine.",

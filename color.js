@@ -1,4 +1,28 @@
 'use strict';
+// Color and type borrow a name only when the learner selects it.
+const ShopName=(()=>{
+ let pen;
+ function clean(v){
+  if(typeof v!=='string')return '';
+  const line=v.replace(/[\u0000-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff]/gu,' ').replace(/\s+/gu,' ').trim();
+  return Array.from(line).slice(0,24).join('').trim();
+ }
+ const read=()=>typeof NamingBook==='undefined'?'':clean(NamingBook.getName());
+ function width(text,family,weight){
+  if(pen===undefined)pen=document.createElement('canvas').getContext?.('2d')||null;
+  if(!pen)return Array.from(text).length;
+  pen.font=(weight||400)+' 100px '+family;
+  return pen.measureText(text).width/100;
+ }
+ function controls(action,current){
+  const fromBook=read();
+  if(!fromBook&&!current)return '<small class="ct-handoff"><a href="#lesson/naming-choice">Choose a shop name ↗</a></small>';
+  const name=fromBook||current;
+  return '<div class="ct-handoff"><small><a href="#lesson/naming-choice">Shop name ↗</a> · '+esc(name)+'</small>'+
+   '<div class="ct-buttons">'+(fromBook?action('name','Use my name',current===fromBook):'')+action('sideb','Use Side B',!current)+'</div></div>';
+ }
+ return {clean,read,width,controls};
+})();
 // Both design desks can borrow a Side B audience without changing the strategy.
 const SideBGuide=(()=>{
  function read(){
@@ -230,7 +254,7 @@ const ColorChapter=(()=>{
   explain:"Pick a brief, a short description of the visitor and what the shop wants them to do. Paper covers the main surface. Ink carries words and lines. Accent marks a detail that repeats on the record sleeve and the ticket. The three jobs link the two pieces.",
   task:"Choose an audience and a starting palette. Save A. Change just the accent in B by clicking its swatch or typing a hex code. Compare the sleeve and ticket at both sizes. Keep your preferred version as B.",
   predict:"Should someone notice the name, the door time or the edition number first?",
-  hint:"Use my sleeve brings in B from 09. Use my wheel brings in 03. If you prefer the saved one, choose Swap A and B. The next exercise uses B.",
+  hint:"Use my sleeve brings in B from 09. Use my wheel brings in 03. If you saved a name in Naming & Voice, try Use my name. The next exercise uses B.",
   expected:"The comparison names which roles changed. Changing only the accent updates the record, dot and ticket stamp while the lettering stays fixed.",
   notice:"What makes these pieces look like they came from the same shop when the name is too small to read?",
   more:"Choosing another brief changes the audience and the ticket time. Your colors stay yours until you pick a starting palette. Save A stores colors so you can compare both versions on the same brief.",
@@ -238,7 +262,7 @@ const ColorChapter=(()=>{
   panel:"Brand palette",
   label:"Try the archive brief",
   preset:{"brief":2,"palette":["#d4e0cb","#193d35","#856541"]},
-  fields:["brief","palette","alt"]
+  fields:["brief","palette","alt","shopName"]
  });
  study(4,'contrast',{
   title:"Read the fine print",
@@ -283,7 +307,7 @@ const ColorChapter=(()=>{
  const defaults={
   h:15,s:85,l:52,tint:36,relation:1,mode:0,channels:7,joined:0,fabric:0,day:0,
   level:128,desat:0,field:0,link:0,amount:35,bare:0,story:2,swap:0,pinned:0,pinSwap:0,
-  brief:0,palette:sets[0],alt:null,reason:'',words:'',feedback:'',gray:0,turn:0,
+  brief:0,palette:sets[0],alt:null,shopName:'',reason:'',words:'',feedback:'',gray:0,turn:0,
   practice:0,inkDate:0,plainDoors:0
  };
  let state,canSave=true;
@@ -300,6 +324,7 @@ const ColorChapter=(()=>{
     if(typeof defaults[k]==='number'&&Number.isInteger(d[k])&&d[k]>=(k==='amount'?5:0)&&d[k]<=(max[k]??1))state[k]=d[k];
     if(typeof defaults[k]==='string'&&typeof d[k]==='string')state[k]=d[k].slice(0,500);
    }
+   state.shopName=ShopName.clean(d.shopName);
    if(paletteOK(d.palette))state.palette=d.palette;
    if(paletteOK(d.alt))state.alt=d.alt;
   }catch{canSave=false;}
@@ -359,7 +384,7 @@ const ColorChapter=(()=>{
    case 10:return [
     radios('brief',['Sunday','Midnight','Archive'])+target('briefcopy')+SideBGuide.controls(action)+
      buttons(action('starter','Use brief colors'),action('carry','Use my wheel'),action('sleeve','Use my sleeve'),action('exchange','Swap paper & ink'))+
-     pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B')),
+     pickers()+buttons(action('keep','Save A'),action('recover','Swap A and B'))+ShopName.controls(action,state.shopName),
      target('identity')+target('compare')];
    case 11:return [radios('practice',['My palette','Faded example'])+target('proofTools')+buttons(action('gray','Toggle grayscale'),action('inkDate','Use ink for dates'),action('plainDoors','Move doors to paper'))+target('proofHint'),target('proof')+target('checks')];
    case 12:return [target('briefcopy')+
@@ -416,13 +441,29 @@ const ColorChapter=(()=>{
   }
   refresh();notify('Starter restored. Undo reset is available below the controls.');
  }
- function sleeve(p){
+ const shop=()=>state.shopName||'Side B';
+ const markWidth=text=>Math.max(.1,ShopName.width(text,'Arial, sans-serif',900));
+ // Bound editable SVG text even if another machine substitutes a wider font.
+ function lettering(text,x,y,maxWidth,maxSize){
+  const width=markWidth(text),size=Math.min(maxSize,maxWidth/width);
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size.toFixed(2)+'" font-weight="900" textLength="'+(size*width).toFixed(2)+'" lengthAdjust="spacingAndGlyphs">'+esc(text)+'</text>';
+ }
+ function sleeveName(text){
+  if(text==='Side B')return '<text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text>';
+  if(markWidth(text)<11)return lettering(text,18,91,321,93);
+  const letters=Array.from(text),half=Math.ceil(letters.length/2);
+  const gap=letters.findIndex((c,i)=>c===' '&&Math.abs(i-half)<=3);
+  const cut=gap<0?half:gap;
+  return lettering(letters.slice(0,cut).join('').trim(),18,51,321,45)+
+   lettering(letters.slice(cut).join('').trim(),18,99,360,45);
+ }
+ function sleeve(p,name=shop()){
   const [paper,ink,accent]=p;
-  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="Side B record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif"><text x="16" y="98" font-size="107" font-weight="900" letter-spacing="-7">Side B</text><circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">SB—001 / 33⅓</text></g></g></svg>`;
+  return `<svg class="ct-sleeve" viewBox="0 0 400 400" role="img" aria-label="${esc(name)} record sleeve with a repeating circular motif" style="background:${paper};color:${ink}"><g fill="currentColor" font-family="Arial, sans-serif">${sleeveName(name)}<circle cx="368" cy="34" r="12" fill="${accent}"/><path stroke="currentColor" stroke-width="2" d="M20 116H380 M20 352H380"/><g transform="translate(200 234) rotate(-24) scale(.86)">${Array.from({length:9},(_,i)=>`<ellipse cx="${i*20-80}" rx="60" ry="104" fill="${i===8?accent:paper}" stroke="currentColor" stroke-width="3"/>`).join('')}<ellipse cx="80" rx="12" ry="21"/><circle cx="80" r="3" fill="${paper}"/></g><g font-size="15" font-family="monospace"><text x="20" y="380">INDEPENDENT RECORDS</text><text x="380" y="380" text-anchor="end">${name==='Side B'?'SB—':''}001 / 33⅓</text></g></g></svg>`;
  }
  const eventDay=()=>state.brief===1?20:21;
  function identity(p){
-  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket" style="background:${p[0]};color:${p[1]};border-color:${p[1]}"><b>Side B</b><span>Listening room<br>${eventDay()} June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
+  return `<div class="ct-identity">${sleeve(p)}<div class="ct-ticket${state.shopName?' ct-named':''}" style="background:${p[0]};color:${p[1]};border-color:${p[1]};--ct-units:${markWidth(shop())}"><b>${esc(shop())}</b><span>Listening room<br>${eventDay()} June<br>${['10 AM','12 AM','2 PM'][state.brief]}</span><i style="background:${p[2]}"></i><strong>Admit one<br>№ 013 / 100</strong></div></div>`;
  }
  function wheel(){
   const colors=family(),r=state.relation,angles=offsets[r].map(n=>(n+state.h)%360);
@@ -525,7 +566,7 @@ const ColorChapter=(()=>{
  function soundStudy(s){
   const p=currentSleeve(),pinned=pairing(s.pinned,s.pinSwap);
   put('pair',row(p));
-  put('posters','<div class="ct-labels"><span>A · Pinned</span><span>B · Current</span></div><div class="ct-duo ct-gap">'+sleeve(pinned)+sleeve(p)+'</div>'+
+  put('posters','<div class="ct-labels"><span>A · Pinned</span><span>B · Current</span></div><div class="ct-duo ct-gap">'+sleeve(pinned,'Side B')+sleeve(p,'Side B')+'</div>'+
    caption(p.join()===pinned.join()?'The sleeves match. Change B to give it a different sound.':'Which one would you play at midnight?'));
   put('flip',action('swap','Exchange background and type',s.swap));
  }
@@ -540,13 +581,13 @@ const ColorChapter=(()=>{
     caption(changed.length?'Changed in B · '+changed.join(' / '):'Both versions match. Try changing just the accent.')+ticketPair(s.alt,p):caption('Save A to compare it with your next edit.'));
  }
  function ticketPair(...colors){
-  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>Side B</b><i style="background:${accent}"></i><span>${eventDay()} JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
+  return '<div class="ct-duo ct-gap">'+colors.map(([bg,ink,accent])=>`<div class="ct-stub" style="color:${ink};background:${bg}"><b>${esc(shop())}</b><i style="background:${accent}"></i><span>${eventDay()} JUN · ${['10 AM','12 AM','2 PM'][state.brief]}</span></div>`).join('')+'</div>';
  }
  function checkProof(s){
   const p=s.practice?['#faf4e9','#22202d','#efe6d8']:s.palette;
   const [paper,ink,accent]=s.gray?p.map(neutral):p;
   const date=s.inkDate?ink:accent,doors=s.plainDoors?paper:accent;
-  put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>Side B / Listening room</b>
+  put('proof',`<div class="ct-proof" style="color:${ink};background:${paper}"><b>${esc(shop())} / Listening room</b>
     <span>1 &nbsp; ${eventDay()} June · Available</span>
     <span style="color:${date}">2 &nbsp; ${eventDay()+1} June · Sold out <i style="background:${accent}"></i></span>
     <span style="background:${doors}">3 &nbsp; Doors open 15 minutes early</span></div>`);
@@ -643,9 +684,9 @@ const ColorChapter=(()=>{
   const [paper,ink,accent]=state.palette;
   const roles=['Paper','Ink','Accent'];
   const brief=briefs[state.brief];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><rect width="1200" height="720" fill="#f6f2e7"/><g transform="translate(60 60) scale(1.5)"><rect width="400" height="400" fill="${paper}"/>${sleeve(state.palette).replace('<svg ','<svg width="400" height="400" ')}</g><g font-family="Arial,sans-serif" fill="#20251f"><text x="720" y="114" font-size="42" font-weight="bold">Side B</text><text x="720" y="160" font-size="24">${brief[0]} / Color study</text>${state.palette.map((c,i)=>`<rect x="720" y="${210+i*132}" width="100" height="100" fill="${c}"/><text x="850" y="${245+i*132}" font-size="24">${roles[i]}</text><text x="850" y="${285+i*132}" font-family="monospace" font-size="32">${c.toUpperCase()}</text>`).join('')}<text x="720" y="650" font-size="20">Ink on paper · ${(Math.floor(ratio(paper,ink)*100)/100).toFixed(2)} to 1</text></g></svg>`;
-  const report=['Side B',...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','First impressions',state.words,'','Feedback and changes',state.feedback].join('\n');
-  const a=document.createElement('a');a.download=notes?'side-b-notes.txt':'side-b-palette.svg';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><rect width="1200" height="720" fill="#f6f2e7"/><g transform="translate(60 60) scale(1.5)"><rect width="400" height="400" fill="${paper}"/>${sleeve(state.palette).replace('<svg ','<svg width="400" height="400" ')}</g><g font-family="Arial,sans-serif" fill="#20251f">${lettering(shop(),720,114,420,42)}<text x="720" y="160" font-size="24">${brief[0]} / Color study</text>${state.palette.map((c,i)=>`<rect x="720" y="${210+i*132}" width="100" height="100" fill="${c}"/><text x="850" y="${245+i*132}" font-size="24">${roles[i]}</text><text x="850" y="${285+i*132}" font-family="monospace" font-size="32">${c.toUpperCase()}</text>`).join('')}<text x="720" y="650" font-size="20">Ink on paper · ${(Math.floor(ratio(paper,ink)*100)/100).toFixed(2)} to 1</text></g></svg>`;
+  const report=[shop(),...brief,'',...state.palette.map((c,i)=>roles[i]+'   '+c.toUpperCase()+'   RGB '+rgb(c).join(', ')),state.alt?'Saved A   '+state.alt.join('   '):'','','Intention',state.reason,'','First impressions',state.words,'','Feedback and changes',state.feedback].join('\n');
+  const a=document.createElement('a');a.download=(state.shopName?'shop':'side-b')+(notes?'-notes.txt':'-palette.svg');
   const url=URL.createObjectURL(new Blob([notes?report:svg],{type:notes?'text/plain;charset=utf-8':'image/svg+xml;charset=utf-8'}));
   a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
@@ -676,6 +717,14 @@ const ColorChapter=(()=>{
    if(id==='practice')Object.assign(s,{gray:0,inkDate:0,plainDoors:0});
   }
   else if(id==='strategy'){SideBGuide.apply(s);group='brief';}
+  else if(id==='name'||id==='sideb'){
+   const candidate=id==='name'?ShopName.read():'';
+   if(id==='name'&&!candidate)return;
+   s.shopName=candidate;
+   refresh();
+   $('[data-ct="'+id+'"]')?.focus({preventScroll:true});
+   return;
+  }
   else if(id==='guess'){guess=Number(n);s.link=1;group='link';}
   else if(id==='channel'){s.channels^=1<<Number(n);group='channels';}
   else if(['link','swap','gray','desat','bare','inkDate','plainDoors'].includes(id)){s[id]=1-s[id];group=id;if(id==='link')guess=null;}

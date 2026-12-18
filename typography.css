@@ -69,6 +69,8 @@
 .ty-sign,.ty-spine{display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .ty-sign{font-size:20cqw;min-height:42cqw}
 .ty-spine{padding:2.5% 4%;font-size:clamp(13px,4.5cqw,21px);gap:12px}
+.ty-sign span{font-size:min(1em,90cqw / var(--mark-width))}
+.ty-spine span{font-size:min(1em,(90cqw - 84px) / var(--mark-width))}
 .ty-spine i{width:.7em;aspect-ratio:1;border-radius:50%;margin-left:auto}
 .ty-spine b{font:12px var(--mono)}
 .ty-ready{display:grid;place-items:center;background:#20251f;color:#f6f1e6;padding:8% 5%;gap:18px;text-align:center}
