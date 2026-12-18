@@ -1,0 +1,90 @@
+/* Two shelves of two. The coding books retain their original three-column row. */
+.ct-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-shelves>section:first-child{grid-column:auto}
+.branding-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ty-index{padding-bottom:70px}
+.book-typography.book{background:#ffa08d}
+.book-typography.book:hover{background:#ffb09e}
+.branding-shelf .book{container-type:inline-size;grid-template-columns:34px minmax(0,1fr)}
+.branding-shelf .book-cover{padding:20px 6cqw}
+.branding-shelf .book-top,.branding-shelf .book-spine{border-color:#20251f66}
+.branding-shelf .book h3{font-size:clamp(27px,11.7cqw,63px);letter-spacing:-.056em;min-height:2.35em;line-height:.93}
+.branding-shelf .book-typography h3{font-size:clamp(24px,10.9cqw,59px);min-height:2.52em}
+.branding-shelf .book .ct-flower,.ty-cover{position:absolute;width:24%;right:6%;top:25%;pointer-events:none}
+.ty-cover{width:27%;top:20%}
+.ty-index .book h3{margin-top:26px}
+.ty-index .ty-cover{top:20%;width:24%}
+.ct-shelves .creative-shelf .book h3{font-size:clamp(30px,3.1vw,46px)}
+.ct-shelves .creative-shelf .book:after{top:31%;width:13%;right:10%}
+.ct-shelves .creative-shelf .book-three:after{width:10%;top:32%}
+.ct-shelves .creative-shelf .book-p5:after{width:11%;right:10%}
+.ct-shelves .book-cover{min-width:0}
+.ct-shelves .book-top{font-size:11px;flex-wrap:wrap;gap:4px}
+@container(max-width:310px){
+ .branding-shelf .book .book-bottom{display:block}
+ .branding-shelf .book .book-bottom b{display:block;margin-top:6px}
+}
+@media(min-width:801px) and (max-width:1120px){
+ .ct-shelves{grid-template-columns:minmax(0,1fr)}
+ .ct-shelves .creative-shelf .book h3{font-size:49px}
+}
+@media(max-width:800px){
+ .branding-shelf{grid-template-columns:minmax(0,1fr)}
+ .ct-shelves .creative-shelf .book h3{font-size:clamp(30px,10vw,60px)}
+ .ct-shelves .creative-shelf .book:after{top:28%;width:min(15%,60px)}
+ .branding-shelf .book h3{min-height:0;font-size:clamp(27px,10.8cqw,53px)}
+ .branding-shelf .book .ct-flower,.ty-cover{width:23%;top:25%;max-width:125px}
+ .book-page.book-typography .chapter-intro h1{font-size:clamp(38px,13vw,72px)}
+ .ty-index .chapter-intro h1{font-size:clamp(42px,13vw,72px)}
+ .branding-shelf .book-cover{padding:18px 5cqw}
+}
+/* The coding desk supplies the three panes and the dark rail controls. */
+.book-typography .code-guide p{font:15px/1.65 var(--sans);margin-top:12px}
+.ty .ct-tools .ty-choice>span,.ty-text{font:13px/1.4 var(--mono);color:var(--lime)}
+.ty .ct-tools .ty-choice .ct-buttons{margin:9px 0 22px}
+.ty-text{display:block}
+.ty-text input{display:block;margin-top:10px;width:100%;border:1px solid #688c79;background:transparent;padding:10px 12px;color:var(--ink);font:32px/1.2 var(--sans)}
+.ty .ct-slider input{background-image:repeating-linear-gradient(to right,#1b2b28 0 1px,transparent 1px 5%),linear-gradient(to right,#aec7ac,#ffad91)}
+.ty .ct-slider input:focus-visible{outline:2px solid var(--lime)}
+.ty .ct-tools .ty-note{margin:18px 0;max-width:44ch}
+.ty .ct-note textarea{background:transparent}
+.ty .ct-tools .ct-note{margin:12px 0}
+.ty .ct-paper{background:#f6f1e6;color:#201f1c}
+.ty .ct-paper #ty-art{position:relative;container-type:inline-size}
+.ty-tag{border-top:1px solid #211e1e;padding:8px 0 4px;color:#842e17;font:12px/1.3 var(--mono)}
+.ty-tag:not(:first-child){margin-top:18px}
+.ty .ct-paper .ty-note{margin-top:22px;line-height:1.55}
+.ty-specimen{overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.12em}
+.ty-anatomy{display:block;width:100%;margin:16px auto}
+.ty-title{font-size:19cqw;line-height:1.25;white-space:nowrap;letter-spacing:-.045em}
+.ty-track{font:700 16cqw/1.35 var(--sans);white-space:nowrap}
+.ty-pair{font:clamp(78px,33cqw,126px)/1.05 Georgia,"Times New Roman",serif;font-kerning:none;display:flex;justify-content:center}
+.ty-example>.ty-tag:not(:first-child){margin-top:32px}
+.ty-reading{padding:18px 0 10px}
+.ty-reading p{font:clamp(16px,4.2cqw,22px)/1.4 Georgia,"Times New Roman",serif;text-wrap:wrap;margin:auto;max-width:100%;overflow-wrap:break-word}
+.ty-notice{padding:6%;background:#ffad91;display:flex;flex-direction:column;justify-content:space-between;gap:6cqw;aspect-ratio:1.04}
+.ty-disc{width:28%;aspect-ratio:1;border-radius:50%;align-self:end;background:radial-gradient(circle,#ffad91 4%,#211e1e 4% 26%,transparent 26%),repeating-radial-gradient(circle,#211e1e 0 1.5px,transparent 2px 4px)}
+.ty-notice>div:last-child{font-size:6.8cqw;line-height:1.1}
+.ty-notice .ty-loud{font-size:14.5cqw;letter-spacing:-.045em;font-weight:700;line-height:1.04}
+.ty-sign,.ty-spine{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ty-sign{font-size:20cqw;min-height:42cqw}
+.ty-spine{padding:2.5% 4%;font-size:clamp(13px,4.5cqw,21px);gap:12px}
+.ty-spine i{width:.7em;aspect-ratio:1;border-radius:50%;margin-left:auto}
+.ty-spine b{font:12px var(--mono)}
+.ty-print{display:block;width:100%;max-height:58dvh;height:auto;margin:auto}
+.ty #ty-dialog{width:min(88vw,65vh,640px);max-height:95dvh;border:0;background:var(--paper);color:var(--black);padding:14px}
+.ty #ty-dialog::backdrop{background:#141712fa}
+.ty #ty-dialog .ty-print{max-height:77dvh}
+.ty #ty-dialog form{text-align:center;margin-top:14px}
+.ty #ty-dialog button{font:13px/1.5 var(--mono);padding:8px 16px;background:var(--black);color:var(--paper);border:0}
+.ty #ty-dialog .ct-memory{padding:10px}
+@media(max-width:1050px){
+ .ty-print{max-height:none}
+ .ty .panes{min-height:0}
+}
+@media(max-width:720px){
+ .ty .ct-tools,.ty .ct-paper{overflow:visible}
+ .ty .ct-tools .ty-choice .ct-buttons{margin-bottom:16px}
+ .ty .bench-actions button{min-height:36px}
+ .ty .ct-paper .ty-note{font-size:12px}
+}

@@ -1,19 +1,24 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','color.js'];
+const sources=['curriculum.js','lessons-html.js','lessons-css.js','lessons-js.js','creative.js','lessons-p5.js','lessons-three.js','color.js','typography.js','type-lessons.js'];
 const data=vm.createContext({});for(const f of sources)vm.runInContext(readFileSync(f,'utf8'),data);
 const lessons=JSON.parse(vm.runInContext('JSON.stringify(lessons)',data));
 const books=JSON.parse(vm.runInContext('JSON.stringify(books)',data));
-assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','color']);
-assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12]);
-assert.equal(new Set(lessons.map(l=>l.id)).size,113);
+assert.deepEqual(books.map(b=>b.id),['html','css','javascript','p5','three','color','typography']);
+assert.deepEqual(books.map(b=>lessons.filter(l=>l.book===b.id).length),[20,25,24,16,16,12,12]);
+assert.equal(books.reduce((count,b)=>count+b.chapters.length,0),33);
+assert.equal(new Set(lessons.map(l=>l.id)).size,125);
+const typeLessons=lessons.filter(l=>l.book==='typography');
+assert.deepEqual(typeLessons.map(l=>l.id),['families','anatomy','styles','kerning','tracking','leading','measure','hierarchy','pairing','wordmark','poster','proof'].map(id=>'type-'+id));
+assert.ok(typeLessons.every(l=>l.mode==='typography'));
 for(const b of books){const seen=new Set();for(const l of lessons.filter(l=>l.book===b.id)){
  for(const concept of l.requires)assert.ok(seen.has(concept),`${l.id}: missing earlier concept ${concept}`);
  l.introduces.forEach(c=>seen.add(c));
  for(const key of ['title','intro','explain','task','hint','predict','expected','notice'])assert.ok(typeof l[key]==='string'&&l[key].trim().length>0,`${l.id}: ${key}`);
- if(l.mode==='color'){assert.ok(l.more&&l.panel&&l.label);assert.deepEqual(l.files,[]);continue;}
- assert.ok(l.guide.length>0);assert.ok(b.chapters.some(c=>c.id===l.chapter));
+ assert.ok(b.chapters.some(c=>c.id===l.chapter),l.id);
+ if(l.mode==='color'||l.mode==='typography'){assert.ok(l.more&&l.panel&&l.label,l.id);assert.deepEqual(l.files,[]);continue;}
+ assert.ok(l.guide.length>0);
  for(const[from]of l.change.replacements||[[l.change.from,l.change.to]])assert.ok(l[l.change.file].includes(from),`${l.id}: suggested edit not found`);
  assert.doesNotThrow(()=>new vm.Script(l.js),l.id);
  if(l.book==='html'){assert.equal(l.css,'');assert.equal(l.js,'');assert.deepEqual(l.files,['html']);}
@@ -64,6 +69,13 @@ function harness(seed={},blocked=false){
 const h=harness();
 h.c.vendor={p5:readFileSync('vendor/p5-1.11.10.min.js','utf8'),three:readFileSync('vendor/three-r160.min.js','utf8')};
 h.run('Object.assign(libraryCode,vendor)');assert.match(h.get('#main').innerHTML,/Explore color/);
+assert.ok(h.get('#main').innerHTML.includes('href="#book/typography"'));
+const branding=harness();
+branding.run("location.hash='#branding';render()");
+for(const id of ['color','typography'])assert.ok(branding.get('#main').innerHTML.includes('href="#book/'+id+'"'),id);
+branding.run("location.hash='#branding/typography/brief';render()");
+assert.ok(branding.get('#main').innerHTML.includes('href="#lesson/type-poster"'));
+assert.ok(!branding.get('#main').innerHTML.includes('href="#lesson/type-kerning"'));
 assert.equal(h.run("ColorChapter.ratio('#000000','#ffffff')"),21);
 assert.equal(h.run("ColorChapter.ratio('#ff0000','#ff0000')"),1);
 assert.ok(h.run("ColorChapter.ratio('#777777','#ffffff')")<4.5);
@@ -131,11 +143,51 @@ labEvents.input({target:{dataset:{ctNote:'words'},value:'Bright, busy, bold'}});
 assert.equal(savedColor().words,'Bright, busy, bold');
 testColor.run("location.hash='#books';render()");
 assert.ok(testColor.get('#main').innerHTML.includes('Creative coding'));
+// Exercise the type desk through the same delegated events used by the controls.
+const typeLab=harness({'fnf-type-v1':'{malformed'}),typeEvents={};
+typeLab.get('.ty').addEventListener=(name,fn)=>{typeEvents[name]=fn;};
+const visitType=id=>typeLab.run("location.hash='#lesson/type-"+id+"';render()");
+const pressType=id=>typeEvents.click({target:{closest:()=>({dataset:{ty:id},isConnected:true})}});
+const inputType=(key,value)=>typeEvents.input({target:{dataset:{tyInput:key},value:String(value)}});
+const typeArt=()=>typeLab.get('#ty-art').innerHTML;
+const savedType=()=>JSON.parse(typeLab.storage.get('fnf-type-v1'));
+visitType('families');
+assert.ok(typeArt().length>0);
+inputType('sample','<b>R&g');
+assert.match(typeArt(),/&lt;b&gt;R&amp;g/);
+assert.doesNotMatch(typeArt(),/<b>R&g/);
+inputType('sample','iiiWWW');
+assert.match(typeArt(),/iiiWWW/);
+visitType('kerning');
+const initialPair=typeArt();
+inputType('gap',-8);
+assert.equal(savedType().gap,-8);
+const adjustedPair=typeArt();
+assert.notEqual(adjustedPair,initialPair);
+pressType('reset');assert.equal(typeArt(),initialPair);
+pressType('undo');assert.equal(typeArt(),adjustedPair);
+assert.equal(savedType().sample,'iiiWWW');
+const typeReload=harness(Object.fromEntries(typeLab.storage));
+typeReload.run("location.hash='#lesson/type-families';render()");
+assert.match(typeReload.get('#ty-art').innerHTML,/iiiWWW/);
+visitType('poster');
+const poster=typeArt();assert.match(poster,/<svg\b/);
+pressType('format-1');assert.notEqual(typeArt(),poster);
+assert.match(typeArt(),/<svg\b/);
+visitType('proof');pressType('example');assert.ok(typeLab.get('#ty-dialog').open);
+const noTypeStorage=harness({},true);
+noTypeStorage.run("location.hash='#lesson/type-poster';render()");
+assert.match(noTypeStorage.get('#ty-art').innerHTML,/<svg\b/);
 for(const b of books){h.run(`location.hash='#book/${b.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(b.name));for(const chapter of b.chapters){h.run(`location.hash='#book/${b.id}/${chapter.id}';render()`);assert.ok(h.get('#main').innerHTML.includes(chapter.title));}}
-for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(l.mode==='color'){
- assert.ok(html.includes('Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
+for(const l of lessons){h.run(`location.hash='#lesson/${l.id}';render()`);const html=h.get('#main').innerHTML;assert.ok(!/>undefined</.test(html),l.id);if(l.mode==='color'||l.mode==='typography'){
+ const typography=l.mode==='typography';
+ assert.ok(html.includes(typography?'Type controls':'Color controls')&&html.includes('Live preview')&&!html.includes('code-editor'),l.id);
  assert.ok(html.includes('Mark as tried')&&html.includes('Your turn'));
- h.run('ColorChapter.example()');
+ if(typography){
+  assert.ok(h.get('#ty-art').innerHTML.length>0,l.id);
+  assert.doesNotMatch(h.get('#ty-art').innerHTML,/\b(?:NaN|undefined)\b/,l.id);
+ }
+ h.run(typography?'TypographyBook.example()':'ColorChapter.example()');
  continue;
 }assert.ok(html.includes('sandbox="allow-scripts"'));assert.ok(!html.includes('allow-same-origin'));const scripts=h.get('#preview').srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g);for(const s of scripts)assert.doesNotThrow(()=>new vm.Script(s[1]),l.id+' assembled script');}
 h.run(`active=byId('html-image')`);const image=h.run('assembled(sourceFor(active),true)');assert.ok(image.includes('data:image/svg+xml,'));assert.ok(!image.includes('src="/assets/'));
@@ -152,7 +204,8 @@ const blocked=harness({},true);blocked.run(`active=byId('html-words');draft().ht
 h.run(`active=byId('js-print');runPreview()`);const token=h.run('currentRun');h.events.message({source:h.get('#preview').contentWindow,data:{run:'old-run',type:'fnf-log',data:'stale'}});assert.equal(h.get('#console-lines').children.length,0);h.events.message({source:h.get('#preview').contentWindow,data:{run:token,type:'fnf-log',data:'<script>plain text</script>'}});assert.equal(h.get('#console-lines').children[0].textContent,'<script>plain text</script>');
 for(const route of ['#lesson/missing','#book/missing','#chapter/web-design','#lesson/hello','#playground','#about','#earlier-work']){h.run(`location.hash=${JSON.stringify(route)};render()`);assert.ok(!/>undefined</.test(h.get('#main').innerHTML),route);}
 const css=readFileSync('styles.css','utf8');assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);assert.match(css,/prefers-reduced-motion/);
-const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('ColorChapter.mount')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
+const offline=readFileSync('session-offline.html','utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(offline));assert.ok(offline.includes('designDesk(active).mount()')&&offline.includes('.ct-sleeve'));const inline=offline.match(/<script>([\s\S]*)<\/script>/);assert.ok(inline);assert.doesNotThrow(()=>new vm.Script(inline[1]));
+for(const f of ['typography.js','type-lessons.js'])assert.ok(offline.includes(readFileSync(f,'utf8').trim()),f+' missing or out of date in the offline build');
 // Run both variants of each sketch. Keep real Three geometry and materials, substituting only the GPU.
 const threeEnv=vm.createContext({console:{warn(){}}});
 vm.runInContext(h.c.vendor.three,threeEnv);
@@ -191,4 +244,4 @@ for(const lesson of lessons.filter(l=>['p5','three'].includes(l.book))){
  }
 }
 assert.ok(offline.includes('p5.js v1.11.10')&&offline.includes('Three.js Authors'));
-console.log('Passed: 6 books / 29 chapters / 113 exercises; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
+console.log('Passed: 7 books / 33 chapters / 125 exercises; color and typography interactions; prerequisite order; HTML tag and attribute introduction order; CSS property introduction order; minimal early starters; all JS syntax and console programs; page reading, text changes, click, input and counter behavior; book/chapter/lesson routes; file visibility; safe syntax coloring and output; stale-output rejection; embedded image fixtures; full-document export; multi-part anchor edit; reset and undo; draft recovery and legacy preservation; malformed/blocked storage; offline bundle syntax.');
