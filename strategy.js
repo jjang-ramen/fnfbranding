@@ -50,7 +50,7 @@ const StrategyBook=(()=>{
     ['Ask a friend','Get a pick from someone who knows your taste.','Try a few records together, even when your friend is busy.']
    ],
    features:[
-    ['Listening booth','A booth by the counter lets you play both sides of any used record.','You can check the songs and the scratches before you spend anything.','Hear your first record before you buy it.','the listening booth','We’ll hold your place in the listening queue.'],
+    ['Listening booth','A booth by the counter lets you play both sides of any used record.','You can check the songs and the scratches before you spend anything.','Hear your first record before you buy it.','the listening booth','A second clerk unlocks the booth and shows each person how to use it.'],
     ['Staff picks','Tell us one song you love. Staff pull two records and play a track from each.','You have a manageable choice even if you don’t know a single album title.','Bring one song you love. Leave with two records to choose from.','a pair of staff picks','We’ll take your song now and call you when both picks are ready.']
    ],
    cue:'Make it easy to find the listening booth without asking for help.'
@@ -207,7 +207,7 @@ const StrategyBook=(()=>{
  const headline=v=>`<h2 class="bs-head">${esc(v)}</h2>`;
  const ticket=(title,text)=>`<div class="bs-line">${kicker(title)}<p>${esc(text)}</p></div>`;
  const block=(title,text,style='')=>`<section class="bs-block ${style}">${kicker(title)}${headline(text)}</section>`;
- function journey(s,d,p,f){
+ function journey(s,d,f){
   const resolved=s.fix===1,louder=s.fix===0,stage=['Window','Counter','Exit'];
   const delays=[
    ['The booth is locked and the only staff member is ringing up sales.','The line is long and nobody can stop to play two picks.'],
@@ -217,13 +217,16 @@ const StrategyBook=(()=>{
    ['“I got a turn before I paid. I even caught a skip on side two.”','“I came in with one song and heard two records I’d never have found.”'],
    ['“I saw the zero on the board and made it to my set on time.”','“I heard both sides and got back to the booth in time.”']
   ];
-  const copy=[d.promise,resolved?f[5]:delays[index()][s.feature],resolved?exits[index()][s.feature]:
-   index()?'“I lost time I needed for my set.”':'“I put it back. I still didn’t know what I was buying.”'];
+  const before=[d.promise,delays[index()][s.feature],index()?'“I lost time I needed for my set.”':'“I put it back. I still didn’t know what I was buying.”'];
+  const after=[d.promise,f[5],exits[index()][s.feature]];
   const stamp=['The shop says','On a busy day','A visitor might say'];
   return `<div class="bs-route">${stage.map((name,i)=>`<span class="${i===s.stop?'here':''}">${name}</span>`).join('')}</div>`+
-   block(stamp[s.stop],copy[s.stop],s.stop===0&&louder?'large':'')+
-   ticket('Change in the shop',s.fix<0?'No changes yet. Walk all three stops first.':louder?'The same promise takes up twice as much window space.':f[5])+
-   (s.stop===2&&s.fix!==-1?ticket('Think back',resolved?'What does it cost the staff to keep doing this?':'What would have to change behind the counter?'):'');
+   (s.fix<0?block(stamp[s.stop],before[s.stop])+ticket('First visit','Walk all three stops before choosing a change.'):
+    s.stop===0?block('The shop says',d.promise,louder?'large':'')+
+     ticket('What changed?',louder?'The lettering is bigger. The service stays the same.':'The sign stays the same. Check the counter to see what the staff do differently.'):
+    ticket('Before / '+stage[s.stop],before[s.stop])+
+     block('After / '+(resolved?'New service':'Bigger sign'),resolved?after[s.stop]:before[s.stop],resolved?'soft':'')+
+     ticket('Think back',resolved?'What does it cost the staff to keep doing this?':'Why might the bigger sign make the disappointment worse?'));
  }
  function briefLines(){
   const d=decisions(),p=project(),s=draft();
@@ -240,7 +243,7 @@ const StrategyBook=(()=>{
   switch(which()){
    case 'reputation':return windowScene()+ticket('The clerk says',state.reply?'“Of course. Try it on our turntable. I’ll show you how.”':'“You don’t know this one? Try looking it up first.”')+
     (state.heard?block('Later, to a friend',state.reply?'“They played it with me. Let’s go back together.”':'“I felt like I had to pass a test to shop there.”','soft'):help('What do you think the visitor would say to a friend?'));
-   case 'listening':return `<div class="bs-pad">${kicker('Side B / Field notes · 10.15 AM')}${state.note===-1?headline('What could a camera capture?'):headline(notes[state.note][0])}</div>`+
+   case 'listening':return `<div class="bs-pad">${kicker('Side B / Field notes · 10:15 AM')}${state.note===-1?headline('What could a camera capture?'):headline(notes[state.note][0])}</div>`+
     (state.note>=0?ticket('Check the note',notes[state.note][1]):'')+
     (state.asked?block('Visitor / Imagined reply','“I wanted to ask if I could hear it, but the clerk was on the phone.”','soft'):'');
    case 'audience':return sleeve()+ticket(p.time,p.audience)+block('What would help?',p.need,'soft');
@@ -251,7 +254,7 @@ const StrategyBook=(()=>{
    case 'personality':return `<div class="bs-staff">${kicker('Side B / Staff note')}${headline(v[0])}${ticket('When the line reaches the door',v[1])}</div>`+
      block('What we say',['“Glad you made it. I’ll come find you when it’s your turn.”','“Four ahead of you. About eight minutes to go.”','“While you wait, you’re the DJ. What’s next?”'][s.trait],'soft');
    case 'voice':return block('Side B / '+(s.sign?'Sold out':'Invitation'),s.sign?d.message:v[2],'sign')+ticket('Voice / '+v[0],s.sign?'Can someone tell what to do next?':'Read this aloud, then switch to the sold out sign.');
-   case 'journey':return journey(s,d,p,f);
+   case 'journey':return journey(s,d,f);
    case 'test':return block('Intended visitor',d.audience)+ticket('What the reader said',s.recall.trim()||'Show the card first. Leave your explanation until the end.')+ticket('Promise being tested',d.promise);
    case 'revision':return ticket('Reader’s words',s.recall.trim()||'No response yet. Try the card in exercise 10.')+
     `<div class="bs-compare">${block('A / Original',d.original,!s.keep||!s.revision.trim()?'soft':'plain')}${block('B / Revision',s.revision.trim()||'Write a second version.',s.keep&&s.revision.trim()?'soft':'plain')}</div>`+
@@ -291,7 +294,15 @@ const StrategyBook=(()=>{
   const url=URL.createObjectURL(new Blob([body+'\n'],{type:'text/plain;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='side-b-'+p.name.toLowerCase()+'-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
  }
- function paint(){ $('#bs-result').innerHTML=preview(); }
+ function paint(){
+  $('#bs-result').innerHTML=preview();
+  const toggle={reputation:[state.heard,'Hide the reply'],listening:[state.asked,'Hide the answer'],difference:[draft().why,'Hide the benefit']}[which()];
+  if(toggle){
+   const control=$('[data-bs="example"]');
+   control.textContent=toggle[0]?toggle[1]:lesson.label;
+   control.setAttribute('aria-expanded',String(Boolean(toggle[0])));
+  }
+ }
  function sync(){
   $('#bs-tools').innerHTML=controls();
   $('[data-bs="undo"]').hidden=!undo;

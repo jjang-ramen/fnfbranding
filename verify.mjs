@@ -172,7 +172,9 @@ visitStrategy('promise');writeBrief('custom','Play two tracks <here> & go');asse
 choose('reset');assert.doesNotMatch(previewBrief(),/Play two tracks/);choose('undo');assert.match(previewBrief(),/Play two tracks/);
 visitStrategy('personality');choose('trait-2');assert.equal(getBrief().trait,'Playful');
 visitStrategy('voice');writeBrief('message','Last one left the building.');assert.match(previewBrief(),/Last one/);
-visitStrategy('journey');choose('stop-2');choose('fix-0');assert.match(previewBrief(),/lost time/);choose('fix-1');assert.match(previewBrief(),/in time/);
+visitStrategy('journey');choose('stop-1');choose('fix-1');
+assert.match(previewBrief(),/Before .*Counter/);assert.match(previewBrief(),/headphones is broken/);
+assert.equal(previewBrief().split('second pair of headphones').length,2);choose('stop-2');choose('fix-0');assert.match(previewBrief(),/lost time/);choose('fix-1');assert.match(previewBrief(),/in time/);
 visitStrategy('test');choose('example');assert.ok(bs.get('#bs-dialog').open);
 assert.doesNotMatch(bs.get('#bs-card').innerHTML,/Side B|Midnight|DJs looking/);
 assert.match(bs.get('#bs-card').innerHTML,/Play two tracks/);writeBrief('recall','They expected a live set.');
